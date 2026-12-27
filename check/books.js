@@ -6,7 +6,7 @@ let bad=0,warn=0;
 const fail=(where,m)=>{bad++;console.log('FAIL',where,m)},hint=(where,m)=>{warn++;console.log('注意',where,m)};
 const has=v=>typeof v==='string'&&v.trim()!=='';
 const read=f=>{try{return JSON.parse(fs.readFileSync(path.join(DIR,f),'utf8'))}catch(e){fail(f,'讀不進來：'+e.message);return null}};
-const HAN=/[\u4e00-\u9fff]/,MARK=/\[\[([^|\[\]]+)\|([^|\[\]]+)\]\]/g,plain=s=>s.replace(MARK,'$1');
+const HAN=/[\u4e00-\u9fff]/,MARK=/\[\[([^|\[\]]+)\|([^|\[\]]+)\]\]/g,plain=s=>s.replace(MARK,'$1').replace(/\*([^*]+)\*/g,'$1');
 
 function pair(where,name,t){
   if(!has(t?.zh))fail(where,name+' 漏了中文');else if(!HAN.test(t.zh))fail(where,name+' 的中文欄裡沒有中文：'+t.zh);
@@ -47,6 +47,7 @@ function check(file){
       for(const t of [s.zh,s.en].filter(has)){
         for(const m of t.matchAll(MARK)){used.add(m[2]);if(!glossary[m[2]])fail(where,`難字「${m[1]}」沒有解釋（難字表裡沒有 ${m[2]}）`)}
         if(/\[\[|\]\]/.test(plain(t)))fail(where,'難字記號寫壞了，要寫成 [[字|id]]：'+t);
+        if(plain(t).includes('*'))fail(where,'斜體記號寫壞了，前後都要有星號，寫成 *字*：'+t);
       }
     });
     const en=[...p.segments.map(s=>has(s.en)?plain(s.en):''),...(p.type==='end'&&p.quote?[p.quote]:[])].join(' ');

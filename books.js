@@ -20,5 +20,5 @@ const Books = (async () => {
 
 /* 書裡的文字都先過這裡，才放進畫面 */
 const safe = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-/* 難字寫成 [[畫面上的字|難字表的 id]]，畫虛線，點了由 reader.js 跳出小卡 */
-const words = s => safe(s).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, '<span class="word" role="button" tabindex="0" data-w="$2">$1</span>');
+/* 難字寫成 [[畫面上的字|難字表的 id]]，畫虛線，點了由 reader.js 跳出小卡。要讓人多看一眼的字寫成 *it*，會變斜體 */
+const words = s => safe(s).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, '<span class="word" role="button" tabindex="0" data-w="$2">$1</span>').replace(/\*([^*]+)\*/g, '<em>$1</em>');

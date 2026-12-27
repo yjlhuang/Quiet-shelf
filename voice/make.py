@@ -31,7 +31,8 @@ def fetch(name, path):
 
 
 def plain(text):
-    return re.sub(r"\[\[([^|\]]+)\|[^\]]+\]\]", r"\1", text)
+    text = re.sub(r"\[\[([^|\]]+)\|[^\]]+\]\]", r"\1", text)
+    return re.sub(r"\*([^*]+)\*", r"\1", text)  # 斜體的星號不念
 
 
 def spoken(text):

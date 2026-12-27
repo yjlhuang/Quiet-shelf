@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "id": "monkeys-paw",
+  "storyId": "monkeys-paw",
+  "title": {
+    "zh": "猴爪",
+    "en": "The Monkey's Paw"
+  },
+  "author": "W. W. Jacobs",
+  "level": null,
+  "tags": [
+    "鬼故事"
+  ],
+  "hook": {
+    "zh": "三個願望。第一個就出事了。",
+    "en": "Three wishes. The first one has already gone wrong."
+  },
+  "cover": "img/monkeys-paw.webp",
+  "style": {
+    "edge": "#26231f",
+    "title": "#f0dfb6",
+    "halo": "#1d1a17",
+    "font": "Metamorphous"
+  },
+  "pages": [
+    {
+      "type": "cover",
+      "heading": {
+        "zh": "猴爪",
+        "en": "The Monkey's Paw"
+      },
+      "image": {
+        "src": "img/monkeys-paw.webp",
+        "alt": "木刻版畫：老人舉著一隻乾掉的猴爪，後面是紅色的太陽"
+      },
+      "segments": [
+        {
+          "zh": "這隻乾掉的老猴爪，可以給你三個願望。",
+          "en": "This dry old [[paw|paw]] can give you three wishes."
+        },
+        {
+          "zh": "拜託，不要用。",
+          "en": "Please don’t use it."
+        }
+      ]
+    },
+    {
+      "image": {
+        "src": "img/monkeys-paw/6.webp",
+        "alt": "懷特先生瞪大眼睛甩開扭動的猴爪，兒子在旁邊笑"
+      },
+      "segments": [
+        {
+          "zh": "「我想要兩百英鎊。」",
+          "en": "“I wish for two hundred [[pounds|pound]].”"
+        },
+        {
+          "zh": "爪子在他手裡扭了一下，像一條蛇！",
+          "en": "The paw [[twists|twist]] in his hand like a snake!"
+        },
+        {
+          "zh": "「錢呢？」赫伯特說。「我賭我這輩子都看不到。」",
+          "en": "“I see no money,” says Herbert. “I bet I never will.”"
+        }
+      ]
+    },
+    {
+      "image": {
+        "src": "img/monkeys-paw/16.webp",
+        "alt": "懷特太太衝下樓梯奔向大門，懷特先生拉著她的手，紅色大字 KNOCK 橫過畫面"
+      },
+      "segments": [
+        {
+          "zh": "叩！「是赫伯特！他得從墓園一路走回來啊！」",
+          "en": "KNOCK! “It’s Herbert! He had to walk from the [[graveyard|graveyard]]!”"
+        },
+        {
+          "zh": "她衝向大門。",
+          "en": "She runs to the door."
+        },
+        {
+          "zh": "「別讓它進來！」懷特先生大喊。",
+          "en": "“Don’t let *it* in!” cries Mr. White."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "zh": "最後一個願望",
+        "en": "The last wish"
+      },
+      "image": {
+        "src": "img/monkeys-paw/17.webp",
+        "alt": "兩格手部特寫：上面一隻手拉開門閂，下面一隻手在地板上摸到猴爪"
+      },
+      "segments": [
+        {
+          "zh": "她搬來椅子，要拉開門閂。",
+          "en": "She gets a chair to reach the [[bolt|bolt]]."
+        },
+        {
+          "zh": "他在黑暗中找猴爪。",
+          "en": "He looks for the paw in the dark."
+        },
+        {
+          "zh": "門閂動了。他找到了。",
+          "en": "The bolt moves. He finds the paw."
+        },
+        {
+          "zh": "他許下最後一個願望。",
+          "en": "He makes the last wish."
+        }
+      ]
+    },
+    {
+      "type": "end",
+      "heading": {
+        "zh": "樣張到這裡",
+        "en": "End of the samples"
+      },
+      "image": {
+        "src": "img/monkeys-paw/17.webp",
+        "alt": "兩格手部特寫"
+      },
+      "credit": "這是三張樣張：第 6、16、17 頁。",
+      "quote": "“The street lamp flickering opposite shone on a quiet and deserted road.”",
+      "quoteZh": "對面的路燈一閃一閃，照著一條安靜無人的路。"
+    }
+  ],
+  "glossary": {
+    "paw": {
+      "word": "paw",
+      "pos": "n.",
+      "zh": "動物的腳掌、爪子",
+      "example": "The cat washed its paw."
+    },
+    "pound": {
+      "word": "pound",
+      "pos": "n.",
+      "zh": "英鎊，英國的錢",
+      "example": "The ticket costs ten pounds."
+    },
+    "twist": {
+      "word": "twist",
+      "pos": "v.",
+      "zh": "扭動",
+      "example": "The fish twisted in my hands."
+    },
+    "graveyard": {
+      "word": "graveyard",
+      "pos": "n.",
+      "zh": "墓園",
+      "example": "The old graveyard is behind the church."
+    },
+    "bolt": {
+      "word": "bolt",
+      "pos": "n.",
+      "zh": "門閂：從裡面把門鎖住的鐵條",
+      "example": "She pulled back the bolt and opened the door."
+    }
+  }
+}
