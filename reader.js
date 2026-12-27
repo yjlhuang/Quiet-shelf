@@ -8,7 +8,7 @@ let pages=[],sound=[],glossary={},fx,more,at=0,turn=null,raf=0,id=null;
 /* 一頁一塊：封面的句子一句一行，內頁的句子接成一段 */
 const both=(t,f)=>`<span class="zh">${f(t.zh)}</span><span class="en">${f(t.en)}</span>`;
 const lines=(p,l)=>p.segments.map(s=>words(s[l])).join(p.type==='cover'?'<br>':l==='en'?' ':'');
-const sheet=p=>`<article class="page${p.type==='cover'?' cover':''}"><div class="art"><img src="${safe(p.image.src)}" alt="${safe(p.image.alt)}" draggable="false"></div><div class="text">`
+const sheet=p=>`<article class="page${p.type==='cover'?' cover':''}"><div class="art" style="--pic:url('${safe(p.image.src)}')"><img src="${safe(p.image.src)}" alt="${safe(p.image.alt)}" draggable="false"></div><div class="text">`
   +(p.heading?`<h2>${both(p.heading,safe)}</h2>`:'')
   +(p.segments?`<p class="zh"><span>${lines(p,'zh')}</span>${p.type==='cover'?'':'<b class="peek" role="button" tabindex="0">點一下看中文</b>'}</p><p class="en">${lines(p,'en')}</p>`:'')
   +(p.type==='cover'?'<p class="hint">點右邊往後翻，點左邊往前翻</p>':'')
@@ -16,6 +16,7 @@ const sheet=p=>`<article class="page${p.type==='cover'?' cover':''}"><div class=
   +'</div></article>';
 function load(b,start=0){
   id=b.id;glossary=b.glossary||{};sound=b.pages.map(p=>p.audio);
+  book.classList.toggle('portrait',!!b.portrait);
   book.innerHTML=b.pages.map(sheet).join('')+'<svg id="fx" aria-hidden="true"></svg><span id="more" aria-hidden="true">下面還有 ↓</span>';
   pages=[...book.querySelectorAll('.page')];fx=$('fx');more=$('more');turn=null;down=null;
   status.textContent='';

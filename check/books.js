@@ -39,7 +39,7 @@ function check(file){
     image(where,p.image?.src);if(!has(p.image?.alt))fail(where,'圖片沒有文字說明 alt');
     if(p.heading)pair(where,'小標題',p.heading);
     if(p.quoteZh!==undefined&&!HAN.test(p.quoteZh))fail(where,'quoteZh 要是中文');
-    if(p.type==='end'){if(!has(p.credit))fail(where,'少了出處 credit');return}
+    if(p.type==='end'){if(!has(p.credit))fail(where,'少了出處 credit');if(!p.segments)return}
     if(!p.segments?.length){fail(where,'沒有句子');return}
     p.segments.forEach((s,n)=>{
       pair(where,`第 ${n+1} 句`,s);
@@ -48,12 +48,19 @@ function check(file){
         if(/\[\[|\]\]/.test(plain(t)))fail(where,'難字記號寫壞了，要寫成 [[字|id]]：'+t);
       }
     });
-    const en=p.segments.map(s=>has(s.en)?plain(s.en):'').join(' ');
+    const en=[...p.segments.map(s=>has(s.en)?plain(s.en):''),...(p.type==='end'&&p.quote?[p.quote]:[])].join(' ');
+    // 廣播劇：每個引號都要寫是誰在講
+    if(b.cast)for(const [t,who=[]] of [...p.segments.map(s=>[s.en,s.who]),...(p.type==='end'&&p.quote?[[p.quote,p.quoteWho]]:[])]){
+      const n=(t||'').split('“').length-1;
+      if(n!==who.length)fail(where,`有 ${n} 個引號，who 卻寫了 ${who.length} 個人：${t}`);
+      for(const w of who)if(!b.cast[w])fail(where,'cast 裡沒有這個角色：'+w);
+    }
     if(!p.audio)silent++;
     else if(!fs.existsSync(path.join(ROOT,p.audio)))fail(where,'找不到錄音 '+p.audio);
     else{
       const log=path.join(path.dirname(p.audio),'said.json');
-      try{said[log]??=JSON.parse(fs.readFileSync(path.join(ROOT,log),'utf8')).said}catch{fail(where,'讀不到 '+log);return}
+      try{if(!said[log]){const old=JSON.parse(fs.readFileSync(path.join(ROOT,log),'utf8'));said[log]=old.said;
+        if(JSON.stringify(old.cast)!==JSON.stringify(b.cast))fail(file,'換過配音的人，錄音還是舊的，要重跑 voice/make.py')}}catch{fail(where,'讀不到 '+log);return}
       if(said[log][p.audio]!==en)fail(where,'英文改過了，錄音還是舊的，要重跑 voice/make.py');
     }
     if(en.length>130)hint(where,`英文有 ${en.length} 個字母，超過 130，手機上字會變小`);

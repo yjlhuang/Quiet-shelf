@@ -2,6 +2,7 @@
 const vh=()=>document.documentElement.style.setProperty('--vh',innerHeight+'px');vh();addEventListener('resize',vh);
 Books.then(()=>{
 const case_=document.querySelector('.case'),stage=$('stage'),hand=$('hand'),scrim=$('scrim'),back=$('back'),reader=$('reader'),room=$('room');
+const TOP=3; // 上層放幾本，其他在下層
 const ready=b=>b.pages.length>0;
 const make=b=>{
   const e=document.createElement('div');e.className='bk'+(ready(b)?' ready':'');
@@ -9,17 +10,17 @@ const make=b=>{
   const zh=safe(b.title.zh),en=safe(b.title.en);
   e.innerHTML=`<div class="rear"></div><div class="edge"></div>
   <div class="leafs">${ready(b)?`<q>${en}</q><span>${zh}</span>`:`<q>${safe(b.hook.en)}</q><span>${safe(b.hook.zh)}</span><em>這本還在寫</em>`}</div>
-  <div class="flap"><div class="inside"></div><div class="front"><img src="${safe(b.cover)}" alt="" draggable="false"><div><strong>${zh}</strong><i>${en}</i></div></div></div>`;
+  <div class="flap"><div class="inside"></div><div class="front"><img src="${safe(b.cover)}" alt="" draggable="false">${b.style.titled?'':`<div><strong>${zh}</strong><i>${en}</i></div>`}</div></div>`;
   return e;
 };
 $('bulbs').innerHTML=[24,49,74,122,146,171,219,244,268,316,341,366].map(x=>{const m=[[0,2,49,30,98,6],[98,6,146,32,195,8],[195,8,244,32,292,6],[292,6,341,30,390,2]][x/97.6|0],t=(x-m[0])/(m[4]-m[0]),y=(1-t)**2*m[1]+2*t*(1-t)*m[3]+t*t*m[5];return`<circle cx="${x}" cy="${y+5}" r="15" fill="url(#lit)"/><ellipse cx="${x}" cy="${y+5}" rx="2.6" ry="3.8" fill="#fff3bd"/>`}).join('');
 const slots=SHELF.map((b,n)=>{
   const s=document.createElement('button');s.className='slot'+(ready(b)?' ready':'');s.id='book-'+b.id;
   s.setAttribute('aria-label',`${b.title.zh} ${b.title.en}${ready(b)?'，可以讀':'，準備中'}`);
-  const k=make(b);k.style.setProperty('--h',n<2?'var(--H)':'calc(var(--H)*.72)');
+  const k=make(b);k.style.setProperty('--h',n<TOP?'calc(var(--H)*.8)':'calc(var(--H)*.72)');
   k.querySelector('.leafs').remove();k.querySelector('.inside').remove(); // 架上看不到裡面，不用畫
   const tag=document.createElement('span');tag.className='tag';tag.textContent=ready(b)?'先讀我':'準備中';
-  s.append(k,tag);s.onclick=()=>take(n);$(n<2?'ledge0':'ledge1').append(s);return s;
+  s.append(k,tag);s.onclick=()=>take(n);$(n<TOP?'ledge0':'ledge1').append(s);return s;
 });
 
 /* 手指在封面上滑 */

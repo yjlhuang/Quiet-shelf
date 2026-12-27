@@ -1,0 +1,38 @@
+{
+  "cast": {
+    "narrator": {
+      "voice": "af_heart"
+    },
+    "julian": {
+      "voice": "bm_george"
+    },
+    "claire": {
+      "voice": "af_bella",
+      "pitch": 1.08
+    },
+    "grandma": {
+      "voice": "bf_emma",
+      "pitch": 0.94
+    },
+    "cousin": {
+      "voice": "am_michael"
+    }
+  },
+  "speed": 0.8,
+  "said": {
+    "audio/clause-five/0.mp3": "One spilled latte. One fake-fiancée contract. And one date in the corner she forgot to check.",
+    "audio/clause-five/1.mp3": "Mr. Vance was a Tuesday regular—same black coffee, same icy face. Claire loved teasing him. Until the rainy morning she tripped and launched an iced latte straight onto his tailored suit.",
+    "audio/clause-five/2.mp3": "He did not yell. He calmly dabbed the stain and flashed a dangerously arrogant smirk. “Relax. I don’t want your money. You couldn’t afford the dry cleaning anyway.”",
+    "audio/clause-five/3.mp3": "With a blinding glint on his glasses, he slid a crisp white contract across the counter. “Friday’s party. Pretend to be my fiancée. One evening, zero feelings, and we’re even.”",
+    "audio/clause-five/4.mp3": "Claire’s eyes stopped at the last line: “Clause Five: Party B shall not laugh at Party A.” He was completely ridiculous. Still, remembering the price of that suit, she signed.",
+    "audio/clause-five/5.mp3": "On Friday, he rented the whole boutique and leaned in close to fasten her necklace. “Don’t move. You’re trembling,” he murmured. “You set the AC to sixteen degrees, Julian,” she replied flatly.",
+    "audio/clause-five/6.mp3": "His eyes darkened. He braced one hand against the mirror, trapping her in a shower of dramatic lighting. “Careful, Claire. You are playing with fire.” She blinked. “Did you practice that line in the mirror?”",
+    "audio/clause-five/7.mp3": "At the grand banquet, a smug cousin and his date circled Claire, mocking her shoes and her job. “Since when does Julian recruit fiancées from a corner café?”",
+    "audio/clause-five/8.mp3": "Julian stepped smoothly behind her, his warm hand steady on her waist, wearing a lethally polite smile. Three icy sentences left his cousin speechless. For one second, Claire’s heart actually skipped a beat.",
+    "audio/clause-five/9.mp3": "Claire slipped onto the moonlit balcony, where Grandma Evelyn handed her a warm cup of tea. “Don’t feel bad about the suit, dear. It was on sale—I only told him charcoal looked nice on him.”",
+    "audio/clause-five/10.mp3": "“He goes to your café because he loves trading jokes with you. Now check the date on that paper.” Claire unfolded it and gasped. He had drafted the contract three weeks ago—and spent twenty-one days too shy to ask her out.",
+    "audio/clause-five/11.mp3": "Julian stepped outside and froze. His cool composure shattered, and his face turned bright red. He grabbed his glasses in panic. “Clause Five! You are strictly forbidden to laugh at me!”",
+    "audio/clause-five/12.mp3": "Claire grinned and pressed the folded contract back against his chest. “Then I’d like to renew it.” “No fake dates this time—and I get to laugh whenever I want.” Still blushing, Julian finally gave her a real smile.",
+    "audio/clause-five/13.mp3": "He pulled a second contract from his jacket, already signed. Claire checked the corner. Same date: three weeks ago. “Clause Five: deleted. Clause Six: Party B must laugh at Party A at least once a day.”"
+  }
+}

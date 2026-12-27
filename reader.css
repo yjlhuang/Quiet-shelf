@@ -30,6 +30,10 @@ body[data-lang=zh] .page .en{display:none}
 body[data-lang=en] .page .zh{display:none}
 .credit{font-size:.88em;line-height:1.6}
 .credit .q{font-family:var(--en);font-size:1.1em}
+/* 最後一頁還有劇情時，結尾金句自己一行 */
+p+.credit{margin-top:.35em;line-height:1.4}
+p+.credit .q{display:block;font-size:1.1em;line-height:1.3;color:var(--vera)}
+p+.credit br{display:none}
 .cover h2{font-size:1.9em;letter-spacing:.04em}
 .cover h2 .en{font-size:.7em;letter-spacing:0}
 #reader nav{flex:none;display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #3d465f;padding:5px max(14px,calc((100% - 980px)/2))}
@@ -45,6 +49,11 @@ body[data-lang=en] .page .zh{display:none}
 .tall .art{flex:none;height:38%}
 #more{position:absolute;z-index:4;left:50%;bottom:8px;transform:translateX(-50%);padding:3px 14px;border-radius:99px;background:#1d2130e6;color:var(--paper);font-size:14px;line-height:1.6;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
 #more.on{opacity:1}
+
+/* 直式插圖的書（JSON 寫 "portrait": true）：整張圖都看得到，不裁切。兩邊空的地方墊同一張圖的模糊版 */
+.portrait .art::before{content:"";position:absolute;inset:-24px;background:var(--pic) 50% 30%/cover;filter:blur(16px) brightness(.8)}
+.portrait .art img{object-fit:contain}
+@media(min-aspect-ratio:11/10){.book.portrait .art{flex:none;height:calc(100% - 22px);aspect-ratio:807/1100}}
 
 /* 難字和小卡 */
 .word{position:relative;text-decoration:underline dotted #8e3b4699;text-decoration-thickness:2px;text-underline-offset:.2em}
