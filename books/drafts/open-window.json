@@ -24,7 +24,7 @@
       },
       "segments": [
         { "zh": "十月的傍晚很冷，有一扇窗卻一直開著。", "en": "One window, left open on a cold October evening." },
-        { "zh": "翻開前，先別相信任何人。", "en": "Before you turn the page, [[trust|trust]] no one." }
+        { "zh": "翻開前，先別相信任何人。", "en": "Before you turn the page, trust no one." }
       ],
       "audio": "audio/drafts/open-window/0.mp3"
     },
@@ -48,7 +48,7 @@
       },
       "segments": [
         { "zh": "「阿姨等一下就下來。」薇拉說。", "en": "“My aunt will be down soon,” says Vera." },
-        { "zh": "她仔細打量他。", "en": "She looks at him [[carefully|carefully]]." },
+        { "zh": "她仔細打量他。", "en": "She looks at him carefully." },
         { "zh": "「所以，我們家的事您都不知道？」", "en": "“So you know nothing about us?”" }
       ],
       "audio": "audio/drafts/open-window/2.mp3"
@@ -72,7 +72,7 @@
         "alt": "薇拉一臉難過，窗外空空的，只有一隻小獵犬的影子"
       },
       "segments": [
-        { "zh": "「可憐的阿姨覺得，他們有一天會帶著那隻棕色小狗回來。", "en": "“My [[poor|poor]] aunt thinks they will come back one day, with their little brown dog." },
+        { "zh": "「可憐的阿姨覺得，他們有一天會帶著那隻棕色小狗回來。", "en": "“My poor aunt thinks they will come back one day, with their little brown dog." },
         { "zh": "所以這扇窗一直開著。」", "en": "That is why the window is always open.”" }
       ],
       "audio": "audio/drafts/open-window/4.mp3"
@@ -84,7 +84,7 @@
         "alt": "阿姨笑著端茶走進來"
       },
       "segments": [
-        { "zh": "「窗開著，您不介意吧？」阿姨開心地說。", "en": "“I hope you don't [[mind|mind]] the open window,” her aunt says [[cheerfully|cheerfully]]." },
+        { "zh": "「窗開著，您不介意吧？」阿姨開心地說。", "en": "“I hope you don't mind the open window,” her aunt says [[cheerfully|cheerfully]]." },
         { "zh": "「我先生和弟弟們快到家了。」", "en": "“My husband and brothers will be home soon.”" }
       ],
       "audio": "audio/drafts/open-window/5.mp3"
@@ -97,7 +97,7 @@
       "segments": [
         { "zh": "納特爾一直講自己的病。", "en": "Mr. Nuttel talks and talks about his health." },
         { "zh": "她根本沒在聽。", "en": "She is not really listening." },
-        { "zh": "她一直看著他背後的窗。", "en": "She [[keeps|keep]] looking at the window behind him." }
+        { "zh": "她一直看著他背後的窗。", "en": "She keeps looking at the window behind him." }
       ],
       "audio": "audio/drafts/open-window/6.mp3"
     },
@@ -120,7 +120,7 @@
         "alt": "夕陽裡三個黑影和一隻狗走向窗口"
       },
       "segments": [
-        { "zh": "三個帶槍的男人，正穿過昏暗的草地。", "en": "Three men with guns are [[crossing|cross]] the dark grass." },
+        { "zh": "三個帶槍的男人，正穿過昏暗的草地。", "en": "Three men with guns are crossing the dark grass." },
         { "zh": "他們一點聲音都沒有。", "en": "They make no sound." },
         { "zh": "其中一個拿著白色外套。", "en": "One carries a white coat." },
         { "zh": "一隻棕色的狗跟在後面。", "en": "A brown dog follows." }
@@ -159,7 +159,7 @@
       },
       "segments": [
         { "zh": "「那個人是誰？他跑什麼？」姨丈問。", "en": "“Who was that man? Why did he run?” asks her uncle." },
-        { "zh": "他靴子上都是泥，而且活得好好的。", "en": "His boots are [[muddy|muddy]], and he is very much [[alive|alive]]." }
+        { "zh": "他靴子上都是泥，而且活得好好的。", "en": "His boots are [[muddy|muddy]], and he is very much alive." }
       ],
       "audio": "audio/drafts/open-window/11.mp3"
     },
@@ -169,8 +169,8 @@
         "alt": "薇拉微笑著，想像出野狗和墳墓"
       },
       "segments": [
-        { "zh": "「大概是怕狗吧。」薇拉冷靜地說。", "en": "“Maybe he is afraid of dogs,” says Vera [[calmly|calmly]]." },
-        { "zh": "「他以前被野狗追進墓園。", "en": "“Wild dogs once [[chased|chase]] him into a graveyard." },
+        { "zh": "「大概是怕狗吧。」薇拉冷靜地說。", "en": "“Maybe he is afraid of dogs,” says Vera calmly." },
+        { "zh": "「他以前被野狗追進墓園。", "en": "“Wild dogs once chased him into a graveyard." },
         { "zh": "在挖好的空墳裡躲了一整晚。」", "en": "He hid in an open [[grave|grave]] all night.”" }
       ],
       "audio": "audio/drafts/open-window/12.mp3"
@@ -188,23 +188,11 @@
     }
   ],
   "glossary": {
-    "trust": {
-      "word": "trust",
-      "pos": "v.",
-      "zh": "相信",
-      "example": "I trust my best friend."
-    },
     "nerves": {
       "word": "nerves",
       "pos": "n.",
       "zh": "神經；緊繃的情緒",
       "example": "Loud noise is bad for my nerves."
-    },
-    "carefully": {
-      "word": "carefully",
-      "pos": "adv.",
-      "zh": "仔細地",
-      "example": "Read the question carefully."
     },
     "bog": {
       "word": "bog",
@@ -218,29 +206,11 @@
       "zh": "吞下去",
       "example": "The snake swallowed an egg."
     },
-    "poor": {
-      "word": "poor",
-      "pos": "adj.",
-      "zh": "這裡是「可憐的」，不是「窮」",
-      "example": "The poor cat is all wet."
-    },
-    "mind": {
-      "word": "mind",
-      "pos": "v.",
-      "zh": "介意",
-      "example": "Do you mind if I sit here?"
-    },
     "cheerfully": {
       "word": "cheerfully",
       "pos": "adv.",
       "zh": "開心地",
       "example": "She waved at us cheerfully."
-    },
-    "keep": {
-      "word": "keep",
-      "pos": "v.",
-      "zh": "keep + V-ing：一直做",
-      "example": "He keeps asking the same question."
     },
     "stare": {
       "word": "stare",
@@ -253,12 +223,6 @@
       "pos": "n.",
       "zh": "驚恐",
       "example": "He looked at the spider in horror."
-    },
-    "cross": {
-      "word": "cross",
-      "pos": "v.",
-      "zh": "穿過",
-      "example": "Look both ways before you cross the road."
     },
     "grab": {
       "word": "grab",
@@ -289,24 +253,6 @@
       "pos": "adj.",
       "zh": "沾滿泥巴的",
       "example": "Take off your muddy shoes."
-    },
-    "alive": {
-      "word": "alive",
-      "pos": "adj.",
-      "zh": "活著的",
-      "example": "The fish is still alive."
-    },
-    "calmly": {
-      "word": "calmly",
-      "pos": "adv.",
-      "zh": "冷靜地",
-      "example": "She answered calmly."
-    },
-    "chase": {
-      "word": "chase",
-      "pos": "v.",
-      "zh": "追",
-      "example": "The dog chased the ball."
     },
     "grave": {
       "word": "grave",

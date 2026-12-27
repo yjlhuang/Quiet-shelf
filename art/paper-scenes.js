@@ -4,13 +4,26 @@ const at=(x,y,s,f=1)=>p=>p.map(([a,b])=>[x+a*s*f,y+b*s]);
 const arch=(x,y,w,h,r)=>{const p=[[x,y+h],[x,y+r]];for(let i=0;i<=24;i++){const a=Math.PI+Math.PI*i/24;p.push([x+w/2+Math.cos(a)*w/2,y+r+Math.sin(a)*r])}return p.concat([[x+w,y+h]])};
 const sky=(c,cols,h)=>{const g=c.createLinearGradient(0,0,0,h);cols.forEach((s,i)=>g.addColorStop(i/(cols.length-1),s));c.fillStyle=g;c.fillRect(0,0,W,H);c.globalAlpha=.7;c.fillStyle=c.createPattern(GRAIN,'repeat');c.fillRect(0,0,W,H);c.globalAlpha=1};
 const vignette=(c,a=.6)=>{const v=c.createRadialGradient(600,450,420,600,450,860);v.addColorStop(0,'rgba(14,6,30,0)');v.addColorStop(1,`rgba(14,6,30,${a})`);c.fillStyle=v;c.fillRect(0,0,W,H)};
+/* 五官：簡單的線條和色塊，不分層、不打陰影。K 是最深的墨色 */
+const K='#1b1430';
+const ink=(q,x,y,s,d,w,col,fill)=>{q.save();q.translate(x,y);q.scale(s,s);q.lineCap=q.lineJoin='round';const P=new Path2D(d);if(fill){q.fillStyle=fill;q.fill(P)}if(w){q.lineWidth=w;q.strokeStyle=col;q.stroke(P)}q.restore()};
+const BROW={calm:'M-39 -20 Q-26 -27 -12 -20 M12 -21 Q26 -30 40 -21',sly:'M-40 -19 Q-27 -25 -12 -17 M12 -25 Q26 -37 41 -26',worry:'M-40 -17 Q-28 -29 -12 -30 M12 -30 Q28 -29 40 -17',up:'M-41 -30 Q-27 -41 -12 -33 M12 -33 Q27 -41 41 -30'};
+const features=(q,x,y,s,{mood='open',look=0,eye='#7a4a28',brow='calm',browC='#352849',mouth='flat',blush=.5,shade='#d08f6c',lash=0}={})=>{const S=(d,w,c)=>ink(q,x,y,s,d,w,c),F=(d,c)=>ink(q,x,y,s,d,0,0,c),dot=(cx,cy,r,c,ry=r)=>F(`M${cx-r} ${cy} a${r} ${ry} 0 1 0 ${r*2} 0 a${r} ${ry} 0 1 0 ${-r*2} 0Z`,c);
+ q.save();q.globalAlpha=blush;dot(-33,25,11,'#ec8d82',7);dot(34,25,11,'#ec8d82',7);q.restore();
+ for(const e of[-26,24]){if(mood==='happy'){S(`M${e-13} 2 Q${e} -13 ${e+13} 2`,4,K);continue}
+  const w=mood==='wide',h=w?17:mood==='half'?9:12,r=w?6:8,ball=`M${e-14} 2 Q${e} ${2-h*1.5} ${e+14} 2 Q${e} ${2+h*(w?1.5:1)} ${e-14} 2Z`;F(ball,'#fffdf4');
+  q.save();q.translate(x,y);q.scale(s,s);q.clip(new Path2D(ball));q.scale(1/s,1/s);q.translate(-x,-y);dot(e+look*5,1,r,eye);dot(e+look*5,1,r*.5,K);dot(e+look*5+2.5,-2,r*.26,'#fff');q.restore();
+  S(`M${e-16} 2 Q${e} ${1-h*1.55} ${e+16} 2`,w?3:4,K)}
+ S(BROW[brow],3.6,browC);S('M1 10 Q-3 21 3 23',2.2,shade);if(lash)S('M-40 -1 L-46 -6 M41 -1 L47 -6',2.6,K);
+ if(mouth==='smirk')S('M-15 40 Q5 49 26 34 Q30 32 31 28',3.6,'#b23f53');if(mouth==='sad')S('M-12 45 Q2 35 16 45',3.4,'#b23f53');if(mouth==='flat')S('M-11 42 H14',3.4,'#8a4a44');if(mouth==='wavy')S('M-17 42 q6 -7 11 0 q6 7 12 0 q6 -7 12 0',3.4,'#9a4650');
+ if(mouth==='smile'){F('M-20 34 Q2 42 24 34 Q18 58 2 58 Q-14 57 -20 34Z','#8e2f42');F('M-16 37 Q2 43 20 37 L17 43 Q2 48 -13 43Z','#fff')}
+ if(mouth==='o'){dot(2,44,9,'#7b2436',12);dot(2,50,6,'#d8717a',4.5)}
+ if(mouth==='scream'){dot(2,42,15,'#6d1f30',19);dot(2,52,10,'#d8717a',8);F('M-9 29 Q2 24 13 29 L11 34 Q2 31 -7 34Z','#fff')}};
 /* 薇拉。臉寬約 90、高約 130，(0,0) 在兩眼中間。look 是看的方向 -1~1；mood 是 sly 或 wide */
 const vera=(q,x,y,s,{look=-1,mood='sly',seed=700,skin='#f6cfae',skin2='#e9b793',bow=1}={})=>{const T=at(x,y,s);let n=seed;
  const p=(P,col,o={})=>piece(q,(typeof P==='string'?[path(P)]:[P]).map(T),col,{seed:n++,rough:.9,blur:8,sdx:3,sdy:5,salpha:.42,shade:.12,rim:.9,...o,...(o.within?{within:[T(o.within)]}:{})});
- const hair=['#2a2147','#372b5a','#221a3b','#43356b','#2f254f'],strand=(a,b,c,w0,w1,i,o={})=>p(ribbon(quad(a,b,c,26),w0,w1),hair[i%5],{blur:6,sdx:2,sdy:3,salpha:.45,shade:.1,...o});
- /* 後面的長髮 */
- p('M-56 128 Q-76 60 -65 0 Q-70 -92 0 -100 Q72 -92 66 0 Q78 62 60 128 Q30 140 0 136 Q-30 140 -56 128Z',hair[2],{blur:16,sdx:6,sdy:10});
- for(let i=0;i<4;i++){strand([-46+i*4,-30],[-66+i*7,50],[-58+i*8,136-i*5],15,7,i);strand([50-i*4,-30],[70-i*7,50],[62-i*8,138-i*5],15,7,i+1)}
+ /* 後面的長髮：一整塊剪影 */
+ p('M-55 150 Q-69 60 -63 2 Q-69 -92 -5 -100 Q65 -102 63 -14 Q65 70 79 150Z','#241c3d',{blur:16,sdx:6,sdy:10});
  /* 洋裝：一片一片接起來 */
  p('M-14 38 H14 V92 H-14Z',skin2,{salpha:0,rim:0,shade:.3});
  p('M-96 176 Q-94 104 -46 88 L-14 82 Q0 100 14 82 L46 88 Q94 104 96 176Z','#a32f46',{blur:14,sdy:-2});
@@ -19,28 +32,14 @@ const vera=(q,x,y,s,{look=-1,mood='sly',seed=700,skin='#f6cfae',skin2='#e9b793',
  p([[-6,98],[6,98],[7,178],[-7,178]],'#b83f55',{blur:4});for(const y of[112,130,148])p(E(0,y,2.6,2.6,0,16),'#edc06a',{rough:.3,blur:3,rim:.5});
  for(const f of[-1,1]){p([[0,96],[f*12,79],[f*24,78],[f*40,88],[f*27,113]].map(a=>a),'#fbf1dc',{blur:8});p([[0,96],[f*12,79],[f*21,95],[f*27,113]],'#e8d9bd',{salpha:.2,blur:3})}
  p([[0,97],[-13,91],[-14,103]],'#edb54c',{blur:5});p([[0,97],[13,91],[14,103]],'#d99b33',{blur:5});p(E(0,97,3.6,3.6,0,18),'#f5cd74',{rough:.3,blur:3});
- /* 臉 */
- p('M-46 -20 Q-50 22 -40 40 Q-25 62 0 64 Q25 62 40 40 Q50 22 46 -20 Q40 -64 0 -66 Q-40 -64 -46 -20Z',skin,{tex:.5,blur:14,sdx:3,sdy:9,salpha:.5,shade:.06});
- p('M40 -40 Q50 -14 47 14 Q42 50 6 64 Q33 48 38 18 Q41 -12 40 -40Z',skin2,{tex:.5,salpha:.12,blur:3,rim:.3,shade:0});
- for(const f of[-1,1])p(E(f*29,30,8.5,5.6,f*-.12),mood==='wide'?skin2:f<0?'#f0a796':'#e59a85',{salpha:.1,blur:2,rim:.35,shade:0});
- /* 眼睛：眼白、虹膜、瞳孔、眼皮都是分開的紙 */
- const face=p;for(const f of[-1,1]){const cx=f*21,wide=mood==='wide',lift=P=>(typeof P==='string'?path(P,1):P).map(([a,b])=>[cx+(a-cx)*1.08,5+b*1.16]),p=(P,c2,o={})=>face(lift(P),c2,o.within?{...o,within:lift(o.within)}:o),ey=path(wide?`M${cx-13} 2 Q${cx-10} -14 ${cx} -15 Q${cx+10} -14 ${cx+13} 2 Q${cx+8} 14 ${cx} 14 Q${cx-8} 14 ${cx-13} 2Z`:`M${cx-14*f} 1 Q${cx-7*f} -9 ${cx+3*f} -9 Q${cx+11*f} -8 ${cx+15*f} -2 Q${cx+9*f} 9 ${cx} 9 Q${cx-9*f} 9 ${cx-14*f} 1Z`,1),ix=cx+look*(wide?2:5.4),iy=wide?0:.2,r=wide?6.6:8.2,k={within:ey,rough:.2,salpha:.25,blur:2,sdx:0,sdy:1,rim:.4,shade:0,tex:.5};
-  p(ey,'#fffaf0',{rough:.3,salpha:.25,blur:4,sdx:0,sdy:0,shade:0,rim:.5});p(E(ix,iy,r,r),'#8a4d22',k);p(E(ix,iy+r*.35,r*.72,r*.5),'#c07a35',{...k,salpha:0});p(E(ix,iy,r*.5,r*.5),'#1b1226',k);p(E(ix+r*.34,iy-r*.38,r*.24,r*.24,0,14),'#fffdf4',{...k,salpha:0,rim:0});
-  if(!wide)p(`M${cx-16*f} -2 Q${cx-8*f} -14 ${cx+4*f} -14 Q${cx+13*f} -13 ${cx+17*f} -6 L${cx+16*f} -3 Q${cx+9*f} -6.5 ${cx+2*f} -6 Q${cx-7*f} -5 ${cx-14*f} 2Z`,'#efbf9c',{rough:.3,blur:3,sdx:0,sdy:2,salpha:.35,rim:.5,shade:0});
-  p(wide?`M${cx-15*f} 2 Q${cx-11*f} -17 ${cx} -17.5 Q${cx+12*f} -17 ${cx+18*f} -4 Q${cx+10*f} -13.5 ${cx} -14 Q${cx-9*f} -13 ${cx-15*f} 2Z`:`M${cx-15*f} 2.5 Q${cx-7*f} -6.5 ${cx+3*f} -7 Q${cx+11*f} -7 ${cx+18*f} -5.5 Q${cx+16*f} -2.4 ${cx+14.5*f} -2 Q${cx+9*f} -4.8 ${cx+2*f} -4.8 Q${cx-7*f} -4 ${cx-15*f} 2.5Z`,'#1e1530',{rough:.3,blur:2,sdx:0,sdy:1,salpha:.3,rim:.3,shade:0})}
- /* 眉毛：一高一低就是在打主意 */
- const br=mood==='wide'?[[[-34,-26],[-22,-36],[-10,-30]],[[34,-26],[22,-36],[10,-30]]]:[[[-36,-17],[-24,-24],[-9,-17]],[[38,-26],[25,-35],[10,-23]]];br.forEach(b=>p(ribbon(quad(...b),1.8,4.4),'#2f254f',{rough:.3,blur:2,sdx:0,sdy:1,salpha:.3,rim:.4,shade:0}));
- /* 鼻子是一道摺痕 */
- p('M1 14 L-4 27 Q-1 30.500 4 28 L3 25Z',skin2,{rough:.2,salpha:.2,blur:2,sdx:1,sdy:1,rim:.4,shade:0});
- if(mood==='wide'){p(E(0,46,8.5,11.5),'#7a2234',{rough:.4,salpha:.15,blur:2,rim:.4});p(E(0,52,5.6,4.4),'#d8707a',{rough:.3,salpha:0,rim:.3,within:E(0,46,7.6,10.6)})}
- else{p('M-8 45.500 Q4 46 15 40.500 Q9 50.500 1 50.500 Q-5 50 -8 45.500Z','#dc8078',{rough:.3,blur:2,sdx:0,sdy:1.5,salpha:.3,rim:.5,shade:.1});p('M-14 43 Q2 46.500 18 37 Q22 34.500 21.500 32 Q25 36.500 19 39.500 Q3 49 -14 44.300Z','#8a3440',{rough:.2,salpha:0,rim:0,shade:0})}
- /* 瀏海：從分線往兩邊撥 */
- p('M-54 22 Q-62 -80 0 -86 Q62 -80 55 22 Q52 -14 40 -32 Q8 -34 -14 -62 Q-26 -36 -43 -24 Q-50 -6 -54 22Z',hair[0],{blur:12,sdx:2,sdy:7,salpha:.5});
- [[[-14,-82],[-48,-74],[-55,38],12,1.5,1],[[-13,-80],[-38,-70],[-49,12],13,1.5,3],[[-13,-78],[-28,-60],[-41,-10],13,1.5,4],
-  [[-15,-76],[-14,-50],[-27,-17],13,1.5,0],[[-14,-74],[-4,-50],[-13,-20],12,1.5,3],[[-13,-75],[6,-54],[4,-24],13,1.5,1],
-  [[-10,-83],[54,-84],[57,36],12,1.5,1],[[-10,-81],[44,-78],[52,14],13,1.5,4],[[-11,-79],[34,-68],[45,-6],14,1.5,3],[[-12,-76],[18,-54],[24,-20],14,1.5,2],[[-12,-77],[28,-62],[36,-14],14,1.5,1]].forEach(a=>strand(...a));
+ /* 臉：一張乾淨的紙，五官只用線條 */
+ p('M-47 -14 Q-49 38 -27 54 Q-12 67 2 66 Q18 66 30 54 Q49 36 47 -14 Q45 -64 0 -64 Q-45 -64 -47 -14Z',skin,{tex:.45,blur:12,sdx:2,sdy:7,salpha:.45,shade:0,rim:.6});
+ features(q,x,y,s,{look,...(mood==='wide'?{mood:'wide',brow:'up',mouth:'o',blush:0}:{mood:'half',brow:'sly',mouth:'smirk'}),eye:'#a5602a',browC:'#352849',lash:1});
+ /* 瀏海：一整塊，不切碎 */
+ p('M-55 2 Q-59 -74 -1 -78 Q59 -76 55 2 Q49 -28 33 -40 Q29 -26 19 -22 Q21 -34 17 -44 Q-5 -24 -35 -24 Q-47 -16 -55 2Z','#30264f',{blur:9,sdx:2,sdy:5,salpha:.45});
+ ink(q,x,y,s,'M-35 -52 Q-19 -66 3 -66 M31 -54 Q43 -44 47 -28',2,'#5a4a80');
  /* 蝴蝶結 */
- if(bow){const B=(P,col,o)=>p(P.map(([a,b])=>[34+(a*.94+b*.34),-72+(-a*-.34+b*.94)]),col,{blur:7,...o});
+ if(bow){const B=(P,col,o)=>p(P.map(([a,b])=>[40+(a*.94-b*.34),-68+(a*.34+b*.94)]),col,{blur:7,...o});
   B([[-3,3],[-15,20],[-6,22],[2,6]],'#c98a2a');B([[3,3],[14,22],[6,24],[-1,6]],'#d99b33');
   for(const f of[-1,1]){B([[0,0],[f*10,-10],[f*26,-13],[f*29,2],[f*25,12],[f*9,7]],'#edb54c',{blur:9});B([[0,0],[f*29,2],[f*25,12],[f*9,7]],'#cf9230',{salpha:.2,blur:3});B([[0,0],[f*13,-3],[f*19,-9],[f*10,-10]],'#f8d483',{salpha:.2,blur:3})}
   B(E(0,0,5.5,6.5,0,20),'#f5cd74',{blur:6})}};
@@ -64,7 +63,7 @@ layer(c,W,H,q=>{piece(q,[rect(-30,34,690,22)],'#d8a24c',{seed:670,rough:1,shade:
 /* 牆裙 */
 layer(c,W,H,q=>{piece(q,[rect(-30,770,1260,170)],'#6d4531',{seed:680,rough:1.2,shade:.25});piece(q,[rect(-30,758,1260,20)],'#8d5d3e',{seed:681,rough:1,blur:8})},{blur:16,sdy:-4});
 /* 薇拉，窗外的光打在左邊 */
-layer(c,W,H,q=>vera(q,772,430,3.05,{look:-1}),{blur:34,sdx:14,sdy:18,salpha:.6,back:'#ffd9a0',ba:.3});
+layer(c,W,H,q=>vera(q,772,440,3.05,{look:-.7}),{blur:34,sdx:14,sdy:18,salpha:.6,back:'#ffd9a0',ba:.3});
 /* 茶 */
 layer(c,W,H,q=>{piece(q,[rect(-30,822,610,120)],'#9c6540',{seed:690,rough:1.2,shade:.3});piece(q,[rect(-30,812,622,18)],'#b97c4f',{seed:691,rough:1,blur:7})},{blur:20,sdy:-4,sdx:6});
 layer(c,W,H,q=>cup(q,330,768,2.5),{blur:14,sdy:8});
