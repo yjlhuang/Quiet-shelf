@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>合約第五條：試玩版</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<link href="play.css" rel="stylesheet">
+</head>
+<body>
+<div id="soft"></div>
+<main id="game">
+  <div id="art"><div id="move"></div><div id="dim"></div></div>
+
+  <header>
+    <div id="meter" hidden>
+      <p><b>Julian’s Composure</b> 總裁高冷值</p>
+      <div class="bar"><i id="fill"></i><span id="shards" aria-hidden="true"></span></div>
+      <output id="cool">100%</output><span id="hit" aria-hidden="true"></span>
+    </div>
+    <button id="voice" hidden aria-pressed="true">聲音：開</button>
+  </header>
+
+  <section id="box" hidden>
+    <b id="name"></b>
+    <div id="say" aria-live="polite"><p class="en" id="en"></p><p class="zh" id="zh" hidden></p></div>
+    <div id="options" hidden></div>
+    <div class="row"><button id="peek" aria-pressed="false">看中文</button><button id="again">再聽一次</button><button id="next">下一句 ▾</button></div>
+  </section>
+
+  <section id="start">
+    <p class="lead">你是克萊兒，剛把冰拿鐵潑在總裁身上。<br>選一句話回他，看他能高冷多久。</p>
+    <button class="big" id="go">開始</button>
+    <p class="small">有配音。點畫面看下一句，畫虛線的字可以點。</p>
+  </section>
+
+  <section id="end" hidden></section>
+  <div id="card" role="status" hidden></div>
+</main>
+<script src="play.js"></script>
+</body>
+</html>
