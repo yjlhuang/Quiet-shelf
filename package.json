@@ -4,6 +4,7 @@
   "description": "會抽書的班級書架。網站本身是純 HTML/CSS/JS，不用建置；這裡的套件只用來重畫插圖和檢查版面。",
   "scripts": {
     "art": "node art/make.js",
+    "pages": "node art/paper-make.js",
     "check": "node check/books.js && node check/fit.js"
   },
   "devDependencies": {

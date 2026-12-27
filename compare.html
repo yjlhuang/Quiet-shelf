@@ -23,15 +23,15 @@ button:focus-visible{outline:3px solid #a9693a;outline-offset:2px}
 </head>
 <body>
 <h1>兩種畫法</h1>
-<div class="pic"><img alt="現在的版本" hidden><img alt="紙劇場版"></div>
-<div class="pick"><button>現在的</button><button>紙劇場版</button></div>
+<div class="pic"><img alt="舊的版本" hidden><img alt="紙劇場版"></div>
+<div class="pick"><button>舊的</button><button>紙劇場版</button></div>
 <p class="en"></p>
 <script>
 /* 網址加 ?p=2 看第 2 頁 */
 const texts={2:'“My aunt will be down soon,” says Vera. She looks at him carefully. “So you know nothing about us?”',8:'Three men with guns are crossing the dark grass. They make no sound. One carries a white coat. A brown dog follows.'};
 const q=new URLSearchParams(location.search).get('p'),page=texts[q]?q:8;
 document.title=document.querySelector('h1').textContent=`第 ${page} 頁：兩種畫法`;document.querySelector('.en').textContent=texts[page];
-const pics=[...document.querySelectorAll('img')];['open-window','paper'].forEach((d,i)=>pics[i].src=`img/${d}/${page}.webp`);
+const pics=[...document.querySelectorAll('img')];['open-window-v1','open-window'].forEach((d,i)=>pics[i].src=`img/${d}/${page}.webp`);
 const all=[...document.querySelectorAll('button')];
 const show=n=>{pics.forEach((x,i)=>x.hidden=i!==n);all.forEach((x,i)=>x.setAttribute('aria-pressed',i===n))};
 all.forEach((b,i)=>b.onclick=()=>show(i));show(1);

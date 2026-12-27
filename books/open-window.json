@@ -23,7 +23,7 @@
         "alt": "黃昏的落地窗，遠處有三個小小的人影"
       },
       "segments": [
-        { "zh": "一扇在十月黃昏始終沒有關上的窗。", "en": "One window, left open into an October dusk." },
+        { "zh": "十月的傍晚很冷，有一扇窗卻一直開著。", "en": "One window, left open on a cold October evening." },
         { "zh": "翻開前，先別相信任何人。", "en": "Before you turn the page, trust no one." }
       ],
       "audio": "audio/open-window/0.mp3"
@@ -32,22 +32,24 @@
       "heading": { "zh": "客廳裡的十五歲", "en": "Fifteen, and very calm" },
       "image": {
         "src": "img/open-window/1.webp",
-        "alt": "納特爾拿著介紹信，緊張地站在一棟鄉間房子前"
+        "alt": "納特爾拿著一封信，緊張地站在一棟長滿爬藤的鄉間小屋前"
       },
       "segments": [
-        { "zh": "納特爾先生是來鄉下靜養的。", "en": "Mr. Nuttel has come to the country to rest his nerves." },
-        { "zh": "他帶著姊姊寫的介紹信，拜訪一戶完全不認識的人家。", "en": "He carries his sister's letter to a family of total strangers." }
+        { "zh": "納特爾先生來鄉下，讓緊繃的神經休息一下。", "en": "Mr. Nuttel has come to the country to rest his [[nerves|nerves]]." },
+        { "zh": "他帶著姊姊寫的信。", "en": "He has a letter from his sister." },
+        { "zh": "他要去拜訪一戶從沒見過的人家。", "en": "He takes it to a family he has never met." }
       ],
       "audio": "audio/open-window/1.mp3"
     },
     {
       "image": {
         "src": "img/open-window/2.webp",
-        "alt": "薇拉坐在窗邊，用眼角打量客人"
+        "alt": "薇拉坐在秋天的窗邊，用眼角打量客人"
       },
       "segments": [
-        { "zh": "「阿姨很快下來。」薇拉端坐著打量他。", "en": "“My aunt will be down soon,” says Vera, studying him." },
-        { "zh": "「這附近的事，您什麼都不知道吧？」", "en": "“You know nothing at all about us, do you?”" }
+        { "zh": "「阿姨等一下就下來。」薇拉說。", "en": "“My aunt will be down soon,” says Vera." },
+        { "zh": "她仔細打量他。", "en": "She looks at him carefully." },
+        { "zh": "「所以，我們家的事您都不知道？」", "en": "“So you know nothing about us?”" }
       ],
       "audio": "audio/open-window/2.mp3"
     },
@@ -55,22 +57,23 @@
       "heading": { "zh": "三年前的今天", "en": "Three years ago today" },
       "image": {
         "src": "img/open-window/3.webp",
-        "alt": "月光下的沼澤，三個扛槍的人和一隻狗走進霧裡"
+        "alt": "月光下的沼澤，三個扛槍的人和一隻狗站在水裡，前面是蘆葦"
       },
       "segments": [
-        { "zh": "「姨丈和兩個舅舅，從這扇窗走出去打獵。", "en": "“My uncle and her two brothers went shooting through that window." },
-        { "zh": "沼澤把他們吞了，屍體一直沒找到。」", "en": "The bog took them. They were never found.”" }
+        { "zh": "「姨丈和阿姨的兩個弟弟，從這扇窗走出去打獵。", "en": "“My uncle and my aunt's two brothers went hunting through that window." },
+        { "zh": "沼澤把他們吞了。", "en": "The [[bog|bog]] [[swallowed|swallow]] them." },
+        { "zh": "一直沒有人找到他們。」", "en": "No one ever found them.”" }
       ],
       "audio": "audio/open-window/3.mp3"
     },
     {
       "image": {
         "src": "img/open-window/4.webp",
-        "alt": "薇拉一臉難過，窗外空空的，只有一隻小獵犬的影子"
+        "alt": "薇拉一臉難過，窗外只有一隻小獵犬"
       },
       "segments": [
-        { "zh": "「可憐的阿姨覺得他們會帶著那隻棕色小獵犬回來。", "en": "“Poor Aunt thinks they will walk back in, little brown spaniel and all." },
-        { "zh": "所以窗一直開著。」", "en": "So the window stays open.”" }
+        { "zh": "「可憐的阿姨覺得，他們有一天會帶著那隻棕色小狗回來。", "en": "“My poor aunt thinks they will come back one day, with their little brown dog." },
+        { "zh": "所以這扇窗一直開著。」", "en": "That is why the window is always open.”" }
       ],
       "audio": "audio/open-window/4.mp3"
     },
@@ -78,11 +81,11 @@
       "heading": { "zh": "阿姨笑得太開心了", "en": "Much too cheerful" },
       "image": {
         "src": "img/open-window/5.webp",
-        "alt": "阿姨笑著端茶走進來"
+        "alt": "阿姨笑著端來兩杯熱茶"
       },
       "segments": [
-        { "zh": "「窗開著您不介意吧？」阿姨輕快地走進來。", "en": "“I hope you don't mind the window,” the aunt says brightly." },
-        { "zh": "「我先生和弟弟們打獵快回來了。」", "en": "“My husband and brothers will be home any minute.”" }
+        { "zh": "「窗開著，您不介意吧？」阿姨開心地說。", "en": "“I hope you don't mind the open window,” her aunt says [[cheerfully|cheerfully]]." },
+        { "zh": "「我先生和弟弟們快到家了。」", "en": "“My husband and brothers will be home soon.”" }
       ],
       "audio": "audio/open-window/5.mp3"
     },
@@ -92,8 +95,9 @@
         "alt": "納特爾拚命說話，阿姨卻看著他背後的窗"
       },
       "segments": [
-        { "zh": "納特爾拚命聊自己的病情。", "en": "Mr. Nuttel talks desperately about his health." },
-        { "zh": "她一邊敷衍，一邊一直望向他背後。", "en": "She barely listens. Her eyes keep drifting past him." }
+        { "zh": "納特爾一直講自己的病。", "en": "Mr. Nuttel talks and talks about his health." },
+        { "zh": "她根本沒在聽。", "en": "She is not really listening." },
+        { "zh": "她一直看著他背後的窗。", "en": "She keeps looking at the window behind him." }
       ],
       "audio": "audio/open-window/6.mp3"
     },
@@ -104,20 +108,22 @@
         "alt": "薇拉雙手貼著臉，瞪大眼睛"
       },
       "segments": [
-        { "zh": "納特爾轉頭看薇拉。", "en": "Mr. Nuttel turns to Vera." },
-        { "zh": "她瞪著窗外，臉上全是驚恐。", "en": "She is staring through the window, frozen in horror." }
+        { "zh": "納特爾轉頭看薇拉。", "en": "Mr. Nuttel turns to look at Vera." },
+        { "zh": "她瞪著窗外。", "en": "She is [[staring|stare]] out of the window." },
+        { "zh": "臉上全是驚恐。", "en": "Her face is full of [[horror|horror]]." }
       ],
       "audio": "audio/open-window/7.mp3"
     },
     {
       "image": {
         "src": "img/open-window/8.webp",
-        "alt": "夕陽裡三個黑影和一隻狗走向窗口"
+        "alt": "窗簾之間，夕陽前三個扛槍的黑影和一隻狗走過來，其中一個拿著白外套"
       },
       "segments": [
-        { "zh": "暮色裡，三個扛槍的人影無聲地穿過草地。", "en": "Across the darkening lawn come three figures with guns." },
-        { "zh": "一件白色雨衣。", "en": "A white raincoat." },
-        { "zh": "一隻棕色的狗。", "en": "A brown dog." }
+        { "zh": "三個帶槍的男人，正穿過昏暗的草地。", "en": "Three men with guns are crossing the dark grass." },
+        { "zh": "他們一點聲音都沒有。", "en": "They make no sound." },
+        { "zh": "其中一個拿著白色外套。", "en": "One carries a white coat." },
+        { "zh": "一隻棕色的狗跟在後面。", "en": "A brown dog follows." }
       ],
       "audio": "audio/open-window/8.mp3"
     },
@@ -128,8 +134,9 @@
         "alt": "納特爾抓著手杖尖叫衝出門，帽子飛到半空"
       },
       "segments": [
-        { "zh": "帽子、手杖、大門、碎石路。", "en": "Hat, stick, front door, gravel drive." },
-        { "zh": "他什麼道別也沒說。", "en": "He says no goodbyes at all." }
+        { "zh": "他抓起帽子和手杖。", "en": "He [[grabs|grab]] his hat and stick." },
+        { "zh": "衝出門，衝上馬路。", "en": "Out the door, down the road." },
+        { "zh": "連再見都沒說。", "en": "He does not even say goodbye." }
       ],
       "audio": "audio/open-window/9.mp3"
     },
@@ -139,7 +146,8 @@
         "alt": "腳踏車卡在樹籬，騎士只剩兩隻腳露在外面，納特爾跑遠了"
       },
       "segments": [
-        { "zh": "路上一位騎腳踏車的人，為了閃他，一頭栽進樹籬。", "en": "A passing cyclist steers straight into the hedge to avoid him." }
+        { "zh": "一個騎腳踏車的人，為了閃他急轉彎。", "en": "A man on a bike turns fast to [[miss|miss]] him." },
+        { "zh": "結果一頭栽進樹籬。", "en": "He [[crashes|crash]] into a [[hedge|hedge]]." }
       ],
       "audio": "audio/open-window/10.mp3"
     },
@@ -147,21 +155,23 @@
       "heading": { "zh": "窗邊的小說家", "en": "The storyteller" },
       "image": {
         "src": "img/open-window/11.webp",
-        "alt": "留鬍子的姨丈一臉疑惑，手上搭著白色雨衣"
+        "alt": "留鬍子的姨丈一臉疑惑，手上搭著沾了泥的白外套，旁邊是小獵犬"
       },
       "segments": [
-        { "zh": "「剛剛衝出去那個人是怎麼回事？」剛打完獵、好端端活著的姨丈問。", "en": "“Who was that fellow who bolted?” asks her uncle, muddy and perfectly alive." }
+        { "zh": "「那個人是誰？他跑什麼？」姨丈問。", "en": "“Who was that man? Why did he run?” asks her uncle." },
+        { "zh": "他靴子上都是泥，而且活得好好的。", "en": "His boots are [[muddy|muddy]], and he is very much alive." }
       ],
       "audio": "audio/open-window/11.mp3"
     },
     {
       "image": {
         "src": "img/open-window/12.webp",
-        "alt": "薇拉微笑著，想像出野狗和墳墓"
+        "alt": "薇拉微笑著，想像出一座墓園：三隻野狗圍著空墳，納特爾躲在裡面"
       },
       "segments": [
-        { "zh": "「大概是怕狗吧。」薇拉面不改色。", "en": "“The dog, I expect,” says Vera." },
-        { "zh": "「他說在恆河邊被野狗追，在剛挖好的墳坑裡躲了一整晚。」", "en": "“He told me wild dogs once chased him by the Ganges, and he spent the night in a freshly dug grave.”" }
+        { "zh": "「大概是怕狗吧。」薇拉冷靜地說。", "en": "“Maybe he is afraid of dogs,” says Vera calmly." },
+        { "zh": "「他以前被野狗追進墓園。", "en": "“Wild dogs once chased him into a graveyard." },
+        { "zh": "在挖好的空墳裡躲了一整晚。」", "en": "He hid in an open [[grave|grave]] all night.”" }
       ],
       "audio": "audio/open-window/12.mp3"
     },
@@ -173,8 +183,82 @@
         "alt": "夜裡的窗，窗台上放著茶杯和薇拉的蝴蝶結"
       },
       "credit": "改寫自 Saki（H. H. Munro，1870–1916）〈The Open Window〉，收於 *Beasts and Super-Beasts*（1914）。圖文為本版新作。原著最後一句：",
-      "quote": "“Romance at short notice was her speciality.”"
+      "quote": "“Romance at short notice was her speciality.”",
+      "quoteZh": "臨時編故事，是她的拿手好戲。"
     }
   ],
-  "glossary": {}
+  "glossary": {
+    "nerves": {
+      "word": "nerves",
+      "pos": "n.",
+      "zh": "神經；緊繃的情緒",
+      "example": "Loud noise is bad for my nerves."
+    },
+    "bog": {
+      "word": "bog",
+      "pos": "n.",
+      "zh": "沼澤",
+      "example": "His shoe got stuck in the bog."
+    },
+    "swallow": {
+      "word": "swallow",
+      "pos": "v.",
+      "zh": "吞下去",
+      "example": "The snake swallowed an egg."
+    },
+    "cheerfully": {
+      "word": "cheerfully",
+      "pos": "adv.",
+      "zh": "開心地",
+      "example": "She waved at us cheerfully."
+    },
+    "stare": {
+      "word": "stare",
+      "pos": "v.",
+      "zh": "盯著看",
+      "example": "Why are you staring at me?"
+    },
+    "horror": {
+      "word": "horror",
+      "pos": "n.",
+      "zh": "驚恐",
+      "example": "He looked at the spider in horror."
+    },
+    "grab": {
+      "word": "grab",
+      "pos": "v.",
+      "zh": "一把抓起",
+      "example": "She grabbed her bag and left."
+    },
+    "miss": {
+      "word": "miss",
+      "pos": "v.",
+      "zh": "這裡是「閃過、沒撞到」",
+      "example": "The ball just missed my head."
+    },
+    "crash": {
+      "word": "crash",
+      "pos": "v.",
+      "zh": "撞上",
+      "example": "The car crashed into a tree."
+    },
+    "hedge": {
+      "word": "hedge",
+      "pos": "n.",
+      "zh": "樹籬",
+      "example": "A cat is hiding in the hedge."
+    },
+    "muddy": {
+      "word": "muddy",
+      "pos": "adj.",
+      "zh": "沾滿泥巴的",
+      "example": "Take off your muddy shoes."
+    },
+    "grave": {
+      "word": "grave",
+      "pos": "n.",
+      "zh": "墳墓",
+      "example": "They put flowers on the grave."
+    }
+  }
 }

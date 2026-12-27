@@ -19,7 +19,7 @@
       "type": "cover",
       "heading": { "zh": "敞開的窗", "en": "The Open Window" },
       "image": {
-        "src": "img/open-window/0.webp",
+        "src": "img/open-window-v1/0.webp",
         "alt": "黃昏的落地窗，遠處有三個小小的人影"
       },
       "segments": [
@@ -30,7 +30,7 @@
     {
       "heading": { "zh": "客廳裡的十五歲", "en": "Fifteen, and very calm" },
       "image": {
-        "src": "img/open-window/1.webp",
+        "src": "img/open-window-v1/1.webp",
         "alt": "納特爾拿著介紹信，緊張地站在一棟鄉間房子前"
       },
       "segments": [
@@ -40,7 +40,7 @@
     },
     {
       "image": {
-        "src": "img/open-window/2.webp",
+        "src": "img/open-window-v1/2.webp",
         "alt": "薇拉坐在窗邊，用眼角打量客人"
       },
       "segments": [
@@ -51,7 +51,7 @@
     {
       "heading": { "zh": "三年前的今天", "en": "Three years ago today" },
       "image": {
-        "src": "img/open-window/3.webp",
+        "src": "img/open-window-v1/3.webp",
         "alt": "月光下的沼澤，三個扛槍的人和一隻狗走進霧裡"
       },
       "segments": [
@@ -61,7 +61,7 @@
     },
     {
       "image": {
-        "src": "img/open-window/4.webp",
+        "src": "img/open-window-v1/4.webp",
         "alt": "薇拉一臉難過，窗外空空的，只有一隻小獵犬的影子"
       },
       "segments": [
@@ -72,7 +72,7 @@
     {
       "heading": { "zh": "阿姨笑得太開心了", "en": "Much too cheerful" },
       "image": {
-        "src": "img/open-window/5.webp",
+        "src": "img/open-window-v1/5.webp",
         "alt": "阿姨笑著端茶走進來"
       },
       "segments": [
@@ -82,7 +82,7 @@
     },
     {
       "image": {
-        "src": "img/open-window/6.webp",
+        "src": "img/open-window-v1/6.webp",
         "alt": "納特爾拚命說話，阿姨卻看著他背後的窗"
       },
       "segments": [
@@ -93,7 +93,7 @@
     {
       "heading": { "zh": "「他們回來了！」", "en": "“Here they are!”" },
       "image": {
-        "src": "img/open-window/7.webp",
+        "src": "img/open-window-v1/7.webp",
         "alt": "薇拉雙手貼著臉，瞪大眼睛"
       },
       "segments": [
@@ -103,7 +103,7 @@
     },
     {
       "image": {
-        "src": "img/open-window/8.webp",
+        "src": "img/open-window-v1/8.webp",
         "alt": "夕陽裡三個黑影和一隻狗走向窗口"
       },
       "segments": [
@@ -115,7 +115,7 @@
     {
       "heading": { "zh": "逃", "en": "Run" },
       "image": {
-        "src": "img/open-window/9.webp",
+        "src": "img/open-window-v1/9.webp",
         "alt": "納特爾抓著手杖尖叫衝出門，帽子飛到半空"
       },
       "segments": [
@@ -125,7 +125,7 @@
     },
     {
       "image": {
-        "src": "img/open-window/10.webp",
+        "src": "img/open-window-v1/10.webp",
         "alt": "腳踏車卡在樹籬，騎士只剩兩隻腳露在外面，納特爾跑遠了"
       },
       "segments": [
@@ -135,7 +135,7 @@
     {
       "heading": { "zh": "窗邊的小說家", "en": "The storyteller" },
       "image": {
-        "src": "img/open-window/11.webp",
+        "src": "img/open-window-v1/11.webp",
         "alt": "留鬍子的姨丈一臉疑惑，手上搭著白色雨衣"
       },
       "segments": [
@@ -144,7 +144,7 @@
     },
     {
       "image": {
-        "src": "img/open-window/12.webp",
+        "src": "img/open-window-v1/12.webp",
         "alt": "薇拉微笑著，想像出野狗和墳墓"
       },
       "segments": [
@@ -156,7 +156,7 @@
       "type": "end",
       "heading": { "zh": "故事說完了", "en": "The end" },
       "image": {
-        "src": "img/open-window/13.webp",
+        "src": "img/open-window-v1/13.webp",
         "alt": "夜裡的窗，窗台上放著茶杯和薇拉的蝴蝶結"
       },
       "credit": "改寫自 Saki（H. H. Munro，1870–1916）〈The Open Window〉，收於 *Beasts and Super-Beasts*（1914）。圖文為本版新作。原著最後一句：",

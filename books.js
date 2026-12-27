@@ -13,7 +13,9 @@ const Books = (async () => {
   if (!SHELF.length) throw new Error('沒有書');
   // 網址加 ?draft=書的id，書架上那本會換成 books/drafts/ 裡的試讀版，給老師先看
   const id = new URLSearchParams(location.search).get('draft'), n = SHELF.findIndex(b => b.id === id);
-  if (n >= 0) { SHELF[n] = await get('drafts/' + id); document.querySelector('#room header p').textContent = '這是試讀版，還沒換上去。'; }
+  // 試讀版已經換上去、檔案不在了，就照常看書架
+  const draft = n >= 0 && await get('drafts/' + id).catch(() => null);
+  if (draft) { SHELF[n] = draft; document.querySelector('#room header p').textContent = '這是試讀版，還沒換上去。'; }
 })();
 
 /* 書裡的文字都先過這裡，才放進畫面 */

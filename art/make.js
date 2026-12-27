@@ -1,5 +1,5 @@
 /* 封面和場景的原稿，每本封面各一種畫風。
-   npm install 之後 npm run art 會全部重畫到 img/；只畫一張：npm run art -- tobermory（內頁是 pages）。 */
+   npm install 之後 npm run art 會全部重畫到 img/；只畫一張：npm run art -- tobermory（內頁舊版是 pages）。 */
 const {chromium}=require('playwright'),sharp=require('sharp'),fs=require('fs'),path=require('path');
 const IMG=path.join(__dirname,'../img'),NM=path.join(__dirname,'../node_modules');
 const save=async(buf,name,q=82)=>{const f=path.join(IMG,name+'.webp');fs.mkdirSync(path.dirname(f),{recursive:true});await sharp(buf).webp({quality:q}).toFile(f)};
@@ -74,9 +74,9 @@ const wd=()=>`<filter id="w" x="0" y="0" width="100%" height="100%"><feTurbulenc
 const jobs=[['open-window',paperCut,280,400,3],['monkeys-paw',wood,280,400,3],['red-chief',comic,280,400,3],['tell-tale-heart',poster,280,400,3],['room',room,1440,900,2],['pals',pals,390,175,3,1],['grain',wd,384,384,1,1]];
 (async()=>{const b=await chromium.launch({args:['--ignore-certificate-errors']});const only=process.argv.slice(2);
 for(const [n,f,w,h,s,t] of jobs){if(only.length&&!only.includes(n))continue;const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:s});await p.setContent(`<link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet"><style>body{margin:0;background:transparent}svg{display:block}</style><svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" color-interpolation-filters="sRGB"><defs>${F}</defs>${f()}</svg>`,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.load('28px Bangers'));const buf=await p.screenshot({omitBackground:!!t});await save(buf,n,t?88:82);if(n==='grain')await save(await sharp(buf).rotate(90).toBuffer(),'grain-h');await p.close()}
-/* 《敞開的窗》內頁 */
+/* 《敞開的窗》內頁的舊版。現在書裡用的是 paper-make.js 畫的 */
 if(!only.length||only.includes('pages')){const L=require('./open-window-scenes.js')({R,N,grain});
-await Promise.all(L.map(async(g,i)=>{const p=await b.newPage({viewport:{width:400,height:300},deviceScaleFactor:3});await p.setContent(`<style>body{margin:0}svg{display:block}</style><svg width="400" height="300" viewBox="0 0 400 300" color-interpolation-filters="sRGB"><defs>${F}</defs>${g}</svg>`);await save(await p.screenshot(),'open-window/'+i);await p.close()}))}
+await Promise.all(L.map(async(g,i)=>{const p=await b.newPage({viewport:{width:400,height:300},deviceScaleFactor:3});await p.setContent(`<style>body{margin:0}svg{display:block}</style><svg width="400" height="300" viewBox="0 0 400 300" color-interpolation-filters="sRGB"><defs>${F}</defs>${g}</svg>`);await save(await p.screenshot(),'open-window-v1/'+i);await p.close()}))}
 /* 水彩：每層先用 p5.brush 上色，再剪出毛邊、疊起來、畫墨線 */
 if(!only.length||only.includes('tobermory')){const p=await b.newPage({viewport:{width:840,height:1200}});p.on('pageerror',e=>console.log(e.message));
 await p.setContent('<svg id="m" width="0" height="0"></svg>');await p.addScriptTag({path:NM+'/p5/lib/p5.min.js'});await p.addScriptTag({path:NM+'/p5.brush/dist/p5.brush.js'});
