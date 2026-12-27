@@ -29,6 +29,7 @@ a quiet shelf 小書架。
 | 《敞開的窗》的內頁插圖 | `art/paper.js` 是紙的做法，`art/paper-people.js` 是人和狗，`art/paper-scenes.js` 是每一頁。`npm run pages` 全部重畫，`npm run pages -- 8` 只畫第 8 頁 |
 | 《紅酋長的贖金》的內頁插圖 | `art/red-chief-scenes.js`，前半是人物和手，後半是每一頁。`npm run art -- red-pages` 全部重畫，`npm run art -- red-pages 8` 只畫第 8 頁。大字會被裁到時會印出來 |
 | 《猴爪》的內頁插圖 | `art/wood.js` 是木刻的做法（刻痕、手指、猴爪），`art/monkeys-paw-scenes.js` 是人物和每一頁。`node art/make.js paw-pages` 全部重畫，加頁碼只畫那幾頁 |
+| 《告密的心》的內頁插圖 | `art/ink.js` 是鋼筆交叉線的做法（自動照明暗補線），`art/tell-tale-scenes.js` 是人物和每一頁。`node art/make.js tell-pages` 全部重畫，加頁碼只畫那幾頁 |
 | 換新以前的插圖 | `img/open-window-v1/`，`compare.html?p=2` 可以新舊比一比 |
 | 書架的樣子和動作 | `shelf.css`、`shelf.js` |
 | 閱讀、翻頁、朗讀 | `reader.css`、`reader.js` |

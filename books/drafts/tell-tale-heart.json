@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "tell-tale-heart",
+  "storyId": "tell-tale-heart",
+  "title": {
+    "zh": "告密的心",
+    "en": "The Tell-Tale Heart"
+  },
+  "author": "Edgar Allan Poe",
+  "level": null,
+  "tags": [
+    "鬼故事"
+  ],
+  "hook": {
+    "zh": "噓。地板底下。你也聽見了嗎？",
+    "en": "Shh. Under the floor. Can you hear it too?"
+  },
+  "cover": "img/tell-tale-heart.webp",
+  "style": {
+    "edge": "#d6281f",
+    "title": "#f4ead2",
+    "halo": "#141014",
+    "font": "IM Fell English"
+  },
+  "pages": [
+    {
+      "type": "cover",
+      "heading": {
+        "zh": "告密的心",
+        "en": "The Tell-Tale Heart"
+      },
+      "image": {
+        "src": "img/tell-tale-heart.webp",
+        "alt": "封面：男人一手扶著耳朵，臉一半黑一半白"
+      },
+      "segments": [
+        {
+          "zh": "我沒有瘋。",
+          "en": "I am not [[mad|mad]]."
+        },
+        {
+          "zh": "聽好了，我可以很冷靜地，把整件事說給你聽。",
+          "en": "Listen. I can tell you the whole story, very calmly."
+        }
+      ]
+    },
+    {
+      "image": {
+        "src": "img/tell-tale-heart/8.webp",
+        "alt": "老人抓著被子坐在床上，男人站在門邊，影子爬過天花板，伸到床的上方"
+      },
+      "segments": [
+        {
+          "zh": "整整一個小時，我動也不動。",
+          "en": "For an hour, I don’t move."
+        },
+        {
+          "zh": "「只是風。」他安慰自己。「只是老鼠。」",
+          "en": "“It’s only the wind,” he tells himself. “Only a mouse.”"
+        },
+        {
+          "zh": "可是，死神已經在房間裡了。",
+          "en": "But Death is in the room."
+        }
+      ]
+    },
+    {
+      "image": {
+        "src": "img/tell-tale-heart/17.webp",
+        "alt": "警察在後面聊得開心，男人的笑僵在臉上，眼睛往下看著地板"
+      },
+      "segments": [
+        {
+          "zh": "他們有說有笑。",
+          "en": "They talk and laugh."
+        },
+        {
+          "zh": "然後，我聽見了。",
+          "en": "Then I hear it."
+        },
+        {
+          "zh": "低低的，急急的，像一支包在棉花裡的錶。",
+          "en": "A low, quick sound, like a watch in [[cotton|cotton]]."
+        }
+      ]
+    },
+    {
+      "type": "end",
+      "heading": {
+        "zh": "樣張到這裡",
+        "en": "To be continued"
+      },
+      "image": {
+        "src": "img/tell-tale-heart.webp",
+        "alt": "封面：男人一手扶著耳朵，臉一半黑一半白"
+      },
+      "credit": "改寫自 Edgar Allan Poe（1809–1849）〈The Tell-Tale Heart〉，1843 年發表。圖文為本版新作。原著最後一句：",
+      "quote": "“It is the beating of his hideous heart!”",
+      "quoteZh": "是他那顆可怕的心在跳！"
+    }
+  ],
+  "glossary": {
+    "cotton": {
+      "word": "cotton",
+      "pos": "n.",
+      "zh": "棉花",
+      "example": "This pillow is filled with cotton."
+    },
+    "mad": {
+      "word": "mad",
+      "pos": "adj.",
+      "zh": "這裡是「瘋了」，不是「生氣」",
+      "example": "You want to swim in this storm? Are you mad?"
+    }
+  }
+}
