@@ -8,7 +8,7 @@ let pages=[],sound=[],glossary={},fx,more,at=0,turn=null,raf=0,id=null;
 /* 一頁一塊：封面的句子一句一行，內頁的句子接成一段 */
 const both=(t,f)=>`<span class="zh">${f(t.zh)}</span><span class="en">${f(t.en)}</span>`;
 const lines=(p,l)=>p.segments.map(s=>words(s[l])).join(p.type==='cover'?'<br>':l==='en'?' ':'');
-const sheet=p=>`<article class="page${p.type==='cover'?' cover':''}"><div class="art" style="--pic:url('${safe(p.image.src)}')"><img src="${safe(p.image.src)}" alt="${safe(p.image.alt)}" draggable="false"></div><div class="text">`
+const sheet=(p,soft)=>`<article class="page${p.type==='cover'?' cover':''}"><div class="art"${soft?` style="--soft:url('${safe(p.image.src.replace(/\.webp$/,'-soft.webp'))}')"`:''}><img src="${safe(p.image.src)}" alt="${safe(p.image.alt)}" draggable="false"></div><div class="text">`
   +(p.heading?`<h2>${both(p.heading,safe)}</h2>`:'')
   +(p.segments?`<p class="zh"><span>${lines(p,'zh')}</span>${p.type==='cover'?'':'<b class="peek" role="button" tabindex="0">點一下看中文</b>'}</p><p class="en">${lines(p,'en')}</p>`:'')
   +(p.type==='cover'?'<p class="hint">點右邊往後翻，點左邊往前翻</p>':'')
@@ -17,7 +17,7 @@ const sheet=p=>`<article class="page${p.type==='cover'?' cover':''}"><div class=
 function load(b,start=0){
   id=b.id;glossary=b.glossary||{};sound=b.pages.map(p=>p.audio);
   book.classList.toggle('portrait',!!b.portrait);
-  book.innerHTML=b.pages.map(sheet).join('')+'<svg id="fx" aria-hidden="true"></svg><span id="more" aria-hidden="true">下面還有 ↓</span>';
+  book.innerHTML=b.pages.map(p=>sheet(p,b.portrait)).join('')+'<svg id="fx" aria-hidden="true"></svg><span id="more" aria-hidden="true">下面還有 ↓</span>';
   pages=[...book.querySelectorAll('.page')];fx=$('fx');more=$('more');turn=null;down=null;
   status.textContent='';
   show(Math.min(start,pages.length-1));
@@ -65,7 +65,9 @@ book.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(word)shut();else if(!$('panel').hidden)panel(false);else return;e.stopImmediatePropagation();},true);
 
 function label(){prev.disabled=at===0;next.disabled=at===pages.length-1;count.textContent=at?at+' / '+(pages.length-1):'封面';}
-function show(i){pages.forEach((p,n)=>{p.classList.toggle('on',n===i);p.style.clipPath=p.style.zIndex='';if(n!==i){p.scrollTop=0;p.classList.remove('seen');}});at=i;fx.innerHTML='';label();rest();}
+function show(i){pages.forEach((p,n)=>{p.classList.toggle('on',n===i);p.style.clipPath=p.style.zIndex='';if(n!==i){p.scrollTop=0;p.classList.remove('seen');}});at=i;fx.innerHTML='';label();rest();
+  // 前後兩頁的圖先解碼好，翻的時候才不會頓一下
+  for(const n of[i+1,i-1])pages[n]?.querySelector('img').decode?.().catch(()=>{});}
 
 /* 紙張摺頁：角落 C 被拉到 P，摺線是 CP 的垂直平分線 */
 function half(poly,f){const out=[];poly.forEach((a,i)=>{const b=poly[(i+1)%poly.length],da=f(a),db=f(b);
@@ -97,7 +99,7 @@ function begin(dir,cornerY){
 function settle(commit){
   const {dir,W,cy,to,H}=turn,from=turn.P.slice();
   const goal=[(dir>0)===commit?-W:W,cy],dist=Math.abs(goal[0]-from[0])/(2*W);
-  const dur=still?0:250+550*dist,t0=performance.now(),lift=(cy?-1:1)*Math.min(H*.2,W*.22)*dist;
+  const dur=250+550*dist,t0=performance.now(),lift=(cy?-1:1)*Math.min(H*.2,W*.22)*dist;
   turn.end=commit?to:to-dir;
   if(commit){if(listening)cut();else hush();}
   const step=now=>{
@@ -107,7 +109,10 @@ function settle(commit){
   };
   raf=requestAnimationFrame(step);
 }
-function go(dir,cornerY=1e9){if(!turn&&begin(dir,cornerY))settle(true);}
+/* 關掉翻頁動畫時直接換頁。朗讀的節奏一樣：先安靜，停一下才念 */
+let flip=!still;
+function jump(dir){const to=at+dir;if(to<0||to>=pages.length)return;shut();if(listening)cut();else hush();show(to);if(listening)later(to);}
+function go(dir,cornerY=1e9){if(turn)return;if(!flip)jump(dir);else if(begin(dir,cornerY))settle(true);}
 prev.onclick=()=>go(-1);next.onclick=()=>go(1);
 addEventListener('keydown',e=>{if($('reader').hidden)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);
   const y={ArrowDown:60,ArrowUp:-60}[e.key];if(y&&!turn){pages[at].scrollTop+=y;rest();}});
@@ -123,19 +128,21 @@ book.addEventListener('pointermove',e=>{
   if(down.pan){const now=performance.now();down.v=(q[1]-(down.y??q[1]))/Math.max(1,now-(down.t??now));down.y=q[1];down.t=now;pages[at].scrollTop=down.top-dy;shut();rest();return;}
   if(!down.drag){
     if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;
-    if(!begin(dx<0?1:-1,down.p[1])){down=null;return;}down.drag=true;
+    if(flip&&!begin(dx<0?1:-1,down.p[1])){down=null;return;}down.drag=true;
   }
+  if(!flip)return;
   turn.P=[(turn.dir>0?turn.W:-turn.W)+dx*2,turn.cy+dy];down.dx=dx;draw();
 });
 book.addEventListener('pointerup',e=>{
   if(!down||e.pointerId!==down.id)return;
   const q=local(e),d=down;down=null;
-  if(d.drag)settle((turn.dir>0?-d.dx:d.dx)>60);
+  if(d.drag&&!flip){const dx=q[0]-d.p[0];if(Math.abs(dx)>40)go(dx<0?1:-1);}
+  else if(d.drag)settle((turn.dir>0?-d.dx:d.dx)>60);
   else if(d.pan)glide(performance.now()-d.t<60?d.v*16:0);
   else if(Math.hypot(q[0]-d.p[0],q[1]-d.p[1])<10&&!tap(d.el))go(q[0]<book.clientWidth/2?-1:1,q[1]);
 });
 book.addEventListener('wheel',e=>{if(turn||!pages[at].classList.contains('tall'))return;pages[at].scrollTop+=e.deltaY;shut();rest();},{passive:true});
-book.addEventListener('pointercancel',()=>{if(down&&down.drag)settle(false);down=null;});
+book.addEventListener('pointercancel',()=>{if(down&&down.drag&&turn)settle(false);down=null;});
 /* 放手後再滑一小段 */
 function glide(v){const p=pages[at];if(still||Math.abs(v)<.5||turn||down||p!==pages[at])return;p.scrollTop-=v;rest();requestAnimationFrame(()=>glide(v*.93));}
 let width=innerWidth;
@@ -187,16 +194,22 @@ window.claude?.use?.('tts').then(t=>{tts=t;}).catch(()=>{});
 
 function lang(l){document.body.dataset.lang=l;fit();document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));try{localStorage.setItem('lang',l)}catch(e){}}
 document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(b.dataset.l==='zh'){listening=false;hush();}lang(b.dataset.l);});
-/* Aa：字體大小、中文先藏起來 */
+/* Aa：字體大小、中文先藏起來、翻頁動畫 */
 function panel(on){$('panel').hidden=!on;$('aa').setAttribute('aria-expanded',on);}
 $('aa').onclick=()=>{shut();panel($('panel').hidden);};
 const keep=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},sizes=document.querySelectorAll('[data-size]');
 function resize(n){size=n;sizes.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.size===n));fit();}
 function peek(on){document.body.dataset.peek=on;$('peek').setAttribute('aria-pressed',on);pages.forEach(p=>p.classList.remove('seen'));}
+function flips(on){flip=on;document.querySelectorAll('[data-flip]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.flip==='on')===on));}
+document.querySelectorAll('[data-flip]').forEach(b=>b.onclick=()=>{flips(b.dataset.flip==='on');keep('flip',b.dataset.flip);});
 sizes.forEach(b=>b.onclick=()=>{resize(+b.dataset.size);keep('size',size);});
 $('peek').onclick=()=>{const on=document.body.dataset.peek!=='true';peek(on);keep('peek',on);if(on&&document.body.dataset.lang==='zh')lang('both');};
 try{resize(+localStorage.getItem('size')in SIZES?+localStorage.getItem('size'):0);peek(localStorage.getItem('peek')==='true')}catch(e){resize(0)}
 try{const l=localStorage.getItem('lang');if(['both','zh','en'].includes(l))lang(l)}catch(e){}
+
+// 沒選過的話，手機開了「減少動態效果」就先關掉
+let saved=null;try{saved=localStorage.getItem('flip')}catch(e){}
+flips(saved?saved==='on':!still);
 
 document.fonts?.addEventListener?.('loadingdone',fit);
 return{load,fit,stop(){shut();panel(false);listening=false;hush();cancelAnimationFrame(raf);turn=null;down=null;},state:()=>({id,at})};

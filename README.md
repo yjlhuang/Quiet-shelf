@@ -67,7 +67,7 @@ a quiet shelf 小書架。
 - `segments` 一句中文配一句英文。一頁的英文盡量不超過 130 個字母。
 - `audio` 是那一頁的英文錄音，由 `voice/make.py` 自己填。沒有的話，會用手機自己的聲音念。
 - `heading` 可以不寫。
-- 插圖是直式的書，寫 `"portrait": true`，整張圖都會顯示，不裁切。封面圖上已經畫了書名，就在 `style` 寫 `"titled": true`，書架不會再疊一次字。
+- 插圖是直式的書，寫 `"portrait": true`，整張圖都會顯示，不裁切。手機上兩邊空的地方墊模糊小圖，先跑 `node art/soft.js 書的id` 做好（圖換了要重跑）。封面圖上已經畫了書名，就在 `style` 寫 `"titled": true`，書架不會再疊一次字。
 - 想做成廣播劇，加 `cast` 寫每個角色用哪個聲音（`pitch` 大於 1 聲音變高），再到有引號的句子寫 `who`，照順序列出每個引號是誰在講。引號外面都由 `narrator` 念。範例看 `books/clause-five.json`。
 - 最後一頁也可以有 `segments`，結尾金句會跟著一起念，是誰念寫在 `quoteWho`。
 - 難字寫成 `[[畫面上的字|難字表的 id]]`，解釋放在 `glossary`。`word`、`pos`、`zh`、`example` 四格都要填。讀者點字就會跳小卡。
