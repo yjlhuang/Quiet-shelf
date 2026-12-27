@@ -2,7 +2,7 @@
 
 a quiet shelf 小書架。
 
-會抽書的班級書架：一進來就看到五本小書，摸一本，它會自己跑出來翻開。
+會抽書的班級書架：一進來就看到六本小書，摸一本，它會自己跑出來翻開。
 
 做到哪、接下來做什麼：看 [PLAN.md](PLAN.md)。
 
@@ -19,7 +19,7 @@ a quiet shelf 小書架。
 
 | 想改什麼 | 去哪裡 |
 | --- | --- |
-| 書架上有哪些書、順序 | `books/shelf.json`，前兩本在上層，其他在下層 |
+| 書架上有哪些書、順序 | `books/shelf.json`，前三本在上層，其他在下層 |
 | 一本書的書名、句子、難字 | `books/<書的 id>.json` |
 | 還沒定案的文字 | `books/drafts/`，網址加 `?draft=書的id` 就能試讀，書架上不會換 |
 | 舊版本的文字 | `books/backup/`，不會出現在書架上 |
@@ -67,6 +67,9 @@ a quiet shelf 小書架。
 - `segments` 一句中文配一句英文。一頁的英文盡量不超過 130 個字母。
 - `audio` 是那一頁的英文錄音，由 `voice/make.py` 自己填。沒有的話，會用手機自己的聲音念。
 - `heading` 可以不寫。
+- 插圖是直式的書，寫 `"portrait": true`，整張圖都會顯示，不裁切。封面圖上已經畫了書名，就在 `style` 寫 `"titled": true`，書架不會再疊一次字。
+- 想做成廣播劇，加 `cast` 寫每個角色用哪個聲音（`pitch` 大於 1 聲音變高），再到有引號的句子寫 `who`，照順序列出每個引號是誰在講。引號外面都由 `narrator` 念。範例看 `books/clause-five.json`。
+- 最後一頁也可以有 `segments`，結尾金句會跟著一起念，是誰念寫在 `quoteWho`。
 - 難字寫成 `[[畫面上的字|難字表的 id]]`，解釋放在 `glossary`。`word`、`pos`、`zh`、`example` 四格都要填。讀者點字就會跳小卡。
 - 封面圖是 840×1200，上面三成留給標題。
 
@@ -89,6 +92,7 @@ a quiet shelf 小書架。
 
 ## 出處
 
+- 《合約第五條》是原創故事，文字和插圖由老師和 Neon 提供。
 - 《敞開的窗》改寫自 Saki〈The Open Window〉（1914）。
 - 英文錄音用 [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M)（Apache 2.0）合成。
 - 水彩封面用 [p5.brush](https://github.com/acamposuribe/p5.brush)（MIT）上色。
