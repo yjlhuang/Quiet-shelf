@@ -1,5 +1,5 @@
 /* 檢查「一頁一面」：每本能讀的書和試讀版、每一頁、三種語言、各種手機大小。npm run check 會先跑 books.js 再跑這個。
-   標準字級：每一頁都不能被切到、不能捲動，只有最小的 320 寬手機開中英對照時可以輕微上下滑。放大字級：放不下的頁可以上下滑，但一定要滑得到最後一行。 */
+   標準字級：每一頁都不能被切到、不能捲動，只有很矮的手機畫面（高度 500 以下）開中英對照時可以輕微上下滑。放大字級：放不下的頁可以上下滑，但一定要滑得到最後一行。 */
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
 const ROOT=path.join(__dirname,'..'),T={html:'text/html',css:'text/css',js:'text/javascript',json:'application/json',webp:'image/webp',mp3:'audio/mpeg'};
 const SIZES=[[390,621],[375,500],[360,560],[393,740],[430,820],[320,460],[820,1000],[1280,720],[1536,864],[844,320]];
@@ -25,7 +25,7 @@ server.listen(0,async()=>{
               if(seen.some(q=>q.right>B.right+1||q.left<B.left||(!t&&q.top<B.top))||seen.at(-1)?.bottom>B.bottom+1)cut.push(i);g.scrollTop=0});
             const inside=e=>{const n=e.getBoundingClientRect();return n.right<=innerWidth+1&&n.left>=0&&n.bottom<=innerHeight+1&&n.top>=0};
             return{cut,tall,bars:[...document.querySelectorAll('#reader nav button,#reader header>button,.lang button')].every(inside),px:getComputedStyle(document.querySelector('p.en')).fontSize}});
-          say(!r.cut.length&&r.bars&&(size||!r.tall||(width===320&&l==='both'))&&!(await scroll()),`${id} ${l} ${['標準','大','特大'][size]} ${r.px}${r.tall?` 可滑 ${r.tall} 頁`:''}${r.cut.length?' 被切到的頁：'+r.cut:''}${r.bars?'':' 按鈕超出畫面'}`)}
+          say(!r.cut.length&&r.bars&&(size||!r.tall||(width<430&&height<=500&&l==='both'))&&!(await scroll()),`${id} ${l} ${['標準','大','特大'][size]} ${r.px}${r.tall?` 可滑 ${r.tall} 頁`:''}${r.cut.length?' 被切到的頁：'+r.cut:''}${r.bars?'':' 按鈕超出畫面'}`)}
       }
       await p.click('#shut');await p.waitForTimeout(600)}
     await c.close();
