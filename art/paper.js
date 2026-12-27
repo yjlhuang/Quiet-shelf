@@ -15,6 +15,8 @@ const quad=(a,b,c,n=24)=>Array.from({length:n},(_,i)=>{const u=i/(n-1),v=1-u;ret
 const ribbon=(pts,w0,w1)=>{const L=[],Q=[],n=pts.length;pts.forEach((p,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(n-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,w=lerp(w0,w1,i/(n-1))/2;L.push([p[0]-dy/l*w,p[1]+dx/l*w]);Q.push([p[0]+dy/l*w,p[1]-dx/l*w])});return L.concat(Q.reverse())};
 const blade=(x,y,h,w,bend)=>{const L=[],Q=[];for(let k=0;k<=10;k++){const f=k/10,xx=x+bend*f*f*h*.45,hw=w*(1-f)*.5;L.push([xx-hw,y-h*f]);Q.push([xx+hw,y-h*f])}return L.concat(Q.reverse())};
 const cloud=(cx,cy,w,h,seed)=>{const r=rng(seed),n=5+Math.floor(r()*3),P=[];for(let i=0;i<n;i++){const k=i/(n-1),rr=h*(.42+.58*Math.sin(Math.PI*(.15+.7*k)))*(.85+r()*.3);P.push(ellipse(cx-w/2+w*k,cy-rr*.45,rr*1.25,rr*.8))}return P.concat([ellipse(cx,cy+h*.1,w*.62,h*.34)])};
+/* 曲線用 SVG 路徑寫，再取點 */
+const path=(d,step=2)=>{const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',d);const L=e.getTotalLength(),n=Math.max(8,Math.ceil(L/step));return Array.from({length:n},(_,i)=>{const p=e.getPointAtLength(L*i/n);return[p.x,p.y]})};
 /* 紙 */
 const orient=p=>{let s=0;p.forEach((a,i)=>{const b=p[(i+1)%p.length];s+=a[0]*b[1]-b[0]*a[1]});return s<0?p.slice().reverse():p};
 const roughen=(poly,amp,seed,step=7)=>{const out=[],r=rng(seed);let dist=0;poly.forEach((p,i)=>{const q=poly[(i+1)%poly.length],dx=q[0]-p[0],dy=q[1]-p[1],len=Math.hypot(dx,dy)||1,m=Math.max(1,Math.ceil(len/step));for(let j=0;j<m;j++){const k=j/m,d=dist+len*k,o=amp*((vn(d/38,seed)-.5)*1.6+(vn(d/9,seed+7)-.5)*.6)+(r()-.5)*amp*.25;out.push([p[0]+dx*k-dy/len*o,p[1]+dy*k+dx/len*o])}dist+=len});return out};
@@ -31,9 +33,10 @@ const finish=(A,o={},seed=1)=>{const a=A.getContext('2d'),w=A.width,h=A.height,s
 const drop=(c,A,x,y,o)=>{c.save();c.shadowColor=`rgba(8,4,22,${o.salpha??.45})`;c.shadowBlur=o.blur??5;c.shadowOffsetX=o.sdx??2;c.shadowOffsetY=o.sdy??3;c.drawImage(A,x,y);c.restore()};
 /* 一張剪紙：毛邊 → 填色 → 紙紋 → 邊緣受光 → 投影 */
 const piece=(c,polys,color,o={})=>{const amp=o.rough??1.3,seed=o.seed??1,P=polys.map((p,i)=>orient(amp?roughen(p,amp,seed*37+i*101,o.step):p)),X=P.flat().map(q=>q[0]),Y=P.flat().map(q=>q[1]),pad=8,x0=Math.floor(Math.min(...X))-pad,y0=Math.floor(Math.min(...Y))-pad,A=mk(Math.max(...X)-x0+pad,Math.max(...Y)-y0+pad),a=A.getContext('2d');
- a.translate(-x0,-y0);trace(a,P);a.fillStyle=color;a.fill();if(o.cut){a.globalCompositeOperation='destination-out';trace(a,o.cut.map((p,i)=>orient(roughen(p,amp,seed*41+i))));a.fill();a.globalCompositeOperation='source-over'}
+ a.translate(-x0,-y0);trace(a,P);a.fillStyle=color;a.fill();if(o.within){a.globalCompositeOperation='destination-in';trace(a,o.within.map(orient));a.fill();a.globalCompositeOperation='source-over'}
+ if(o.cut){a.globalCompositeOperation='destination-out';trace(a,o.cut.map((p,i)=>orient(roughen(p,amp,seed*41+i))));a.fill();a.globalCompositeOperation='source-over'}
  finish(A,o,seed);drop(c,A,x0,y0,o)};
 /* 整層一起投影，層跟層之間才有距離；opt.back 是背光的顏色 */
 const layer=(c,w,h,build,o={})=>{const A=mk(w,h);build(A.getContext('2d'));if(o.back)for(const d of [[2.5,1.5],[-2.5,1.5]])rim(A,d[0],d[1],o.back,o.ba??.55);drop(c,A,0,0,{blur:26,sdx:4,sdy:14,salpha:.55,...o})};
 const glow=(c,x,y,r,col,a)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(.4,`rgba(${col},${a*.35})`);g.addColorStop(1,`rgba(${col},0)`);c.save();c.globalCompositeOperation='lighter';c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);c.restore()};
-return{mk,rng,hash,ellipse,blob,rect,ridge,ridgeY,quad,ribbon,blade,cloud,piece,layer,glow,GRAIN}})();
+return{path,mk,rng,hash,ellipse,blob,rect,ridge,ridgeY,quad,ribbon,blade,cloud,piece,layer,glow,GRAIN}})();
