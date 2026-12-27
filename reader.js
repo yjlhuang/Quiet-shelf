@@ -1,14 +1,22 @@
-/* 閱讀器：Reader.load(id) 換書、Reader.stop() 收聲音。翻頁和朗讀的寫法來自小書 demo。 */
+/* 閱讀器：Reader.load(book) 換書、Reader.stop() 收聲音。翻頁和朗讀的寫法來自小書 demo。 */
 const $=id=>document.getElementById(id);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const Reader=(()=>{
 const book=$('book'),prev=$('prev'),next=$('next'),count=$('count'),status=$('status');
 let pages=[],fx,at=0,turn=null,raf=0,id=null;
 
-function load(bookId,start=0){
-  id=bookId;const b=PAGES[id];
-  
-  book.innerHTML=b.pages.map(p=>`<article class="page${p.cover?' cover':''}"><div class="art"><img src="${p.img}" alt="${p.alt}" draggable="false"></div><div class="text">${p.zh?`<h2><span class="zh">${p.zh}</span><span class="en">${p.en}</span></h2>`:''}${p.text?`<p class="zh">${p.text[0]}</p><p class="en">${p.text[1]}</p>`:''}${p.cover?'<p class="hint">點右邊往後翻，點左邊往前翻</p>':''}${p.credit?`<div class="credit">${p.credit}</div>`:''}</div></article>`).join('')+'<svg id="fx" aria-hidden="true"></svg>';
+/* 一頁一塊：封面的句子一句一行，內頁的句子接成一段 */
+const both=(t,f)=>`<span class="zh">${f(t.zh)}</span><span class="en">${f(t.en)}</span>`;
+const lines=(p,l)=>p.segments.map(s=>words(s[l])).join(p.type==='cover'?'<br>':l==='en'?' ':'');
+const sheet=p=>`<article class="page${p.type==='cover'?' cover':''}"><div class="art"><img src="${safe(p.image.src)}" alt="${safe(p.image.alt)}" draggable="false"></div><div class="text">`
+  +(p.heading?`<h2>${both(p.heading,safe)}</h2>`:'')
+  +(p.segments?`<p class="zh">${lines(p,'zh')}</p><p class="en">${lines(p,'en')}</p>`:'')
+  +(p.type==='cover'?'<p class="hint">點右邊往後翻，點左邊往前翻</p>':'')
+  +(p.credit?`<div class="credit">${safe(p.credit).replace(/\*([^*]+)\*/g,'<i>$1</i>')}${p.quote?`<i class="q">${safe(p.quote)}</i>`:''}</div>`:'')
+  +'</div></article>';
+function load(b,start=0){
+  id=b.id;
+  book.innerHTML=b.pages.map(sheet).join('')+'<svg id="fx" aria-hidden="true"></svg>';
   pages=[...book.querySelectorAll('.page')];fx=$('fx');turn=null;down=null;
   status.textContent='';
   show(Math.min(start,pages.length-1));

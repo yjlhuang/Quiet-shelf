@@ -1,6 +1,6 @@
-/* 檢查「一頁一面、不能捲動」：每本能讀的書、每一頁、三種語言、各種手機大小。npm run check */
+/* 檢查「一頁一面、不能捲動」：每本能讀的書、每一頁、三種語言、各種手機大小。npm run check 會先跑 books.js 再跑這個 */
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
-const ROOT=path.join(__dirname,'..'),T={html:'text/html',css:'text/css',js:'text/javascript',webp:'image/webp'};
+const ROOT=path.join(__dirname,'..'),T={html:'text/html',css:'text/css',js:'text/javascript',json:'application/json',webp:'image/webp'};
 const SIZES=[[390,621],[375,500],[360,560],[430,740],[320,460],[820,1000],[1280,720],[844,320]];
 const server=http.createServer((q,r)=>{const f=path.join(ROOT,q.url==='/'?'index.html':decodeURIComponent(q.url.split('?')[0]));if(!f.startsWith(ROOT)||!fs.existsSync(f)){r.writeHead(404).end();return}r.writeHead(200,{'content-type':T[f.split('.').pop()]||'text/plain'});fs.createReadStream(f).pipe(r)});
 server.listen(0,async()=>{

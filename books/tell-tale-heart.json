@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "tell-tale-heart",
+  "storyId": "tell-tale-heart",
+  "title": { "zh": "告密的心", "en": "The Tell-Tale Heart" },
+  "author": "Edgar Allan Poe",
+  "level": null,
+  "tags": ["鬼故事"],
+  "hook": { "zh": "噓。地板底下。你也聽見了嗎？", "en": "Shh. Under the floor. Can you hear it too?" },
+  "cover": "img/tell-tale-heart.webp",
+  "style": {
+    "edge": "#d6281f",
+    "title": "#f4ead2",
+    "halo": "#141014",
+    "font": "IM Fell English"
+  },
+  "pages": [],
+  "glossary": {}
+}

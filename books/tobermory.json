@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "tobermory",
+  "storyId": "tobermory",
+  "title": { "zh": "會說話的貓", "en": "Tobermory" },
+  "author": "Saki",
+  "level": null,
+  "tags": ["搞笑"],
+  "hook": { "zh": "貓會說話了。而且牠什麼都看過。", "en": "The cat can talk. And he has seen everything." },
+  "cover": "img/tobermory.webp",
+  "style": {
+    "edge": "#9fcfc7",
+    "title": "#3a3440",
+    "halo": "#fffaf0",
+    "font": "Playpen Sans"
+  },
+  "pages": [],
+  "glossary": {}
+}

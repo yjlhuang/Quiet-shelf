@@ -4,31 +4,78 @@ A Library, Not Another Assignment.
 
 會抽書的班級書架：一進來就看到五本小書，摸一本，它會自己跑出來翻開。
 
+做到哪、接下來做什麼：看 [PLAN.md](PLAN.md)。
+
 ## 規則
 
-- **手機一頁一面，絕不上下捲動。** 字太多就多分幾頁，不要縮字。改完跑 `npm run check`。
+- **手機一頁一面。** 分頁固定寫在書的 JSON 裡，不自動重新分頁。平常的字級，每一頁都不用上下捲動。
+- 只有兩種情況，放不下的那一頁可以輕微上下滑：讀者把字放大，或中英對照太長。（第 2 步做字體大小時才會加上。）
 - 每本書可以有自己的畫風。
 - 首頁不放分類、等級、徽章。
+
+改完跑 `npm run check`。
 
 ## 檔案
 
 | 想改什麼 | 去哪裡 |
 | --- | --- |
-| 書架上有哪些書、順序、書名、吊胃口的句子 | `books.js` |
-| 一本書的內文 | `books/<書的 id>.js` |
+| 書架上有哪些書、順序 | `books/shelf.json`，前兩本在上層，其他在下層 |
+| 一本書的書名、句子、難字 | `books/<書的 id>.json` |
+| 舊版本的文字 | `books/backup/`，不會出現在書架上 |
 | 封面和內頁插圖的原稿 | `art/`，畫好的圖在 `img/` |
 | 書架的樣子和動作 | `shelf.css`、`shelf.js` |
 | 閱讀、翻頁、朗讀 | `reader.css`、`reader.js` |
 
-## 加一本能讀的書
+## 一本書長怎樣
 
-1. 照 `books/open-window.js` 的格式寫一個新檔案，一頁放一段。
-2. 在 `index.html` 最下面加一行 `<script src="books/新的id.js"></script>`。
-3. 書架上的「準備中」會自動變成「先讀我」。
+```json
+{
+  "schemaVersion": 1,
+  "id": "open-window",
+  "storyId": "open-window",
+  "title": { "zh": "敞開的窗", "en": "The Open Window" },
+  "author": "Saki",
+  "level": null,
+  "tags": ["搞笑", "鬼故事"],
+  "hook": { "zh": "翻開前，先別相信任何人。", "en": "Before you turn the page, trust no one." },
+  "cover": "img/open-window.webp",
+  "style": { "edge": "書邊顏色", "title": "封面標題顏色", "halo": "標題外圍顏色", "font": "英文標題字型" },
+  "pages": [
+    {
+      "heading": { "zh": "逃", "en": "Run" },
+      "image": { "src": "img/open-window/9.webp", "alt": "圖裡畫了什麼" },
+      "segments": [
+        { "zh": "他什麼道別也沒說。", "en": "He says no [[goodbyes|goodbye]] at all." }
+      ]
+    }
+  ],
+  "glossary": {
+    "goodbye": { "word": "goodbye", "pos": "n.", "zh": "道別", "example": "She left without a goodbye." }
+  }
+}
+```
+
+- `id` 跟檔名一樣。`storyId` 是故事的編號：同一個故事的簡單版、原文版用同一個，以後才串得起來。
+- `level` 是難度 1 到 5，還沒定就寫 `null`。難度和 `tags` 目前都不會顯示在畫面上。
+- `pages` 一格就是一頁。第一頁寫 `"type": "cover"`，最後一頁寫 `"type": "end"`，並用 `credit` 寫出處。
+- `segments` 一句中文配一句英文。一頁的英文盡量不超過 130 個字母。
+- `heading` 可以不寫。
+- 難字寫成 `[[畫面上的字|難字表的 id]]`，解釋放在 `glossary`。點字跳小卡是第 2 步，現在只會顯示字。
+- 封面圖是 840×1200，上面三成留給標題。
+
+## 加一本書
+
+1. 照上面的格式寫 `books/新的id.json`。還沒寫內文就讓 `pages` 是 `[]`，書架上會顯示「準備中」。
+2. 把 id 加進 `books/shelf.json`。
+3. 跑 `npm run check`。它會抓漏翻譯、少圖、標了難字卻沒解釋，也會用 8 種螢幕大小檢查每一頁有沒有被切到。
+
+不用改程式。`npm run check` 不會判斷翻譯好不好，也不會自己找出哪些是難字，這兩件事要人看。
 
 ## 在電腦上看
 
-網站不用建置，直接用任何靜態伺服器打開，例如 `npx serve`。放到 Vercel 也不用設定。
+網站不用建置，直接用任何靜態伺服器打開，例如 `npx serve`。直接點兩下 `index.html` 會讀不到書，要用伺服器。
+
+放到 Vercel 也不用設定。`vercel.json` 和 `index.html` 都寫了 noindex，搜尋引擎不會收錄。
 
 重畫插圖或檢查版面才需要 `npm install`，再加 `npx playwright install chromium`。
 

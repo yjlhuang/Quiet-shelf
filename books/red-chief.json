@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "red-chief",
+  "storyId": "red-chief",
+  "title": { "zh": "紅酋長的贖金", "en": "The Ransom of Red Chief" },
+  "author": "O. Henry",
+  "level": null,
+  "tags": ["搞笑"],
+  "hook": { "zh": "我們綁架了一個小孩。現在只想把他退回去。", "en": "We kidnapped a boy. Now we want to give him back." },
+  "cover": "img/red-chief.webp",
+  "style": {
+    "edge": "#ffc81f",
+    "title": "#1b1420",
+    "halo": "#fff",
+    "font": "Bangers"
+  },
+  "pages": [],
+  "glossary": {}
+}

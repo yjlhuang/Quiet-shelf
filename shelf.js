@@ -1,20 +1,21 @@
 /* 書架：手指滑過書會探頭，放開就拿起來、翻開。 */
-{
 const vh=()=>document.documentElement.style.setProperty('--vh',innerHeight+'px');vh();addEventListener('resize',vh);
+Books.then(()=>{
 const case_=document.querySelector('.case'),stage=$('stage'),hand=$('hand'),scrim=$('scrim'),back=$('back'),reader=$('reader'),room=$('room');
-const ready=b=>!!PAGES[b.id];
+const ready=b=>b.pages.length>0;
 const make=b=>{
   const e=document.createElement('div');e.className='bk'+(ready(b)?' ready':'');
-  e.style.cssText=`--bg:${b.bg};--f:"${b.font}";--ct:${b.ct};--halo:${b.halo};--fs:${Math.min(13,56/b.zh.length).toFixed(1)}`;
+  e.style.cssText=`--bg:${b.style.edge};--f:"${b.style.font}";--ct:${b.style.title};--halo:${b.style.halo};--fs:${Math.min(13,56/b.title.zh.length).toFixed(1)}`;
+  const zh=safe(b.title.zh),en=safe(b.title.en);
   e.innerHTML=`<div class="rear"></div><div class="edge"></div>
-  <div class="leafs">${ready(b)?`<q>${b.en}</q><span>${b.zh}</span>`:`<q>${b.hook[0]}</q><span>${b.hook[1]}</span><em>這本還在寫</em>`}</div>
-  <div class="flap"><div class="inside"></div><div class="front"><img src="img/${b.id}.webp" alt="" draggable="false"><div><strong>${b.zh}</strong><i>${b.en}</i></div></div></div>`;
+  <div class="leafs">${ready(b)?`<q>${en}</q><span>${zh}</span>`:`<q>${safe(b.hook.en)}</q><span>${safe(b.hook.zh)}</span><em>這本還在寫</em>`}</div>
+  <div class="flap"><div class="inside"></div><div class="front"><img src="${safe(b.cover)}" alt="" draggable="false"><div><strong>${zh}</strong><i>${en}</i></div></div></div>`;
   return e;
 };
 $('bulbs').innerHTML=[24,49,74,122,146,171,219,244,268,316,341,366].map(x=>{const m=[[0,2,49,30,98,6],[98,6,146,32,195,8],[195,8,244,32,292,6],[292,6,341,30,390,2]][x/97.6|0],t=(x-m[0])/(m[4]-m[0]),y=(1-t)**2*m[1]+2*t*(1-t)*m[3]+t*t*m[5];return`<circle cx="${x}" cy="${y+5}" r="15" fill="url(#lit)"/><ellipse cx="${x}" cy="${y+5}" rx="2.6" ry="3.8" fill="#fff3bd"/>`}).join('');
 const slots=SHELF.map((b,n)=>{
   const s=document.createElement('button');s.className='slot'+(ready(b)?' ready':'');s.id='book-'+b.id;
-  s.setAttribute('aria-label',`${b.zh} ${b.en}${ready(b)?'，可以讀':'，準備中'}`);
+  s.setAttribute('aria-label',`${b.title.zh} ${b.title.en}${ready(b)?'，可以讀':'，準備中'}`);
   const k=make(b);k.style.setProperty('--h',n<2?'var(--H)':'calc(var(--H)*.72)');
   k.querySelector('.leafs').remove();k.querySelector('.inside').remove(); // 架上看不到裡面，不用畫
   const tag=document.createElement('span');tag.className='tag';tag.textContent=ready(b)?'先讀我':'準備中';
@@ -59,7 +60,7 @@ async function take(n){
   run(flap,[{transform:'rotateY(0deg)'},{transform:'rotateY(-176deg)'}],720);
   await run(el,[{transform:m.show},{transform:m.open}],720);
   if(ready(b)){
-    reader.hidden=false;Reader.load(b.id);Reader.fit();
+    reader.hidden=false;Reader.load(b);Reader.fit();
     run(el,[{transform:m.open},{transform:m.near}],420,'ease-in');
     await run(reader,[{opacity:0},{opacity:1}],420);reader.style.opacity='';
     reader.focus({preventScroll:true});
@@ -94,8 +95,11 @@ const restore=d=>{
   const b=SHELF[n],el=make(b),m=measure(n),flap=el.querySelector('.flap');
   now={n,b,el,flap};el.style.setProperty('--h',m.h+'px');el.style.transform=m.near;flap.style.transform='rotateY(-176deg)';
   scrim.style.background='#151a29f2';scrim.style.opacity=1;stage.hidden=false;hand.replaceChildren(el);slots[n].classList.add('out');room.inert=true;
-  reader.hidden=false;Reader.load(b.id,d.at);Reader.fit();
+  reader.hidden=false;Reader.load(b,d.at);Reader.fit();
 };
 window.claude?.hot?.snapshot?.(()=>reader.hidden?{}:Reader.state());
 window.claude?.hot?.ready?window.claude.hot.ready(restore):restore(window.claude?.hot?.data);
-}
+}).catch(e=>{
+  console.error(e);
+  document.querySelector('#room header p').textContent='書沒有載入成功，重新整理一次試試。';
+});

@@ -1,17 +1,19 @@
-/* 書架上的書。換書、改順序、改書名都在這裡：前兩本放上層，其他放下層。
-   id 對得到 books/<id>.js 裡的 PAGES[id] 就能讀；對不到就顯示「準備中」。
-   bg 是書邊顏色、ct 是封面標題顏色、halo 是標題外圍、font 是英文標題字型。
-   封面圖放 img/<id>.webp（840×1200，上面三成留給標題），原稿在 art/。 */
-const PAGES = {};
-const SHELF = [
-{ id:'open-window', zh:'敞開的窗', en:'The Open Window', by:'Saki', bg:'#4d3a72', ct:'#ffe2a6', halo:'#2c2145', font:'IM Fell English',
-  hook:['Before you turn the page, trust no one.','翻開前，先別相信任何人。']},
-{ id:'red-chief', zh:'紅酋長的贖金', en:'The Ransom of Red Chief', by:'O. Henry', bg:'#ffc81f', ct:'#1b1420', halo:'#fff', font:'Bangers',
-  hook:['We kidnapped a boy. Now we want to give him back.','我們綁架了一個小孩。現在只想把他退回去。']},
-{ id:'monkeys-paw', zh:'猴爪', en:"The Monkey's Paw", by:'W. W. Jacobs', bg:'#26231f', ct:'#f0dfb6', halo:'#1d1a17', font:'Metamorphous',
-  hook:['Three wishes. The first one has already gone wrong.','三個願望。第一個就出事了。']},
-{ id:'tell-tale-heart', zh:'告密的心', en:'The Tell-Tale Heart', by:'Edgar Allan Poe', bg:'#d6281f', ct:'#f4ead2', halo:'#141014', font:'IM Fell English',
-  hook:['Shh. Under the floor. Can you hear it too?','噓。地板底下。你也聽見了嗎？']},
-{ id:'tobermory', zh:'會說話的貓', en:'Tobermory', by:'Saki', bg:'#9fcfc7', ct:'#3a3440', halo:'#fffaf0', font:'Playpen Sans',
-  hook:['The cat can talk. And he has seen everything.','貓會說話了。而且牠什麼都看過。']}
-];
+/* 把書載進來：先讀 books/shelf.json 的順序，再讀每本書的 books/<id>.json。
+   某一本壞掉就跳過那本，其他書照樣上架。格式說明在 README。 */
+const SHELF = [];
+const Books = (async () => {
+  const get = async file => {
+    const r = await fetch('books/' + file + '.json');
+    if (!r.ok) throw new Error(file + ' ' + r.status);
+    return r.json();
+  };
+  const { order } = await get('shelf');
+  for (const r of await Promise.allSettled(order.map(get)))
+    if (r.status === 'fulfilled') SHELF.push(r.value); else console.error('這本書載入失敗', r.reason);
+  if (!SHELF.length) throw new Error('沒有書');
+})();
+
+/* 書裡的文字都先過這裡，才放進畫面 */
+const safe = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+/* 難字寫成 [[畫面上的字|難字表的 id]]。小卡做好之前，先只顯示字 */
+const words = s => safe(s).replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g, '$1');

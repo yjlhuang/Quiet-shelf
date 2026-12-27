@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "monkeys-paw",
+  "storyId": "monkeys-paw",
+  "title": { "zh": "猴爪", "en": "The Monkey's Paw" },
+  "author": "W. W. Jacobs",
+  "level": null,
+  "tags": ["鬼故事"],
+  "hook": { "zh": "三個願望。第一個就出事了。", "en": "Three wishes. The first one has already gone wrong." },
+  "cover": "img/monkeys-paw.webp",
+  "style": {
+    "edge": "#26231f",
+    "title": "#f0dfb6",
+    "halo": "#1d1a17",
+    "font": "Metamorphous"
+  },
+  "pages": [],
+  "glossary": {}
+}
