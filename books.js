@@ -11,9 +11,12 @@ const Books = (async () => {
   for (const r of await Promise.allSettled(order.map(get)))
     if (r.status === 'fulfilled') SHELF.push(r.value); else console.error('這本書載入失敗', r.reason);
   if (!SHELF.length) throw new Error('沒有書');
+  // 網址加 ?draft=書的id，書架上那本會換成 books/drafts/ 裡的試讀版，給老師先看
+  const id = new URLSearchParams(location.search).get('draft'), n = SHELF.findIndex(b => b.id === id);
+  if (n >= 0) { SHELF[n] = await get('drafts/' + id); document.querySelector('#room header p').textContent = '這是試讀版，還沒換上去。'; }
 })();
 
 /* 書裡的文字都先過這裡，才放進畫面 */
 const safe = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-/* 難字寫成 [[畫面上的字|難字表的 id]]。小卡做好之前，先只顯示字 */
-const words = s => safe(s).replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g, '$1');
+/* 難字寫成 [[畫面上的字|難字表的 id]]，畫虛線，點了由 reader.js 跳出小卡 */
+const words = s => safe(s).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, '<span class="word" role="button" tabindex="0" data-w="$2">$1</span>');

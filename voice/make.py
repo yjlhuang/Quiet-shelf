@@ -33,7 +33,7 @@ def plain(text):
     return re.sub(r"\[\[([^|\]]+)\|[^\]]+\]\]", r"\1", text)
 
 
-def main(book, voice="bf_emma", speed=0.8):
+def main(book, voice="af_heart", speed=0.8):
     speed = float(speed)
     model = fetch("model.onnx", "onnx/model.onnx")
     style = np.fromfile(fetch(voice + ".bin", f"voices/{voice}.bin"), dtype=np.float32).reshape(-1, 1, 256)

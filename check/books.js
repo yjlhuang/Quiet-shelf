@@ -38,6 +38,7 @@ function check(file){
     if(last!==(p.type==='end'))fail(where,'最後一頁要是 end，而且只能有一頁 end');
     image(where,p.image?.src);if(!has(p.image?.alt))fail(where,'圖片沒有文字說明 alt');
     if(p.heading)pair(where,'小標題',p.heading);
+    if(p.quoteZh!==undefined&&!HAN.test(p.quoteZh))fail(where,'quoteZh 要是中文');
     if(p.type==='end'){if(!has(p.credit))fail(where,'少了出處 credit');return}
     if(!p.segments?.length){fail(where,'沒有句子');return}
     p.segments.forEach((s,n)=>{
@@ -67,8 +68,7 @@ function check(file){
 
 const files=fs.readdirSync(DIR).filter(f=>f.endsWith('.json')&&f!=='shelf.json');
 files.forEach(check);
-const backup=path.join(DIR,'backup');
-if(fs.existsSync(backup))fs.readdirSync(backup).filter(f=>f.endsWith('.json')).forEach(f=>check('backup/'+f));
+for(const d of ['drafts','backup']){const dir=path.join(DIR,d);if(fs.existsSync(dir))fs.readdirSync(dir).filter(f=>f.endsWith('.json')).forEach(f=>check(d+'/'+f))}
 const order=read('shelf.json')?.order;
 if(!Array.isArray(order)||!order.length)fail('shelf.json','少了 order');
 else{

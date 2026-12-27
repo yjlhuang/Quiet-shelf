@@ -1,4 +1,4 @@
-/* 閱讀器：一頁一面，不捲動。翻頁沿用小書 demo */
+/* 閱讀器：一頁一面。只有 .tall 的頁可以輕微上下滑。翻頁沿用小書 demo */
 #reader{--night:#151a29;--paper:#dcded2;--ink:#1d2130;--lamp:#e2a84b;--vera:#8e3b46;--fog:#a3abc0;--en:"IM Fell English",Georgia,serif;
 position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;background:var(--night);color:var(--paper);line-height:1.8}
 #reader header{flex:none;width:100%;max-width:1012px;margin:0 auto;display:flex;gap:8px;justify-content:space-between;align-items:center;padding:5px 14px}
@@ -39,7 +39,42 @@ body[data-lang=en] .page .zh{display:none}
 #say[aria-pressed=true]{background:var(--lamp);color:var(--ink)}
 #count{white-space:nowrap;font-size:14px;color:var(--fog);font-variant-numeric:tabular-nums}
 #reader nav button{padding:0 12px}
+/* 放不下的頁：圖片固定高度，整頁一起滑（滑動寫在 reader.js） */
+.page.tall{overflow-y:scroll;touch-action:none;scrollbar-width:none}
+.page.tall::-webkit-scrollbar{display:none}
+.tall .art{flex:none;height:38%}
+#more{position:absolute;z-index:4;left:50%;bottom:8px;transform:translateX(-50%);padding:3px 14px;border-radius:99px;background:#1d2130e6;color:var(--paper);font-size:14px;line-height:1.6;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
+#more.on{opacity:1}
+
+/* 難字和小卡 */
+.word{position:relative;text-decoration:underline dotted #8e3b4699;text-decoration-thickness:2px;text-underline-offset:.2em}
+.word::after{content:"";position:absolute;inset:-7px -5px}
+.word.on{background:#e2a84b80;border-radius:3px}
+#card{position:absolute;z-index:9;width:max-content;max-width:min(300px,calc(100% - 20px));padding:12px 16px;border-radius:12px;background:#fffaf0;color:var(--ink);box-shadow:0 0 0 1.5px var(--ink),0 10px 26px #0009;cursor:pointer}
+#card p{margin:0;font-size:18px;line-height:1.5}
+#card b{font:400 24px/1.2 var(--en)}
+#card i{font-family:var(--en);color:var(--vera)}
+#card .eg{margin-top:4px;font:400 17px/1.35 var(--en);color:#3b4157}
+
+/* 中文先藏起來：英文在上，中文的位置留著，點了才出現 */
+.peek{display:none}
+[data-peek=true][data-lang=both] .page:not(.cover) .text{display:flex;flex-direction:column}
+[data-peek=true][data-lang=both] .page:not(.cover) p.zh{order:1;margin-top:.45em;position:relative}
+[data-peek=true][data-lang=both] .page:not(.cover) p.en{margin-top:0}
+[data-peek=true][data-lang=both] .page:not(.cover):not(.seen):has(.peek) :is(h2 .zh,p.zh>span){visibility:hidden}
+[data-peek=true][data-lang=both] .page:not(.cover):not(.seen):has(.peek) h2 .zh{display:none}
+[data-peek=true][data-lang=both] .page:not(.seen) .peek{display:grid;place-items:center;position:absolute;inset:2px 0;border:1.5px dashed #8e3b4688;border-radius:8px;color:var(--vera);font-weight:400;font-size:max(16px,.95em)}
+
+/* Aa 面板 */
+#panel{position:absolute;z-index:10;top:calc(100% + 2px);right:14px;padding:12px;border-radius:12px;background:#2b3350;box-shadow:0 10px 26px #000a;display:grid;gap:10px}
+#reader header{position:relative;z-index:7}
+.row{display:flex;align-items:center;gap:8px;font-size:16px}
+.row button{background:none;border:1px solid #6a7596;color:var(--paper);border-radius:6px;padding:0 12px;font-size:16px}
+.row button[aria-pressed=true]{background:var(--lamp);border-color:var(--lamp);color:var(--ink)}
+#aa{font-family:var(--en);font-size:19px}
+
 /* 橫的畫面：左圖右文 */
-@media(min-aspect-ratio:11/10){.book{max-height:min(100%,640px)}.page{flex-direction:row}.art{flex:3 1 0;margin:11px 0 11px 13px}.text{flex:2 1 0;align-self:center;padding:10px 22px}}
+@media(min-aspect-ratio:11/10){.book{max-height:min(100%,640px)}.page{flex-direction:row}.art{flex:3 1 0;margin:11px 0 11px 13px}.text{flex:2 1 0;align-self:center;padding:10px 22px}.tall .art{flex:3 1 0;align-self:flex-start;position:sticky;top:11px;height:calc(100% - 22px)}.tall .text{align-self:flex-start}}
+@media(max-width:374px){#shut span{display:none}.lang button{padding:0 8px}}
 @media(max-width:340px){#reader nav button{padding:0 7px}.mid{gap:6px}}
 @media(max-height:460px){#reader button{min-height:38px}#reader header,#reader nav{padding-block:2px}}

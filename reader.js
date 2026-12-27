@@ -3,36 +3,68 @@ const $=id=>document.getElementById(id);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const Reader=(()=>{
 const book=$('book'),prev=$('prev'),next=$('next'),count=$('count'),status=$('status');
-let pages=[],sound=[],fx,at=0,turn=null,raf=0,id=null;
+let pages=[],sound=[],glossary={},fx,more,at=0,turn=null,raf=0,id=null;
 
 /* 一頁一塊：封面的句子一句一行，內頁的句子接成一段 */
 const both=(t,f)=>`<span class="zh">${f(t.zh)}</span><span class="en">${f(t.en)}</span>`;
 const lines=(p,l)=>p.segments.map(s=>words(s[l])).join(p.type==='cover'?'<br>':l==='en'?' ':'');
 const sheet=p=>`<article class="page${p.type==='cover'?' cover':''}"><div class="art"><img src="${safe(p.image.src)}" alt="${safe(p.image.alt)}" draggable="false"></div><div class="text">`
   +(p.heading?`<h2>${both(p.heading,safe)}</h2>`:'')
-  +(p.segments?`<p class="zh">${lines(p,'zh')}</p><p class="en">${lines(p,'en')}</p>`:'')
+  +(p.segments?`<p class="zh"><span>${lines(p,'zh')}</span>${p.type==='cover'?'':'<b class="peek" role="button" tabindex="0">點一下看中文</b>'}</p><p class="en">${lines(p,'en')}</p>`:'')
   +(p.type==='cover'?'<p class="hint">點右邊往後翻，點左邊往前翻</p>':'')
-  +(p.credit?`<div class="credit">${safe(p.credit).replace(/\*([^*]+)\*/g,'<i>$1</i>')}${p.quote?`<i class="q">${safe(p.quote)}</i>`:''}</div>`:'')
+  +(p.credit?`<div class="credit">${safe(p.credit).replace(/\*([^*]+)\*/g,'<i>$1</i>')}${p.quote?`<i class="q">${safe(p.quote)}</i>`:''}${p.quoteZh?`<br>（${safe(p.quoteZh)}）`:''}</div>`:'')
   +'</div></article>';
 function load(b,start=0){
-  id=b.id;sound=b.pages.map(p=>p.audio);
-  book.innerHTML=b.pages.map(sheet).join('')+'<svg id="fx" aria-hidden="true"></svg>';
-  pages=[...book.querySelectorAll('.page')];fx=$('fx');turn=null;down=null;
+  id=b.id;glossary=b.glossary||{};sound=b.pages.map(p=>p.audio);
+  book.innerHTML=b.pages.map(sheet).join('')+'<svg id="fx" aria-hidden="true"></svg><span id="more" aria-hidden="true">下面還有 ↓</span>';
+  pages=[...book.querySelectorAll('.page')];fx=$('fx');more=$('more');turn=null;down=null;
   status.textContent='';
   show(Math.min(start,pages.length-1));
 }
-/* 一頁一面，絕不捲動：先用舒服的字級，圖片吃掉剩下的高度；真的放不下才把整本的字一起縮小一點 */
+/* 一頁一面：標準字級先用舒服的大小，圖片吃掉剩下的高度，放不下就把整本的字一起縮小一點，最小到 .82。
+   還是放不下，或讀者把字放大，放不下的那幾頁（.tall）才可以輕微上下滑。分頁不變。 */
+const SIZES=[1,1.22,1.45];let size=0;
 function fit(){
   if(!pages.length||$('reader').hidden)return;
   const H=book.clientHeight,side=getComputedStyle(pages[0]).flexDirection==='row',texts=pages.map(p=>p.querySelector('.text'));
-  const most=()=>Math.max(...texts.map(t=>t.scrollHeight));
+  const set=v=>book.style.setProperty('--fs',v.toFixed(2));
   let fs=document.body.dataset.lang==='both'?1.06:1.22;
   if(innerWidth>720&&innerHeight>720)fs*=1.2;
-  for(;fs>.66;fs-=.04){book.style.setProperty('--fs',fs.toFixed(2));if(most()<=(side?H:H*.66))break;}
+  for(;;fs-=.04){set(fs);if(Math.max(...texts.map(t=>t.offsetHeight))<=(side?H:H*.66)||fs<.83)break;}
+  if(size)set(fs*SIZES[size]);
+  texts.map(t=>t.offsetHeight>(side?H:H*.68)).forEach((tall,i)=>{pages[i].classList.toggle('tall',tall);if(!tall)pages[i].scrollTop=0;});
+  // 字型晚到也會重排，開著的小卡要留著，重新擺好就好
+  const w=word;if(w)w.offsetWidth?open(w):shut();rest();
 }
+/* 這一頁下面還有字的時候，提示一下 */
+function rest(){const p=pages[at];if(p)more.classList.toggle('on',!turn&&p.scrollTop+p.clientHeight<p.scrollHeight-6);}
+
+/* 難字小卡：跳在字的上面，上面放不下才放下面 */
+const card=$('card'),desk=$('desk');let word=null;
+function shut(){card.hidden=true;word?.classList.remove('on');word=null;}
+function open(w){
+  const g=glossary[w.dataset.w];shut();if(!g)return;
+  word=w;w.classList.add('on');
+  card.innerHTML=`<p><b>${safe(g.word)}</b> <i>${safe(g.pos)}</i></p><p>${safe(g.zh)}</p><p class="eg">${safe(g.example)}</p>`;
+  card.hidden=false;
+  const d=desk.getBoundingClientRect(),r=w.getBoundingClientRect(),W=card.offsetWidth,H=card.offsetHeight,up=r.top-d.top-H-10;
+  card.style.left=Math.max(10,Math.min(d.width-W-10,r.left-d.left+r.width/2-W/2))+'px';
+  card.style.top=(up>=4?up:Math.min(d.height-H-4,r.bottom-d.top+10))+'px';
+}
+card.onclick=shut;
+/* 點到難字或「看中文」回傳 true，就不翻頁。小卡開著時，點別的地方先收起小卡 */
+function tap(el){
+  const w=el.closest?.('.word'),k=el.closest?.('.peek');
+  if(w){w===word?shut():open(w);return true;}
+  if(k){pages[at].classList.add('seen');return true;}
+  if(word){shut();return true;}
+  return false;
+}
+book.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.word,.peek')){e.preventDefault();tap(e.target);}});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(word)shut();else if(!$('panel').hidden)panel(false);else return;e.stopImmediatePropagation();},true);
 
 function label(){prev.disabled=at===0;next.disabled=at===pages.length-1;count.textContent=at?at+' / '+(pages.length-1):'封面';}
-function show(i){pages.forEach((p,n)=>{p.classList.toggle('on',n===i);p.style.clipPath=p.style.zIndex='';});at=i;fx.innerHTML='';label();}
+function show(i){pages.forEach((p,n)=>{p.classList.toggle('on',n===i);p.style.clipPath=p.style.zIndex='';if(n!==i){p.scrollTop=0;p.classList.remove('seen');}});at=i;fx.innerHTML='';label();rest();}
 
 /* 紙張摺頁：角落 C 被拉到 P，摺線是 CP 的垂直平分線 */
 function half(poly,f){const out=[];poly.forEach((a,i)=>{const b=poly[(i+1)%poly.length],da=f(a),db=f(b);
@@ -59,7 +91,7 @@ function begin(dir,cornerY){
   const top=pages[dir>0?at:to],under=pages[dir>0?to:at];
   under.classList.add('on');top.classList.add('on');under.style.zIndex=2;top.style.zIndex=3;
   const W=book.clientWidth,H=book.clientHeight,cy=cornerY<H/2?0:H;
-  turn={dir,to,top,under,W,H,cy,P:[dir>0?W:-W,cy]};draw();return true;
+  turn={dir,to,top,under,W,H,cy,P:[dir>0?W:-W,cy]};shut();rest();draw();return true;
 }
 function settle(commit){
   const {dir,W,cy,to,H}=turn,from=turn.P.slice();
@@ -76,15 +108,18 @@ function settle(commit){
 }
 function go(dir,cornerY=1e9){if(!turn&&begin(dir,cornerY))settle(true);}
 prev.onclick=()=>go(-1);next.onclick=()=>go(1);
-addEventListener('keydown',e=>{if($('reader').hidden)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+addEventListener('keydown',e=>{if($('reader').hidden)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);
+  const y={ArrowDown:60,ArrowUp:-60}[e.key];if(y&&!turn){pages[at].scrollTop+=y;rest();}});
 
-/* 點左右半頁，或拖著翻 */
+/* 點左右半頁，或左右拖著翻；高的頁可以上下拖 */
 let down=null;
 const local=e=>{const r=book.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
-book.addEventListener('pointerdown',e=>{if(turn||e.button)return;down={p:local(e),id:e.pointerId,drag:false};book.setPointerCapture(e.pointerId);});
+book.addEventListener('pointerdown',e=>{if(turn||e.button)return;if(!$('panel').hidden){panel(false);return;}down={p:local(e),id:e.pointerId,drag:false,el:e.target,top:pages[at].scrollTop};book.setPointerCapture(e.pointerId);});
 book.addEventListener('pointermove',e=>{
   if(!down||e.pointerId!==down.id)return;
   const q=local(e),dx=q[0]-down.p[0],dy=q[1]-down.p[1];
+  if(!down.drag&&!down.pan&&Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)&&pages[at].classList.contains('tall'))down.pan=true;
+  if(down.pan){const now=performance.now();down.v=(q[1]-(down.y??q[1]))/Math.max(1,now-(down.t??now));down.y=q[1];down.t=now;pages[at].scrollTop=down.top-dy;shut();rest();return;}
   if(!down.drag){
     if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;
     if(!begin(dx<0?1:-1,down.p[1])){down=null;return;}down.drag=true;
@@ -95,9 +130,13 @@ book.addEventListener('pointerup',e=>{
   if(!down||e.pointerId!==down.id)return;
   const q=local(e),d=down;down=null;
   if(d.drag)settle((turn.dir>0?-d.dx:d.dx)>60);
-  else if(Math.hypot(q[0]-d.p[0],q[1]-d.p[1])<10)go(q[0]<book.clientWidth/2?-1:1,q[1]);
+  else if(d.pan)glide(performance.now()-d.t<60?d.v*16:0);
+  else if(Math.hypot(q[0]-d.p[0],q[1]-d.p[1])<10&&!tap(d.el))go(q[0]<book.clientWidth/2?-1:1,q[1]);
 });
+book.addEventListener('wheel',e=>{if(turn||!pages[at].classList.contains('tall'))return;pages[at].scrollTop+=e.deltaY;shut();rest();},{passive:true});
 book.addEventListener('pointercancel',()=>{if(down&&down.drag)settle(false);down=null;});
+/* 放手後再滑一小段 */
+function glide(v){const p=pages[at];if(still||Math.abs(v)<.5||turn||down||p!==pages[at])return;p.scrollTop-=v;rest();requestAnimationFrame(()=>glide(v*.93));}
 let width=innerWidth;
 addEventListener('resize',()=>{const same=innerWidth===width;width=innerWidth;if(turn&&(!same||turn.H!==book.clientHeight)){cancelAnimationFrame(raf);turn=null;down=null;show(at);}fit();});
 
@@ -145,10 +184,19 @@ $('say').onclick=()=>{
 };
 window.claude?.use?.('tts').then(t=>{tts=t;}).catch(()=>{});
 
-function lang(l){document.body.dataset.lang=l;fit();document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));try{localStorage.setItem('lang',l)}catch(e){}}
-document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{if(b.dataset.l==='zh'){listening=false;hush();}lang(b.dataset.l);});
+function lang(l){document.body.dataset.lang=l;fit();document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));try{localStorage.setItem('lang',l)}catch(e){}}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(b.dataset.l==='zh'){listening=false;hush();}lang(b.dataset.l);});
+/* Aa：字體大小、中文先藏起來 */
+function panel(on){$('panel').hidden=!on;$('aa').setAttribute('aria-expanded',on);}
+$('aa').onclick=()=>{shut();panel($('panel').hidden);};
+const keep=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},sizes=document.querySelectorAll('[data-size]');
+function resize(n){size=n;sizes.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.size===n));fit();}
+function peek(on){document.body.dataset.peek=on;$('peek').setAttribute('aria-pressed',on);pages.forEach(p=>p.classList.remove('seen'));}
+sizes.forEach(b=>b.onclick=()=>{resize(+b.dataset.size);keep('size',size);});
+$('peek').onclick=()=>{const on=document.body.dataset.peek!=='true';peek(on);keep('peek',on);if(on&&document.body.dataset.lang==='zh')lang('both');};
+try{resize(+localStorage.getItem('size')in SIZES?+localStorage.getItem('size'):0);peek(localStorage.getItem('peek')==='true')}catch(e){resize(0)}
 try{const l=localStorage.getItem('lang');if(['both','zh','en'].includes(l))lang(l)}catch(e){}
 
 document.fonts?.addEventListener?.('loadingdone',fit);
-return{load,fit,stop(){listening=false;hush();cancelAnimationFrame(raf);turn=null;down=null;},state:()=>({id,at})};
+return{load,fit,stop(){shut();panel(false);listening=false;hush();cancelAnimationFrame(raf);turn=null;down=null;},state:()=>({id,at})};
 })();
