@@ -1,4 +1,4 @@
-/* 檢查每本書的 JSON：漏翻譯、少圖、難字沒解釋、格式寫錯。npm run check 會先跑這個。
+/* 檢查每本書的 JSON：漏翻譯、少圖、難字沒解釋、英文改了沒重錄、格式寫錯。npm run check 會先跑這個。
    想檢查別的資料夾：node check/books.js <資料夾> */
 const fs=require('fs'),path=require('path');
 const ROOT=path.resolve(process.argv[2]||path.join(__dirname,'..')),DIR=path.join(ROOT,'books');
@@ -29,6 +29,8 @@ function check(file){
   if(!Array.isArray(b.pages)){fail(file,'少了 pages（還沒寫就放 []）');return}
 
   const glossary=b.glossary||{},used=new Set();
+  // 錄音旁邊的 said.json 記著每個檔案念了什麼
+  const said={};let silent=0;
   b.pages.forEach((p,i)=>{
     const where=`${file} 第 ${i} 頁`,first=i===0,last=i===b.pages.length-1;
     if(p.type!==undefined&&!['cover','end'].includes(p.type))fail(where,'不認得的 type：'+p.type);
@@ -46,8 +48,16 @@ function check(file){
       }
     });
     const en=p.segments.map(s=>has(s.en)?plain(s.en):'').join(' ');
+    if(!p.audio)silent++;
+    else if(!fs.existsSync(path.join(ROOT,p.audio)))fail(where,'找不到錄音 '+p.audio);
+    else{
+      const log=path.join(path.dirname(p.audio),'said.json');
+      try{said[log]??=JSON.parse(fs.readFileSync(path.join(ROOT,log),'utf8')).said}catch{fail(where,'讀不到 '+log);return}
+      if(said[log][p.audio]!==en)fail(where,'英文改過了，錄音還是舊的，要重跑 voice/make.py');
+    }
     if(en.length>130)hint(where,`英文有 ${en.length} 個字母，超過 130，手機上字會變小`);
   });
+  if(silent)hint(file,`有 ${silent} 頁沒有錄音，會改用手機自己的聲音`);
   for(const [id,g] of Object.entries(glossary)){
     for(const k of ['word','pos','zh','example'])if(!has(g[k]))fail(file,`難字 ${id} 少了 ${k}`);
     if(!used.has(id))hint(file,`難字 ${id} 有解釋，但內文沒有標`);

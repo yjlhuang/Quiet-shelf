@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const Reader=(()=>{
 const book=$('book'),prev=$('prev'),next=$('next'),count=$('count'),status=$('status');
-let pages=[],fx,at=0,turn=null,raf=0,id=null;
+let pages=[],sound=[],fx,at=0,turn=null,raf=0,id=null;
 
 /* 一頁一塊：封面的句子一句一行，內頁的句子接成一段 */
 const both=(t,f)=>`<span class="zh">${f(t.zh)}</span><span class="en">${f(t.en)}</span>`;
@@ -15,7 +15,7 @@ const sheet=p=>`<article class="page${p.type==='cover'?' cover':''}"><div class=
   +(p.credit?`<div class="credit">${safe(p.credit).replace(/\*([^*]+)\*/g,'<i>$1</i>')}${p.quote?`<i class="q">${safe(p.quote)}</i>`:''}</div>`:'')
   +'</div></article>';
 function load(b,start=0){
-  id=b.id;
+  id=b.id;sound=b.pages.map(p=>p.audio);
   book.innerHTML=b.pages.map(sheet).join('')+'<svg id="fx" aria-hidden="true"></svg>';
   pages=[...book.querySelectorAll('.page')];fx=$('fx');turn=null;down=null;
   status.textContent='';
@@ -65,11 +65,12 @@ function settle(commit){
   const {dir,W,cy,to,H}=turn,from=turn.P.slice();
   const goal=[(dir>0)===commit?-W:W,cy],dist=Math.abs(goal[0]-from[0])/(2*W);
   const dur=still?0:250+550*dist,t0=performance.now(),lift=(cy?-1:1)*Math.min(H*.2,W*.22)*dist;
-  if(commit){if(listening)read(to);else hush();}
+  turn.end=commit?to:to-dir;
+  if(commit){if(listening)cut();else hush();}
   const step=now=>{
     const k=dur?Math.max(0,Math.min(1,(now-t0)/dur)):1,e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
     turn.P=[from[0]+(goal[0]-from[0])*e,from[1]+(goal[1]-from[1])*e+Math.sin(Math.PI*e)*lift];
-    if(k<1){draw();raf=requestAnimationFrame(step);}else{turn=null;show(commit?to:to-dir);}
+    if(k<1){draw();raf=requestAnimationFrame(step);}else{const end=turn.end;turn=null;show(end);if(commit&&listening)later(end);}
   };
   raf=requestAnimationFrame(step);
 }
@@ -100,20 +101,28 @@ book.addEventListener('pointercancel',()=>{if(down&&down.drag)settle(false);down
 let width=innerWidth;
 addEventListener('resize',()=>{const same=innerWidth===width;width=innerWidth;if(turn&&(!same||turn.H!==book.clientHeight)){cancelAnimationFrame(raf);turn=null;down=null;show(at);}fit();});
 
-/* 朗讀英文：按一次之後，翻到哪頁念到哪頁，按停止才結束 */
+/* 朗讀英文：按一次之後，翻到哪頁念到哪頁，按停止才結束。
+   有錄好的聲音（p.audio）就放錄音，每台裝置聽起來都一樣；沒有才用裝置自己的聲音。
+   翻頁時先安靜，頁面停好、過 PAUSE 毫秒才開始念。 */
+const PAUSE=600,player=new Audio();
 let tts=null,listening=false,speaking=false,run=0;
-const synth=window.speechSynthesis;
+const synth=window.speechSynthesis,ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function mark(el){book.querySelectorAll('.reading').forEach(x=>x.classList.remove('reading'));if(el)el.classList.add('reading');}
 function ui(){const b=$('say');b.setAttribute('aria-pressed',speaking);b.textContent=speaking?'停止':'念英文';}
 function quiet(){speaking=false;mark();ui();}
-function hush(){run++;if(!speaking)return;if(tts)tts.stop().catch(()=>{});if(synth)synth.cancel();quiet();}
+function cut(){run++;if(!speaking)return;player.pause();if(tts)tts.stop().catch(()=>{});if(synth)synth.cancel();mark();}
+function hush(){const was=speaking;cut();if(was)quiet();}
+function later(i){const me=run;setTimeout(()=>{if(me===run&&listening&&!turn)read(i);},PAUSE);}
 function read(i){
   const els=[...pages[i].querySelectorAll('p.en')],me=++run;status.textContent='';if(!els.length){quiet();return;}speaking=true;mark();ui();
   const done=()=>{if(me===run)quiet();};
   const fail=msg=>{if(me===run){listening=false;quiet();status.textContent=msg;}};
-  if(tts){
+  if(sound[i]){
+    player.src=sound[i];player.onended=done;mark(els[0]);
+    player.play().catch(()=>fail('聲音沒有載入成功，請再按一次。'));
+  }else if(tts){
     const off=tts.onLine(({line})=>{if(me===run)mark(els[line]);});
-    tts.speak(els.map(p=>({text:p.textContent.trim(),language:'en'})),{rate:.9})
+    tts.speak(els.map(p=>({text:p.textContent.trim(),language:'en'})),{rate:.8})
       .then(done)
       .catch(err=>{if(err&&err.code==='stopped'){if(me===run){listening=false;quiet();}}else fail(err&&err.code==='not_granted'?'朗讀在權限設定裡被關掉了。':'朗讀沒有成功，請再按一次。');})
       .finally(off);
@@ -121,7 +130,8 @@ function read(i){
     synth.cancel();
     const vs=synth.getVoices(),norm=v=>v.lang.replace('_','-');
     const voice=vs.find(v=>norm(v)==='en-GB')||vs.find(v=>norm(v).startsWith('en'));
-    els.forEach((p,n)=>{const u=new SpeechSynthesisUtterance(p.textContent.trim());u.lang='en-GB';if(voice)u.voice=voice;u.rate=.9;
+    // iPhone、iPad 的語速刻度跟別人不一樣，.45 大約是別人的 .8（audio-studio 在 iPad 上校準過）
+    els.forEach((p,n)=>{const u=new SpeechSynthesisUtterance(p.textContent.trim().replace(/\bMr\./g,'Mister'));u.lang='en-GB';u.rate=ios?.45:.8;if(voice)u.voice=voice;
       u.onstart=()=>{if(me===run)mark(p);};u.onend=()=>{if(n===els.length-1)done();};
       u.onerror=()=>fail('這台裝置念不出來，換個瀏覽器試試。');synth.speak(u);});
   }else fail('這個瀏覽器不支援朗讀。');
@@ -129,7 +139,9 @@ function read(i){
 $('say').onclick=()=>{
   if(speaking){listening=false;hush();return;}
   listening=true;if(document.body.dataset.lang==='zh')lang('both');
-  read(turn?turn.to:at);
+  // 還在翻就按：直接翻到定位再念。iPhone 要在按下的當下就出聲，之後的頁才放得出來
+  if(turn?.end!==undefined){cancelAnimationFrame(raf);const end=turn.end;turn=null;show(end);}
+  read(at);
 };
 window.claude?.use?.('tts').then(t=>{tts=t;}).catch(()=>{});
 

@@ -1,4 +1,4 @@
-:root{color-scheme:light;--wood:#a9693a;--dark:#4a2a17;--ink:#4a2a17;--zh:"LXGW WenKai TC","PingFang TC","Microsoft JhengHei",serif;--hand:"Playpen Sans","LXGW WenKai TC",cursive;--H:min(calc((var(--vh,100dvh) - 362px)*.56),56vw,400px)}
+:root{color-scheme:light;--wood:#a9693a;--dark:#4a2a17;--ink:#4a2a17;--zh:"LXGW WenKai TC","PingFang TC","Microsoft JhengHei",serif;--hand:"Playpen Sans","LXGW WenKai TC",cursive;--H:min(calc((var(--vh,100dvh)*.7 - 176px)/1.74),50vw,340px)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{position:fixed;inset:0;margin:0;background:#eccb97;color:var(--ink);font:16px/1.6 var(--zh);-webkit-tap-highlight-color:transparent}
@@ -10,26 +10,28 @@ button:focus-visible{outline:3px solid #ffd257;outline-offset:3px}
 #room{position:relative;height:100%;touch-action:none;display:flex;flex-direction:column;align-items:center;overflow:hidden;isolation:isolate}
 .wall{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;z-index:-1}
 #room header{flex:0 0 auto;padding:clamp(18px,4.2dvh,52px) 16px clamp(14px,2.6dvh,28px);text-align:center}
-h1{margin:0;font:700 clamp(27px,4.6dvh,44px)/1.12 var(--hand);letter-spacing:-.01em;text-shadow:0 0 6px #fffdf0,0 0 14px #fffdf0,0 0 14px #fffdf0}
-#room header p{margin:8px 0 0;font-size:clamp(17px,2.3dvh,21px);font-weight:700;text-shadow:0 0 6px #fffdf0,0 0 10px #fffdf0}
-@media(max-height:740px){#room header{padding:12px 16px 14px}#room header p{margin-top:4px}}
-@media(max-height:700px){:root{--H:min(calc((var(--vh,100dvh) - 316px)*.56),56vw,400px)}#room header{padding:8px 12px 13px}h1{font-size:23px}#room header p{margin-top:2px}}
-/* 很矮的畫面：收起下層的水獺和小鴨，書還是整排看得到 */
-@media(max-height:596px){:root{--H:min(calc((var(--vh,100dvh) - 224px)*.56),56vw)}#room header{padding:8px 12px 13px}h1{font-size:23px}#room header p{margin-top:2px}.case .low{display:none}.case .mid{flex:1}.case .top{flex:1.2}}
-@media(max-height:460px){:root{--H:min(calc((var(--vh,100dvh) - 172px)*.56),56vw)}h1{font-size:20px}h1 br,#room header p{display:none}#ledge0,#ledge1{gap:22px}}
+h1{margin:0;font:700 clamp(25px,4.2dvh,44px)/1.15 var(--hand);letter-spacing:-.01em;white-space:nowrap;text-shadow:0 0 6px #fffdf0,0 0 14px #fffdf0,0 0 14px #fffdf0}
+h1 span{font-family:var(--zh);letter-spacing:0;font-size:.92em}
+#room header p{margin:4px 0 0;font-size:clamp(16px,2.3dvh,21px);line-height:1.3;font-weight:700;text-shadow:0 0 6px #fffdf0,0 0 10px #fffdf0}
+@media(max-height:740px){#room header{padding:8px 12px 14px}#room header p{margin-top:1px}}
+/* 很矮的畫面：收起下面的房間，書還是整排看得到 */
+@media(max-height:539px){:root{--H:min(calc((var(--vh,100dvh) - 218px)*.56),56vw)}.nook{display:none}.case{flex:1}.case .mid{flex:1}.case .top{flex:1.2}}
+@media(max-height:460px){:root{--H:min(calc((var(--vh,100dvh) - 172px)*.56),56vw)}h1{font-size:21px}#room header p{display:none}#ledge0,#ledge1{gap:22px}}
 
 /* 書櫃 */
-.case{position:relative;flex:1;display:flex;flex-direction:column;width:100%;max-width:max(calc(var(--H)*2.3),430px);background:linear-gradient(90deg,#8f5630,#b97a46 14px,#7a4627 15px,#7a4627 calc(100% - 15px),#b97a46 calc(100% - 14px),#8f5630);padding:16px 15px 0;box-shadow:0 0 0 1px #6a3d20,0 20px 50px #5a321655}
+.case{position:relative;z-index:1;flex:none;display:flex;flex-direction:column;width:100%;max-width:max(calc(var(--H)*2.3),430px);background:linear-gradient(90deg,#8f5630,#b97a46 14px,#7a4627 15px,#7a4627 calc(100% - 15px),#b97a46 calc(100% - 14px),#8f5630);padding:16px 15px 0;box-shadow:0 0 0 1px #6a3d20,0 20px 50px #5a321655}
 .case::before{content:"";position:absolute;left:-8px;right:-8px;top:-8px;height:24px;border-radius:5px;background:url(img/grain-h.webp) 0 40px/300px,linear-gradient(#ecb77c,#c88950 60%,#96602f);box-shadow:0 5px 10px #3a1e0d66;z-index:1}
 .bay{position:relative;display:flex;align-items:flex-end;justify-content:center;background:url(img/grain.webp) 0 0/256px,linear-gradient(#4a2917,#7c4a29 32%,#8f5932 70%,#744526);box-shadow:inset 16px 0 22px -12px #2a150a,inset -16px 0 22px -12px #2a150a}
 .top{padding-top:28px}
-.low{flex:1;min-height:76px;padding:14px 8px 0}
-.pals{position:absolute;inset:auto 0 0;margin:auto;width:100%;height:calc(100% - 26px);max-height:230px;object-fit:contain;object-position:50% 100%}
+/* 書架下面的角落：女孩、貓、水獺和小鴨。換人物就換 img/nook.webp，人物靠右下、左邊留空 */
+.nook{position:relative;flex:1;min-height:0;width:100%;max-width:max(calc(var(--H)*2.3),430px);overflow:hidden}
+.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 100%}
+.pals{position:absolute;left:3%;bottom:4%;width:36%;height:44%;object-fit:contain;object-position:0 100%}
 .lights{position:absolute;top:0;left:0;width:100%;height:auto}
 .board{position:relative;z-index:1;height:27px;margin:0 -15px;background:url(img/grain-h.webp) 0 0/300px,linear-gradient(#f0bf86 0 5px,#cd8d54 6px,#b67442 80%,#87532e);box-shadow:0 8px 14px #2a150a88}
 .sun{position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(112deg,transparent 8%,#ffe9a826 9% 27%,transparent 28% 33%,#ffe9a81c 34% 50%,transparent 51%)}
 .prop{display:none;height:calc(var(--H)*.5);flex:0 1 auto}
-@media(min-width:700px){.prop{display:block}.top{gap:3%}}
+@media(min-width:700px){.nook{-webkit-mask:linear-gradient(90deg,#0000,#000 7% 93%,#0000);mask:linear-gradient(90deg,#0000,#000 7% 93%,#0000)}.prop{display:block}.top{gap:3%}}
 
 .ledge{display:flex;align-items:flex-end;justify-content:center;gap:calc(var(--H)*.055);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .bay.mid{padding-top:14px}.bay.mid .ledge{gap:calc(var(--H)*.028)}

@@ -5,3 +5,5 @@ package.json
 package-lock.json
 *.md
 books/backup
+voice
+said.json

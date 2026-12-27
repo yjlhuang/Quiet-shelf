@@ -1,6 +1,6 @@
 # Quiet Shelf
 
-A Library, Not Another Assignment.
+a quiet shelf 小書架。
 
 會抽書的班級書架：一進來就看到五本小書，摸一本，它會自己跑出來翻開。
 
@@ -23,6 +23,8 @@ A Library, Not Another Assignment.
 | 一本書的書名、句子、難字 | `books/<書的 id>.json` |
 | 舊版本的文字 | `books/backup/`，不會出現在書架上 |
 | 封面和內頁插圖的原稿 | `art/`，畫好的圖在 `img/` |
+| 書架下面的女孩和貓 | `img/nook.webp`。人物靠右下，左邊留空，換圖就換人物 |
+| 英文錄音 | `audio/<書的 id>/`，用 `voice/make.py` 產生。`voices.html` 可以試聽四種聲音 |
 | 書架的樣子和動作 | `shelf.css`、`shelf.js` |
 | 閱讀、翻頁、朗讀 | `reader.css`、`reader.js` |
 
@@ -59,6 +61,7 @@ A Library, Not Another Assignment.
 - `level` 是難度 1 到 5，還沒定就寫 `null`。難度和 `tags` 目前都不會顯示在畫面上。
 - `pages` 一格就是一頁。第一頁寫 `"type": "cover"`，最後一頁寫 `"type": "end"`，並用 `credit` 寫出處。
 - `segments` 一句中文配一句英文。一頁的英文盡量不超過 130 個字母。
+- `audio` 是那一頁的英文錄音，由 `voice/make.py` 自己填。沒有的話，會用手機自己的聲音念。
 - `heading` 可以不寫。
 - 難字寫成 `[[畫面上的字|難字表的 id]]`，解釋放在 `glossary`。點字跳小卡是第 2 步，現在只會顯示字。
 - 封面圖是 840×1200，上面三成留給標題。
@@ -67,7 +70,8 @@ A Library, Not Another Assignment.
 
 1. 照上面的格式寫 `books/新的id.json`。還沒寫內文就讓 `pages` 是 `[]`，書架上會顯示「準備中」。
 2. 把 id 加進 `books/shelf.json`。
-3. 跑 `npm run check`。它會抓漏翻譯、少圖、標了難字卻沒解釋，也會用 8 種螢幕大小檢查每一頁有沒有被切到。
+3. 英文定稿後跑 `python voice/make.py 新的id` 錄音。之後英文有改就再跑一次。
+4. 跑 `npm run check`。它會抓漏翻譯、少圖、標了難字卻沒解釋、英文改了沒重錄，也會用 8 種螢幕大小檢查每一頁有沒有被切到。
 
 不用改程式。`npm run check` 不會判斷翻譯好不好，也不會自己找出哪些是難字，這兩件事要人看。
 
@@ -82,4 +86,5 @@ A Library, Not Another Assignment.
 ## 出處
 
 - 《敞開的窗》改寫自 Saki〈The Open Window〉（1914）。
+- 英文錄音用 [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M)（Apache 2.0）合成。
 - 水彩封面用 [p5.brush](https://github.com/acamposuribe/p5.brush)（MIT）上色。
