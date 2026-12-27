@@ -9,13 +9,13 @@ import json, subprocess, sys
 import numpy as np
 from kokoro_onnx import Kokoro
 
-from make import MODEL, ROOT, bend, fetch, plain, spoken, trim
+from make import LEAD, MODEL, ROOT, after_lead, bend, fetch, plain, spoken, trim
 
 SPEED = 0.8
 
 
 def clips(play):
-    """每個錄音檔：{檔名: (角色, 英文)}。選項由克萊兒念，反應和新條款由朱利安念。"""
+    """每個錄音檔：{檔名: (角色, 英文)}。選項由克萊兒念，反應由回話的人念，新條款由朱利安念。"""
     out, number = {}, {}
     lines = [line for scene in play["scenes"] for line in scene["lines"]]
     for line in lines:
@@ -25,7 +25,7 @@ def clips(play):
         if "choice" in line:
             for o in line["options"]:
                 out[o["id"]] = ("claire", o["en"])
-                out[o["id"] + "-reply"] = ("julian", o["reply"]["en"])
+                out[o["id"] + "-reply"] = (o["reply"].get("who", "julian"), o["reply"]["en"])
                 out[o["id"] + "-clause"] = ("julian", f"{number[line['choice']]}: {o['clause']['en']}")
         elif "clause" not in line:
             out[line["id"]] = (line.get("who", "narrator"), line["en"])
@@ -53,7 +53,10 @@ def main(name):
         if old.get(key) == [role, en] and file.exists():
             continue
         v = role["voice"]
-        sound, rate = kokoro.create(spoken(en), voice=v, speed=SPEED, lang="en-gb" if v[0] == "b" else "en-us")
+        short = len(en.split()) <= 5  # 太短的句子開頭會多一個含糊的音，先墊一個字再剪掉，見 make.py
+        sound, rate = kokoro.create(LEAD * short + spoken(en), voice=v, speed=SPEED, lang="en-gb" if v[0] == "b" else "en-us")
+        if short:
+            sound = after_lead(sound, rate)
         sound = bend(trim(sound, rate), rate, role.get("pitch", 1))
         sound = np.concatenate([np.zeros(rate // 20), sound, np.zeros(rate // 5)])
         subprocess.run(

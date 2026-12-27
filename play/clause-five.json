@@ -5,11 +5,29 @@
   "start": "img/clause-five/0.webp",
   "scenes": [
     {
+      "id": "regular",
+      "image": "img/clause-five/0.webp",
+      "alt": "合約第五條封面",
+      "lines": [
+        { "id": "regular-1", "en": "You are Claire. You work at a small café, and you love teasing one customer.", "zh": "你是克萊兒，在一間小咖啡店上班。有個客人，你最愛逗他。" },
+        { "id": "regular-2", "view": [1.3, -8, -8], "en": "Julian Vance was a Tuesday [[regular|regular]]. Same black coffee. Same icy face.", "zh": "朱利安·范斯，每週二必來的常客。一樣的黑咖啡，一樣的冰塊臉。" }
+      ]
+    },
+    {
       "id": "latte",
       "image": "img/clause-five/1.webp",
       "alt": "雨天的咖啡廳門口，克萊兒把整杯冰拿鐵潑在朱利安的西裝上",
       "lines": [
-        { "id": "latte-1", "fx": "shake", "en": "You are Claire. You just spilled an iced latte all over a CEO’s very expensive suit.", "zh": "你是克萊兒。你剛把一整杯冰拿鐵，潑在總裁超貴的西裝上。" }
+        { "id": "latte-1", "fx": "shake", "en": "Then, one rainy morning, Claire tripped. Her iced latte landed all over his very expensive suit.", "zh": "直到一個下雨的早上，克萊兒絆了一跤，一整杯冰拿鐵潑上他超貴的西裝。" }
+      ]
+    },
+    {
+      "id": "smirk",
+      "image": "img/clause-five/2.webp",
+      "alt": "朱利安拿白手帕擦著咖啡漬，露出冷笑，克萊兒在一旁驚慌失措",
+      "lines": [
+        { "id": "smirk-1", "en": "He did not yell. He calmly wiped his suit and gave her an [[arrogant|arrogant]] [[smirk|smirk]].", "zh": "他沒發火，只是慢慢擦著西裝，丟給她一抹欠揍的冷笑。" },
+        { "id": "smirk-2", "who": "julian", "view": [1.08, 0, 0], "en": "Relax. I don’t want your money. You couldn’t afford the dry cleaning anyway.", "zh": "別緊張，我不要你的錢。反正乾洗費你也賠不起。" }
       ]
     },
     {
@@ -30,6 +48,7 @@
         { "id": "clause-2", "who": "julian", "view": [1.25, -4, -30], "en": "[[Clause|clause]] Five: Party B shall not laugh at Party A.", "zh": "第五條：乙方不得嘲笑甲方。" },
         {
           "choice": "sign",
+          "place": "簽合約",
           "options": [
             {
               "id": "smile", "drop": 15,
@@ -73,6 +92,7 @@
         { "id": "fire-2", "who": "julian", "view": [1.06, 0, 0], "en": "Careful, Claire. You are playing with fire.", "zh": "小心點，克萊兒。你在玩火。" },
         {
           "choice": "fire",
+          "place": "試衣間",
           "options": [
             {
               "id": "mirror", "drop": 25,
@@ -97,11 +117,54 @@
       ]
     },
     {
+      "id": "banquet",
+      "image": "img/clause-five/7.webp",
+      "alt": "舞廳水晶燈下，表哥與女伴拿著香檳杯嘲笑克萊兒",
+      "lines": [
+        { "id": "banquet-1", "en": "That night, at the grand [[banquet|banquet]], Julian’s cousin looked Claire up and down.", "zh": "當晚的宴會上，朱利安的表哥把克萊兒從頭打量到腳。" },
+        { "id": "banquet-2", "who": "cousin", "en": "Since when does Julian find his fiancées in a corner café?", "zh": "朱利安什麼時候開始從咖啡店找未婚妻了？" },
+        {
+          "choice": "cousin",
+          "place": "晚宴",
+          "options": [
+            {
+              "id": "warm", "drop": 10,
+              "en": "Since he learned that coffee is warmer than his family.", "zh": "從他發現咖啡比家人還有溫度開始。",
+              "reply": { "who": "cousin", "fx": "shake", "en": "…Is she always like this?", "zh": "……她平常都這樣嗎？" },
+              "clause": { "en": "Party A’s cousin may not speak before his first coffee.", "zh": "甲方的表哥，喝完第一杯咖啡前不准講話。" }
+            },
+            {
+              "id": "spill", "drop": 15,
+              "en": "Careful. I spill coffee on men in expensive suits.", "zh": "小心喔，我專門把咖啡潑在穿名牌西裝的人身上。",
+              "reply": { "who": "cousin", "fx": "hop", "en": "…I’ll go stand over there.", "zh": "……我去那邊站好了。" },
+              "clause": { "en": "Party B may carry an iced latte at all times. For safety.", "zh": "乙方可以隨身攜帶冰拿鐵，防身用。" }
+            },
+            {
+              "id": "manners", "drop": 10,
+              "en": "We also deliver. Would you like some [[manners|manners]] with that?", "zh": "我們也有外送喔。要不要順便加點禮貌？",
+              "reply": { "fx": "glint", "glint": [54, 26], "image": "img/clause-five/8.webp", "en": "He can’t afford them.", "zh": "他買不起。" },
+              "clause": { "en": "Good manners are free. Cousins pay full price.", "zh": "禮貌免費，表哥要付原價。" }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cue",
+      "image": "img/clause-five/8.webp",
+      "alt": "朱利安站在克萊兒身後穩穩護住她的腰，克萊兒微微臉紅",
+      "lines": [
+        { "id": "cue-1", "en": "Julian stood behind her, his warm hand steady on her waist. He was trying very hard not to laugh.", "zh": "朱利安站在她身後，掌心穩穩護住她的腰，拚命忍著不笑。" },
+        { "id": "cue-2", "view": [1.08, 0, 0], "en": "Then three icy sentences sent his cousin away. For one second, Claire’s heart skipped a beat.", "zh": "接著他冷冷三句話，就把表哥打發走。那一秒，克萊兒的心跳漏了一拍。" }
+      ]
+    },
+    {
       "id": "tea",
       "image": "img/clause-five/9.webp",
       "alt": "月光陽台上，朱利安的祖母笑著遞給克萊兒一杯熱茶",
       "lines": [
-        { "id": "tea-1", "en": "Later, at the party, Julian’s grandma found Claire on the balcony.", "zh": "後來在晚宴上，朱利安的祖母在陽台找到了克萊兒。" }
+        { "id": "tea-1", "en": "Later, Claire slipped out to the balcony. Julian’s grandma handed her a warm cup of tea.", "zh": "後來克萊兒溜到陽台透氣，朱利安的祖母遞來一杯熱茶。" },
+        { "id": "tea-2", "who": "grandma", "en": "Don’t feel bad about the suit, dear. It was on sale. I only told him [[charcoal|charcoal]] looked nice on him.", "zh": "別為那件西裝內疚，那是特價品。我只說過他穿炭灰色好看，他就買了。" }
       ]
     },
     {
@@ -133,11 +196,14 @@
         { "id": "renewal-4", "en": "Then he took out a pen and changed a few lines.", "zh": "接著他拿出筆，當場改了幾條。" },
         { "id": "renewal-5", "who": "julian", "en": "Clause Five: deleted.", "zh": "第五條：刪除。" },
         { "clause": "fire", "number": { "en": "Clause Six", "zh": "第六條" }, "who": "julian" },
-        { "clause": "sign", "number": { "en": "Clause Seven", "zh": "第七條" }, "who": "julian" }
+        { "clause": "sign", "number": { "en": "Clause Seven", "zh": "第七條" }, "who": "julian" },
+        { "clause": "cousin", "number": { "en": "Clause Eight", "zh": "第八條" }, "who": "julian" }
       ]
     }
   ],
   "glossary": {
+    "manners": { "word": "manners", "pos": "n.", "zh": "禮貌", "example": "It is good manners to say thank you." },
+    "charcoal": { "word": "charcoal", "pos": "n.", "zh": "炭灰色；木炭", "example": "He wore a charcoal coat." },
     "violation": { "word": "violation", "pos": "n.", "zh": "違反（規定、合約）", "example": "Parking here is a violation of the rules." },
     "overtime": { "word": "overtime", "pos": "n.", "zh": "加班；加班費", "example": "She worked overtime to finish the project." },
     "negotiate": { "word": "negotiate", "pos": "v.", "zh": "談條件、協商", "example": "I tried to negotiate a later bedtime." },

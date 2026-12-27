@@ -333,5 +333,6 @@
       "example": "I need to renew my library card."
     }
   },
-  "portrait": true
+  "portrait": true,
+  "play": "play.html"
 }

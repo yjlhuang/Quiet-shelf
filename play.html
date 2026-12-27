@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>合約第五條：試玩版</title>
+<title>合約第五條：AVG 版</title>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
 <link href="play.css" rel="stylesheet">
 </head>
@@ -19,7 +19,8 @@
       <div class="bar"><i id="fill"></i><span id="shards" aria-hidden="true"></span></div>
       <output id="cool">100%</output><span id="hit" aria-hidden="true"></span>
     </div>
-    <button id="voice" hidden aria-pressed="true">聲音：開</button>
+    <button id="menu" aria-expanded="false" aria-controls="panel">選單</button>
+    <div id="panel" hidden><button id="voice" aria-pressed="true">聲音：開</button><button data-to="novel">看小說版</button><button data-to="shelf">回書架</button></div>
   </header>
 
   <section id="box" hidden>
@@ -30,8 +31,8 @@
   </section>
 
   <section id="start">
-    <p class="lead">你是克萊兒，剛把冰拿鐵潑在總裁身上。<br>選一句話回他，看他能高冷多久。</p>
-    <button class="big" id="go">開始</button>
+    <p class="lead">你是克萊兒。讀完故事，選一句話回他，<br>看總裁能高冷多久。</p>
+    <div class="pair"><button class="big" id="resume" hidden>接著玩</button><button class="big" id="go">開始</button></div>
     <p class="small">有配音。點畫面看下一句，畫虛線的字可以點。</p>
   </section>
 

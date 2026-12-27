@@ -1,9 +1,33 @@
 {
+  "regular-1": [
+    {
+      "voice": "af_heart"
+    },
+    "You are Claire. You work at a small café, and you love teasing one customer."
+  ],
+  "regular-2": [
+    {
+      "voice": "af_heart"
+    },
+    "Julian Vance was a Tuesday regular. Same black coffee. Same icy face."
+  ],
   "latte-1": [
     {
       "voice": "af_heart"
     },
-    "You are Claire. You just spilled an iced latte all over a CEO’s very expensive suit."
+    "Then, one rainy morning, Claire tripped. Her iced latte landed all over his very expensive suit."
+  ],
+  "smirk-1": [
+    {
+      "voice": "af_heart"
+    },
+    "He did not yell. He calmly wiped his suit and gave her an arrogant smirk."
+  ],
+  "smirk-2": [
+    {
+      "voice": "bm_george"
+    },
+    "Relax. I don’t want your money. You couldn’t afford the dry cleaning anyway."
   ],
   "agreement-1": [
     {
@@ -180,11 +204,99 @@
     },
     "Clause Six: Party B may bring marshmallows."
   ],
+  "banquet-1": [
+    {
+      "voice": "af_heart"
+    },
+    "That night, at the grand banquet, Julian’s cousin looked Claire up and down."
+  ],
+  "banquet-2": [
+    {
+      "voice": "am_michael"
+    },
+    "Since when does Julian find his fiancées in a corner café?"
+  ],
+  "warm": [
+    {
+      "voice": "af_bella",
+      "pitch": 1.08
+    },
+    "Since he learned that coffee is warmer than his family."
+  ],
+  "warm-reply": [
+    {
+      "voice": "am_michael"
+    },
+    "Is she always like this?"
+  ],
+  "warm-clause": [
+    {
+      "voice": "bm_george"
+    },
+    "Clause Eight: Party A’s cousin may not speak before his first coffee."
+  ],
+  "spill": [
+    {
+      "voice": "af_bella",
+      "pitch": 1.08
+    },
+    "Careful. I spill coffee on men in expensive suits."
+  ],
+  "spill-reply": [
+    {
+      "voice": "am_michael"
+    },
+    "I’ll go stand over there."
+  ],
+  "spill-clause": [
+    {
+      "voice": "bm_george"
+    },
+    "Clause Eight: Party B may carry an iced latte at all times. For safety."
+  ],
+  "manners": [
+    {
+      "voice": "af_bella",
+      "pitch": 1.08
+    },
+    "We also deliver. Would you like some manners with that?"
+  ],
+  "manners-reply": [
+    {
+      "voice": "bm_george"
+    },
+    "He can’t afford them."
+  ],
+  "manners-clause": [
+    {
+      "voice": "bm_george"
+    },
+    "Clause Eight: Good manners are free. Cousins pay full price."
+  ],
+  "cue-1": [
+    {
+      "voice": "af_heart"
+    },
+    "Julian stood behind her, his warm hand steady on her waist. He was trying very hard not to laugh."
+  ],
+  "cue-2": [
+    {
+      "voice": "af_heart"
+    },
+    "Then three icy sentences sent his cousin away. For one second, Claire’s heart skipped a beat."
+  ],
   "tea-1": [
     {
       "voice": "af_heart"
     },
-    "Later, at the party, Julian’s grandma found Claire on the balcony."
+    "Later, Claire slipped out to the balcony. Julian’s grandma handed her a warm cup of tea."
+  ],
+  "tea-2": [
+    {
+      "voice": "bf_emma",
+      "pitch": 0.94
+    },
+    "Don’t feel bad about the suit, dear. It was on sale. I only told him charcoal looked nice on him."
   ],
   "date-1": [
     {

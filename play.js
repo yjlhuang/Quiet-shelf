@@ -1,9 +1,10 @@
-/* AVG 試玩版：play.html 會讀 play/clause-five.json，一次演一句。
-   錄音在 audio/<id>-play/，由 voice/play.py 產生。跟正式的閱讀器完全分開。 */
+/* 《合約第五條》AVG 版：play.html 會讀 play/clause-five.json，一次演一句。
+   錄音在 audio/<id>-play/，由 voice/play.py 產生。
+   入口在書的封面（書的 JSON 寫 "play"），這裡的選單可以回書架或換回小說版。 */
 const $ = id => document.getElementById(id);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const safe = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const NAMES = { claire: 'Claire（你）', julian: 'Julian', grandma: 'Grandma Evelyn' };
+const NAMES = { claire: 'Claire（你）', julian: 'Julian', grandma: 'Grandma Evelyn', cousin: 'Julian’s cousin' };
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -26,6 +27,10 @@ const player = new Audio();
 let clip = null;
 function speak(id) { clip = id; player.pause(); if (voice && id) { player.src = `audio/${play.id}-play/${id}.mp3`; player.play().catch(() => {}); } }
 function voices(on) { voice = on; $('voice').textContent = on ? '聲音：開' : '聲音：關'; $('voice').setAttribute('aria-pressed', on); store.set('play-voice', on); $('again').hidden = !on; }
+function menu(on) { $('panel').hidden = !on; $('menu').setAttribute('aria-expanded', on); }
+$('menu').onclick = () => menu($('panel').hidden);
+const leave = to => { location.href = to === 'novel' ? './?book=' + play.id : './'; };
+$('panel').querySelectorAll('[data-to]').forEach(b => { b.onclick = () => leave(b.dataset.to); });
 $('voice').onclick = () => { voices(!voice); if (voice) speak(clip); else player.pause(); };
 $('again').onclick = () => speak(clip);
 document.addEventListener('visibilitychange', () => { if (document.hidden) player.pause(); });
@@ -97,8 +102,10 @@ async function freeze(me) {
 async function show(line) {
   const me = ++run;
   shut(); now = line; $('hit').classList.remove('on');
+  // 記住演到哪，回書架再進來可以接著玩。選完的回話不記，回來就再選一次
+  if (line.n !== undefined) store.set('play-at-' + play.id, { n: line.n, ids: Object.values(picked).map(o => o.id) });
   if (line.choice) return ask(line);
-  if (line.scene) picture(line.scene.image, line.scene.alt);
+  if (line.scene) picture(line.scene.image, line.scene.alt); else if (line.image) picture(line.image);
   if (line.fx === 'freeze') { await freeze(me); if (me !== run) return; }
   camera(line.view); text(line); effect(line);
   if (line.drop) meter(cool - line.drop, line.drop);
@@ -124,7 +131,7 @@ function choose(id) {
   const o = now.options.find(x => x.id === id);
   picked[now.choice] = o;
   store.set('play-' + play.id, [...new Set([...store.get('play-' + play.id, []), id])]);
-  queue.unshift({ id: o.id, who: 'claire', en: o.en, zh: o.zh }, { ...o.reply, id: o.id + '-reply', who: 'julian', drop: o.drop });
+  queue.unshift({ id: o.id, who: 'claire', en: o.en, zh: o.zh }, { who: 'julian', ...o.reply, id: o.id + '-reply', drop: o.drop });
   show(queue.shift());
 }
 
@@ -144,32 +151,45 @@ function open(w) {
 /* ---- 結局 ---- */
 function finish() {
   run++; now = null; player.pause(); shut();
-  const got = store.get('play-' + play.id, []), last = play.scenes.at(-1).lines.filter(l => l.clause);
+  store.set('play-at-' + play.id, null);
+  const got = store.get('play-' + play.id, []), last = steps.filter(l => l.clause), asks = steps.filter(l => l.choice);
   $('end').innerHTML = `<div>
     <div class="deed"><h2>Agreement, Version 2</h2>
       <p><s>Clause Five: Party B shall not laugh at Party A.</s></p>
-      ${last.map(l => { const c = picked[l.clause].clause; return `<p>${safe(l.number.en)}: ${safe(c.en)}<span>${safe(l.number.zh)}：${safe(c.zh)}</span></p>`; }).join('')}</div>
+      ${last.map(l => `<p>${safe(l.en)}<span>${safe(l.zh)}</span></p>`).join('')}</div>
     <h3>收集到的吐槽 ${options.filter(o => got.includes(o.id)).length}/${options.length}</h3>
-    <ul>${options.map(o => got.includes(o.id) ? `<li>${safe(plain(o.en))}<span>${safe(o.zh)}</span></li>` : '<li class="no">？？？ 還沒說過這句</li>').join('')}</ul>
-    <div class="row"><button id="retry">換句話回他</button><button id="restart">從頭再玩</button></div></div>`;
-  $('box').hidden = $('meter').hidden = $('voice').hidden = true; $('end').hidden = false; $('end').scrollTop = 0;
-  $('retry').onclick = () => begin('clause'); $('restart').onclick = () => begin();
+    ${asks.map(a => `<h4>${safe(a.place)}<button data-n="${a.n}">換句話回</button></h4><ul>${a.options.map(o => got.includes(o.id) ? `<li>${safe(plain(o.en))}<span>${safe(o.zh)}</span></li>` : '<li class="no">？？？ 還沒說過這句</li>').join('')}</ul>`).join('')}
+    <div class="row"><button id="restart">從頭再玩</button><button data-to="novel">看小說版</button><button data-to="shelf">回書架</button></div></div>`;
+  $('box').hidden = $('meter').hidden = true; $('end').hidden = false; $('end').scrollTop = 0;
+  $('restart').onclick = () => begin();
+  $('end').querySelectorAll('[data-n]').forEach(b => { b.onclick = () => begin(+b.dataset.n, Object.values(picked).map(o => o.id)); });
+  $('end').querySelectorAll('[data-to]').forEach(b => { b.onclick = () => leave(b.dataset.to); });
 }
 const plain = s => s.replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g, '$1');
 
-/* ---- 開始：把每一幕攤成一句一句。from 是從哪一幕開始 ---- */
-function begin(from = play.scenes[0].id) {
-  const scenes = play.scenes.slice(play.scenes.findIndex(s => s.id === from));
-  picked = {}; busy = false;
-  queue = scenes.flatMap(scene => scene.lines.map(l => ({ ...l, scene })));
+/* ---- 開始：把每一幕攤成一句一句，編好號碼 ---- */
+let steps = [];
+function lay() {
+  steps = play.scenes.flatMap(scene => scene.lines.map(l => ({ ...l, scene }))).map((l, n) => Object.assign(l, { n }));
   // 新條款要等選完才知道內容，演到那句才填
-  queue.forEach(l => {
+  steps.forEach(l => {
     if (!l.clause) return;
     for (const [k, f] of Object.entries({ id: o => o.id + '-clause', en: o => `${l.number.en}: ${o.clause.en}`, zh: o => `${l.number.zh}：${o.clause.zh}` }))
       Object.defineProperty(l, k, { get: () => f(picked[l.clause]) });
   });
-  $('start').hidden = $('end').hidden = true; $('box').hidden = $('meter').hidden = $('voice').hidden = false;
-  meter(100); show(queue.shift());
+}
+/* 從第 n 句開始。ids 是之前選過的話：前面的扣分照算，後面的重選之前先留著 */
+function begin(n = 0, ids = []) {
+  picked = {}; busy = false; let left = 100;
+  steps.filter(l => l.choice).forEach(l => {
+    const o = l.options.find(x => ids.includes(x.id)); if (!o) return;
+    picked[l.choice] = o; if (l.n < n) left -= o.drop;
+  });
+  if (steps.some(l => l.break && l.n < n)) left = 0;
+  queue = steps.slice(n);
+  $('start').hidden = $('end').hidden = true; $('box').hidden = $('meter').hidden = false; menu(false); $('peek').hidden = false; $('dim').classList.remove('on');
+  // 一開場就停在選項時，圖也要換過去
+  picture(queue[0].scene.image, queue[0].scene.alt); meter(left); show(queue.shift());
   // 後面的圖先載好，換場才不會空一下
   play.scenes.forEach(s => { new Image().src = s.image; });
 }
@@ -179,14 +199,15 @@ $('game').addEventListener('click', e => {
   const t = e.target;
   if (t.closest('.word')) return open(t.closest('.word'));
   if (word) return shut();
+  if (!$('panel').hidden && !t.closest('header')) return menu(false);
   const o = t.closest('#options [data-id]');
   if (o) return choose(o.dataset.id);
-  if (t.closest('button:not(#next),#start,#end')) return;
+  if (t.closest('button:not(#next),#panel,#start,#end')) return;
   step();
 });
 $('peek').onclick = () => chinese($('peek').getAttribute('aria-pressed') !== 'true');
 addEventListener('keydown', e => {
-  if (e.key === 'Escape') return shut();
+  if (e.key === 'Escape') { shut(); return menu(false); }
   const press = e.key === 'Enter' || e.key === ' ';
   if (press && e.target.matches('[role=button]')) { e.preventDefault(); e.target.click(); }
   else if ((press && e.target === document.body) || e.key === 'ArrowRight') { e.preventDefault(); step(); }
@@ -200,7 +221,9 @@ addEventListener('resize', shut);
     play = await get('play/clause-five.json');
     glossary = { ...(await get(play.book)).glossary, ...play.glossary };
     options = play.scenes.flatMap(s => s.lines).flatMap(l => l.options || []);
-    picture(play.start, '合約第五條封面'); voices(voice);
+    lay(); picture(play.start, '合約第五條封面'); voices(voice);
     $('go').disabled = false; $('go').onclick = () => begin();
+    const at = store.get('play-at-' + play.id, null);
+    if (at?.n > 0 && steps[at.n]) { $('resume').hidden = false; $('go').textContent = '從頭開始'; $('resume').onclick = () => begin(at.n, at.ids); }
   } catch (e) { console.error(e); document.querySelector('.lead').textContent = '沒有載入成功，請重新整理一次。'; }
 })();

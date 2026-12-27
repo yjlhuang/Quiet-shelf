@@ -8,14 +8,17 @@ let pages=[],sound=[],glossary={},fx,more,at=0,turn=null,raf=0,id=null;
 /* 一頁一塊：封面的句子一句一行，內頁的句子接成一段 */
 const both=(t,f)=>`<span class="zh">${f(t.zh)}</span><span class="en">${f(t.en)}</span>`;
 const lines=(p,l)=>p.segments.map(s=>words(s[l])).join(p.type==='cover'?'<br>':l==='en'?' ':'');
+/* 有互動版的書（JSON 寫 "play": 網址）：封面多兩個選擇，Aa 裡也能換過去 */
+let play=null;
+const ways=(a,b)=>`<div class="ways"><span role="button" tabindex="0" data-way="read">${a}</span><span role="button" tabindex="0" data-way="play">${b}</span></div>`;
 const sheet=(p,soft)=>`<article class="page${p.type==='cover'?' cover':''}"><div class="art"${soft?` style="--soft:url('${safe(p.image.src.replace(/\.webp$/,'-soft.webp'))}')"`:''}><img src="${safe(p.image.src)}" alt="${safe(p.image.alt)}" draggable="false">${p.knock?`<div class="knock" aria-hidden="true">${p.knock.map(s=>`<img src="${safe(s)}" alt="" draggable="false">`).join('')}</div>`:''}</div><div class="text">`
   +(p.heading?`<h2>${both(p.heading,safe)}</h2>`:'')
   +(p.segments?`<p class="zh"><span>${lines(p,'zh')}</span>${p.type==='cover'?'':'<b class="peek" role="button" tabindex="0">點一下看中文</b>'}</p><p class="en">${lines(p,'en')}</p>`:'')
-  +(p.type==='cover'?'<p class="hint">點右邊往後翻，點左邊往前翻</p>':'')
+  +(p.type==='cover'?play?ways('<b>小說版</b>翻頁讀故事','<b>AVG 版</b>你來選怎麼回嘴'):'<p class="hint">點右邊往後翻，點左邊往前翻</p>':'')
   +(p.credit?`<div class="credit">${safe(p.credit).replace(/\*([^*]+)\*/g,'<i>$1</i>')}${p.quote?`<i class="q">${safe(p.quote)}</i>`:''}${p.quoteZh?`<br>（${safe(p.quoteZh)}）`:''}</div>`:'')
   +'</div></article>';
 function load(b,start=0){
-  id=b.id;glossary=b.glossary||{};sound=b.pages.map(p=>p.audio);
+  id=b.id;play=b.play||null;$('toplay').hidden=!play;glossary=b.glossary||{};sound=b.pages.map(p=>p.audio);
   book.classList.toggle('portrait',!!b.portrait);
   book.innerHTML=b.pages.map(p=>sheet(p,b.portrait)).join('')+'<svg id="fx" aria-hidden="true"></svg><span id="more" aria-hidden="true">下面還有 ↓</span>';
   pages=[...book.querySelectorAll('.page')];fx=$('fx');more=$('more');turn=null;down=null;
@@ -56,12 +59,14 @@ card.onclick=shut;
 /* 點到難字或「看中文」回傳 true，就不翻頁。小卡開著時，點別的地方先收起小卡 */
 function tap(el){
   const w=el.closest?.('.word'),k=el.closest?.('.peek');
+  const v=el.closest?.('[data-way]');
   if(w){w===word?shut():open(w);return true;}
+  if(v){v.dataset.way==='play'?location.href=play:go(1);return true;}
   if(k){pages[at].classList.add('seen');return true;}
   if(word){shut();return true;}
   return false;
 }
-book.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.word,.peek')){e.preventDefault();tap(e.target);}});
+book.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.word,.peek,[data-way]')){e.preventDefault();tap(e.target);}});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(word)shut();else if(!$('panel').hidden)panel(false);else return;e.stopImmediatePropagation();},true);
 
 function label(){prev.disabled=at===0;next.disabled=at===pages.length-1;count.textContent=at?at+' / '+(pages.length-1):'封面';}
@@ -202,6 +207,7 @@ function lang(l){document.body.dataset.lang=l;fit();document.querySelectorAll('[
 document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(b.dataset.l==='zh'){listening=false;hush();}lang(b.dataset.l);});
 /* Aa：字體大小、中文先藏起來、翻頁動畫 */
 function panel(on){$('panel').hidden=!on;$('aa').setAttribute('aria-expanded',on);}
+$('toplay').onclick=()=>{location.href=play;};
 $('aa').onclick=()=>{shut();panel($('panel').hidden);};
 const keep=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},sizes=document.querySelectorAll('[data-size]');
 function resize(n){size=n;sizes.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.size===n));fit();}
