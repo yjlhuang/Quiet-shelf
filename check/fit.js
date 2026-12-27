@@ -2,7 +2,7 @@
    標準字級：每一頁都不能被切到、不能捲動。放大字級：放不下的頁可以上下滑，但一定要滑得到最後一行。 */
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
 const ROOT=path.join(__dirname,'..'),T={html:'text/html',css:'text/css',js:'text/javascript',json:'application/json',webp:'image/webp',mp3:'audio/mpeg'};
-const SIZES=[[390,621],[375,500],[360,560],[430,740],[320,460],[820,1000],[1280,720],[844,320]];
+const SIZES=[[390,621],[375,500],[360,560],[393,740],[430,820],[320,460],[820,1000],[1280,720],[1536,864],[844,320]];
 const DRAFTS=path.join(ROOT,'books/drafts'),VISITS=['',...(fs.existsSync(DRAFTS)?fs.readdirSync(DRAFTS).filter(f=>f.endsWith('.json')).map(f=>'?draft='+f.slice(0,-5)):[])];
 const server=http.createServer((q,r)=>{const u=q.url.split('?')[0],f=path.join(ROOT,u==='/'?'index.html':decodeURIComponent(u));if(!f.startsWith(ROOT)||!fs.existsSync(f)){r.writeHead(404).end();return}r.writeHead(200,{'content-type':T[f.split('.').pop()]||'text/plain'});fs.createReadStream(f).pipe(r)});
 server.listen(0,async()=>{

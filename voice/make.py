@@ -33,6 +33,11 @@ def plain(text):
     return re.sub(r"\[\[([^|\]]+)\|[^\]]+\]\]", r"\1", text)
 
 
+def spoken(text):
+    # 不改的話，$250 會念成 dollar two hundred fifty
+    return re.sub(r"\$(\d[\d,]*\d|\d)", lambda m: m[1].replace(",", "") + " dollars", text)
+
+
 def main(book, voice="af_heart", speed=0.8):
     speed = float(speed)
     model = fetch("model.onnx", "onnx/model.onnx")
@@ -51,7 +56,7 @@ def main(book, voice="af_heart", speed=0.8):
             continue
         # 整頁一次念完：一句一句分開念，短句的頭尾會冒出雜音
         words = " ".join(plain(s["en"]) for s in page["segments"])
-        sound, rate = kokoro.create(words, voice=voice, speed=speed, lang="en-gb" if voice[0] == "b" else "en-us")
+        sound, rate = kokoro.create(spoken(words), voice=voice, speed=speed, lang="en-gb" if voice[0] == "b" else "en-us")
         subprocess.run(
             ["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(rate), "-ac", "1", "-i", "-",
              "-af", "loudnorm=I=-18:TP=-2", "-ar", "24000", "-b:a", "64k", str(out / f"{n}.mp3")],

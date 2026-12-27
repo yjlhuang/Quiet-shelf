@@ -14,6 +14,255 @@
     "halo": "#fff",
     "font": "Bangers"
   },
-  "pages": [],
-  "glossary": {}
+  "pages": [
+    {
+      "type": "cover",
+      "heading": { "zh": "紅酋長的贖金", "en": "The Ransom of Red Chief" },
+      "image": {
+        "src": "img/red-chief/0.webp",
+        "alt": "紅酋長咧嘴笑，一手一個攬住頭包繃帶的比爾和眼睛瘀青的山姆"
+      },
+      "segments": [
+        { "zh": "我們為了錢，綁架了一個小男孩。", "en": "We [[kidnap|kidnap]] a boy for money." },
+        { "zh": "這是我們這輩子最爛的主意。", "en": "It is the worst idea of our lives." }
+      ],
+      "audio": "audio/red-chief/0.mp3"
+    },
+    {
+      "heading": { "zh": "天才計畫", "en": "The perfect plan" },
+      "image": {
+        "src": "img/red-chief/1.webp",
+        "alt": "山姆和比爾躲在樹叢後面，後方有一棟發光的大房子"
+      },
+      "segments": [
+        { "zh": "我叫山姆。", "en": "My name is Sam." },
+        { "zh": "我和比爾急需用錢。", "en": "Bill and I need money, fast." },
+        { "zh": "鎮上最有錢的人，只有一個兒子。", "en": "The richest man in this town has only one son." }
+      ],
+      "audio": "audio/red-chief/1.mp3"
+    },
+    {
+      "image": {
+        "src": "img/red-chief/2.webp",
+        "alt": "石頭正中比爾的眼睛，糖果飛滿天，紅頭髮男孩在笑"
+      },
+      "segments": [
+        { "zh": "那男孩十歲，正拿石頭丟貓。", "en": "The boy is ten. He is throwing rocks at a cat." },
+        { "zh": "比爾說要請他吃糖。", "en": "Bill [[offers|offer]] him some candy." },
+        { "zh": "男孩拿石頭砸比爾的眼睛。", "en": "The boy throws a rock at Bill’s eye." }
+      ],
+      "audio": "audio/red-chief/2.mp3"
+    },
+    {
+      "heading": { "zh": "歡迎來到山洞", "en": "Welcome to the cave" },
+      "image": {
+        "src": "img/red-chief/3.webp",
+        "alt": "男孩站在大石頭上，舉著樹枝當權杖，兩個大人縮在旁邊"
+      },
+      "segments": [
+        { "zh": "我們把他帶到山上的山洞。", "en": "We take him to a [[cave|cave]] in the hills." },
+        { "zh": "他一點都不怕。", "en": "He is not afraid at all." },
+        { "zh": "「我是紅酋長！」他大喊。「我再也不要回家了！」", "en": "“I am Red Chief!” he shouts. “I never want to go home!”" }
+      ],
+      "audio": "audio/red-chief/3.mp3"
+    },
+    {
+      "image": {
+        "src": "img/red-chief/4.webp",
+        "alt": "晚上，男孩講個不停，對話框裡有星星、魚和橘子，兩個大人睡不著"
+      },
+      "segments": [
+        { "zh": "他講了一整晚。", "en": "He talks all night." },
+        { "zh": "「星星燙不燙？橘子為什麼是圓的？魚會不會講話？」", "en": "“Are the stars hot? Why are oranges round? Can a fish talk?”" },
+        { "zh": "我們只想睡覺。", "en": "We just want to sleep." }
+      ],
+      "audio": "audio/red-chief/4.mp3"
+    },
+    {
+      "heading": { "zh": "早安，比爾", "en": "Good morning, Bill" },
+      "image": {
+        "src": "img/red-chief/5.webp",
+        "alt": "比爾仰躺著尖叫，紅酋長跨坐在他胸口，一手揪他的頭髮，一手拿刀"
+      },
+      "segments": [
+        { "zh": "天一亮，我聽到一聲慘叫。", "en": "At sunrise, I hear a terrible [[scream|scream]]." },
+        { "zh": "紅酋長坐在比爾的胸口上。", "en": "Red Chief is sitting on Bill’s [[chest|chest]]." },
+        { "zh": "他手上有一把刀。他要比爾的頭髮。", "en": "He has a knife. He wants Bill’s hair." }
+      ],
+      "audio": "audio/red-chief/5.mp3"
+    },
+    {
+      "image": {
+        "src": "img/red-chief/6.webp",
+        "alt": "比爾從火堆上跳起來，馬鈴薯飛出去，男孩拿著彈弓在笑"
+      },
+      "segments": [
+        { "zh": "吃早餐時，他把熱馬鈴薯塞進比爾背後的衣服裡。", "en": "At breakfast, he puts a hot potato down Bill’s back." },
+        { "zh": "後來又拿石頭打他。", "en": "Later, he hits him with a rock." },
+        { "zh": "比爾整個人跌進火堆。", "en": "Bill falls into the fire." }
+      ],
+      "audio": "audio/red-chief/6.mp3"
+    },
+    {
+      "heading": { "zh": "勒索信", "en": "The letter" },
+      "image": {
+        "src": "img/red-chief/7.webp",
+        "alt": "比爾一邊寫勒索信一邊哭，男孩拿著樹枝在後面站崗"
+      },
+      "segments": [
+        { "zh": "我們寫信給他爸爸。", "en": "We write to his father." },
+        { "zh": "「付一千五百元贖金，不然你永遠見不到你兒子。」", "en": "“Pay a [[ransom|ransom]] of $1,500, or you will never see your boy again.”" },
+        { "zh": "比爾一邊寫一邊哭。", "en": "Bill is crying." }
+      ],
+      "audio": "audio/red-chief/7.mp3"
+    },
+    {
+      "image": {
+        "src": "img/red-chief/8.webp",
+        "alt": "比爾四肢著地爬行，紅酋長跨坐在他背上，一手拉繩子，一手揮帽子"
+      },
+      "segments": [
+        { "zh": "我出門寄信。比爾要留下來當馬。", "en": "I go out to mail it. Bill has to stay and be the horse." },
+        { "zh": "紅酋長騎著他跑了九十英里。", "en": "Red Chief rides him for ninety miles." },
+        { "zh": "然後餵他吃沙子。", "en": "Then he feeds him sand." }
+      ],
+      "audio": "audio/red-chief/8.mp3"
+    },
+    {
+      "heading": { "zh": "他走了？", "en": "Is he gone?" },
+      "image": {
+        "src": "img/red-chief/9.webp",
+        "alt": "比爾滿臉幸福，男孩就站在他背後咧嘴笑"
+      },
+      "segments": [
+        { "zh": "「我把他送回家了。」比爾說。「錢沒了，可是我自由了！」", "en": "“I sent him home,” says Bill. “We lose the money, but I am free!”" },
+        { "zh": "他看起來好幸福。", "en": "He looks so happy." },
+        { "zh": "「比爾，」我說，「你轉過去看看。」", "en": "“Bill,” I say, “turn around.”" }
+      ],
+      "audio": "audio/red-chief/9.mp3"
+    },
+    {
+      "image": {
+        "src": "img/red-chief/10.webp",
+        "alt": "比爾坐在地上，眼神空掉，男孩把草放在他頭上"
+      },
+      "segments": [
+        { "zh": "紅酋長就在他背後，笑得好開心。", "en": "Red Chief is right behind him, with a big smile." },
+        { "zh": "比爾一屁股坐到地上。", "en": "Bill sits down on the ground." },
+        { "zh": "整整一個小時，他一句話都沒說。", "en": "He does not say a word for an hour." }
+      ],
+      "audio": "audio/red-chief/10.mp3"
+    },
+    {
+      "heading": { "zh": "爸爸回信了", "en": "The father writes back" },
+      "image": {
+        "src": "img/red-chief/11.webp",
+        "alt": "比爾和山姆拿著回信，嚇得嘴巴張開，信上寫著 PAY ME $250"
+      },
+      "segments": [
+        { "zh": "「兩位先生，你們要的太多了。", "en": "“Dear Sirs, you ask for too much." },
+        { "zh": "把強尼帶回來，再付『我』兩百五十元。", "en": "Bring Johnny home and pay ME $250." },
+        { "zh": "我就把他收回去。」", "en": "Then I will take him back.”" }
+      ],
+      "audio": "audio/red-chief/11.mp3"
+    },
+    {
+      "image": {
+        "src": "img/red-chief/12.webp",
+        "alt": "鄰居戴著派對帽歡呼，牆上還貼著男孩的尋人啟事"
+      },
+      "segments": [
+        { "zh": "「請晚上來。」他還補了一句。", "en": "“Come at night,” he adds." },
+        { "zh": "「鄰居都以為他走丟了。", "en": "“The [[neighbors|neighbor]] think he is lost." },
+        { "zh": "要是被他們看到你們把他送回來，我可救不了你們。」", "en": "If they see you bring him back, I can’t help you.”" }
+      ],
+      "audio": "audio/red-chief/12.mp3"
+    },
+    {
+      "heading": { "zh": "付錢", "en": "We pay" },
+      "image": {
+        "src": "img/red-chief/13.webp",
+        "alt": "爸爸在門口數錢，男孩抱著比爾的腿，比爾拚命往外爬"
+      },
+      "segments": [
+        { "zh": "半夜十二點，我們付錢給他爸爸。", "en": "At midnight, we pay the father." },
+        { "zh": "男孩大叫，死抱著比爾的腿。", "en": "The boy screams and [[holds on to|hold-on-to]] Bill’s leg." },
+        { "zh": "他不想待在家裡！", "en": "He does not want to stay home!" }
+      ],
+      "audio": "audio/red-chief/13.mp3"
+    },
+    {
+      "image": {
+        "src": "img/red-chief/14.webp",
+        "alt": "月光下比爾往加拿大狂奔，山姆在後面追"
+      },
+      "segments": [
+        { "zh": "「你可以抓住他多久？」比爾問。", "en": "“How long can you hold him?” asks Bill." },
+        { "zh": "「十分鐘。」爸爸說。", "en": "“Ten minutes,” says the father." },
+        { "zh": "「夠了。」比爾說。「十分鐘後，我人已經在加拿大了。」", "en": "“Good,” says Bill. “In ten minutes, I will be in Canada.”" }
+      ],
+      "audio": "audio/red-chief/14.mp3"
+    },
+    {
+      "type": "end",
+      "heading": { "zh": "故事說完了", "en": "The end" },
+      "image": {
+        "src": "img/red-chief/15.webp",
+        "alt": "夜裡的山上，地上留著帽子、彈弓、糖果和一張負兩百五十元的紙條"
+      },
+      "credit": "改寫自 O. Henry（1862–1910）〈The Ransom of Red Chief〉，1907 年發表，收於 *Whirligigs*（1910）。圖文為本版新作。原著最後一句：",
+      "quote": "“And, as dark as it was, and as fat as Bill was, and as good a runner as I am, he was a good mile and a half out of Summit before I could catch up with him.”",
+      "quoteZh": "天那麼黑，比爾那麼胖，我又那麼會跑，結果他都衝出鎮外兩公里多了，我才追上他。"
+    }
+  ],
+  "glossary": {
+    "kidnap": {
+      "word": "kidnap",
+      "pos": "v.",
+      "zh": "綁架",
+      "example": "They kidnapped the rich man’s dog."
+    },
+    "offer": {
+      "word": "offer",
+      "pos": "v.",
+      "zh": "主動說要給",
+      "example": "She offered me a seat on the bus."
+    },
+    "cave": {
+      "word": "cave",
+      "pos": "n.",
+      "zh": "山洞",
+      "example": "Bats live in this cave."
+    },
+    "scream": {
+      "word": "scream",
+      "pos": "n.",
+      "zh": "尖叫聲",
+      "example": "I heard a scream from the bathroom."
+    },
+    "chest": {
+      "word": "chest",
+      "pos": "n.",
+      "zh": "這裡是「胸口」，不是「箱子」",
+      "example": "The cat likes to sleep on my chest."
+    },
+    "ransom": {
+      "word": "ransom",
+      "pos": "n.",
+      "zh": "贖金：付了錢才放人",
+      "example": "They asked for a big ransom."
+    },
+    "neighbor": {
+      "word": "neighbor",
+      "pos": "n.",
+      "zh": "鄰居",
+      "example": "Our neighbor has three dogs."
+    },
+    "hold-on-to": {
+      "word": "hold on to",
+      "pos": "phr.",
+      "zh": "緊緊抓住不放",
+      "example": "Hold on to my hand."
+    }
+  }
 }

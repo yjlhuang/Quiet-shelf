@@ -27,6 +27,7 @@ a quiet shelf 小書架。
 | 書架下面的女孩和貓 | `img/nook.webp`。人物靠右下，左邊留空，換圖就換人物 |
 | 英文錄音 | `audio/<書的 id>/`，用 `voice/make.py` 產生。`voices.html` 可以試聽四種聲音 |
 | 《敞開的窗》的內頁插圖 | `art/paper.js` 是紙的做法，`art/paper-people.js` 是人和狗，`art/paper-scenes.js` 是每一頁。`npm run pages` 全部重畫，`npm run pages -- 8` 只畫第 8 頁 |
+| 《紅酋長的贖金》的內頁插圖 | `art/red-chief-scenes.js`，前半是人物和手，後半是每一頁。`npm run art -- red-pages` 全部重畫，`npm run art -- red-pages 8` 只畫第 8 頁。大字會被裁到時會印出來 |
 | 換新以前的插圖 | `img/open-window-v1/`，`compare.html?p=2` 可以新舊比一比 |
 | 書架的樣子和動作 | `shelf.css`、`shelf.js` |
 | 閱讀、翻頁、朗讀 | `reader.css`、`reader.js` |
@@ -74,7 +75,7 @@ a quiet shelf 小書架。
 1. 照上面的格式寫 `books/新的id.json`。還沒寫內文就讓 `pages` 是 `[]`，書架上會顯示「準備中」。
 2. 把 id 加進 `books/shelf.json`。
 3. 英文定稿後跑 `python voice/make.py 新的id` 錄音。之後英文有改就再跑一次。
-4. 跑 `npm run check`。它會抓漏翻譯、少圖、標了難字卻沒解釋、英文改了沒重錄，也會用 8 種螢幕大小、三種字級檢查每一頁有沒有被切到。
+4. 跑 `npm run check`。它會抓漏翻譯、少圖、標了難字卻沒解釋、英文改了沒重錄，也會用 10 種螢幕大小、三種字級檢查每一頁有沒有被切到。
 
 不用改程式。`npm run check` 不會判斷翻譯好不好，也不會自己找出哪些是難字，這兩件事要人看。
 
