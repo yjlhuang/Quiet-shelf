@@ -1,0 +1,46 @@
+{
+  "cast": {
+    "narrator": {
+      "voice": "af_heart"
+    },
+    "father": {
+      "voice": "bm_george"
+    },
+    "mother": {
+      "voice": "bf_emma"
+    },
+    "herbert": {
+      "voice": "bm_fable",
+      "pitch": 1.04
+    },
+    "morris": {
+      "voice": "bm_lewis",
+      "pitch": 0.95
+    },
+    "agent": {
+      "voice": "bm_daniel"
+    }
+  },
+  "speed": 0.8,
+  "said": {
+    "audio/monkeys-paw/0.mp3": "This dry old paw can give you three wishes. Please don’t use it.",
+    "audio/monkeys-paw/1.mp3": "On a stormy night, an old friend visits the Whites. Morris was a soldier in India. He shows them a dry little paw.",
+    "audio/monkeys-paw/2.mp3": "“A holy man put a spell on it,” says Morris. “Three people can each have three wishes. But you can’t fight fate.”",
+    "audio/monkeys-paw/3.mp3": "“Did you make your three wishes?” asks Herbert, the son. “I did,” says Morris. His face goes white.",
+    "audio/monkeys-paw/4.mp3": "Morris throws the paw into the fire. Mr. White grabs it. “Let it burn!” says Morris. “If you keep it, don’t blame me.”",
+    "audio/monkeys-paw/5.mp3": "“But I have all I want,” says Mr. White. Herbert laughs. “Ask for two hundred pounds. Then we can pay for the house!”",
+    "audio/monkeys-paw/6.mp3": "“I wish for two hundred pounds.” The paw twists in his hand like a snake! “I see no money,” says Herbert. “I bet I never will.”",
+    "audio/monkeys-paw/7.mp3": "In the morning, the sun is out. Herbert laughs and goes to work. “Don’t spend the money before I come back!”",
+    "audio/monkeys-paw/8.mp3": "A man in a tall hat stops at the gate. He walks away. He comes back. He does this three times. Then he comes in.",
+    "audio/monkeys-paw/9.mp3": "“I come from Herbert’s company,” he says. “Is he hurt?” cries Mrs. White. “Badly. But he is not in any pain.”",
+    "audio/monkeys-paw/10.mp3": "She understands. Herbert is dead. It was a machine at work. “The company will pay you,” says the man. “How much?” asks Mr. White.",
+    "audio/monkeys-paw/11.mp3": "“Two hundred pounds.”",
+    "audio/monkeys-paw/12.mp3": "Ten days later, the house is dark and quiet. Mrs. White sits up in bed. “The paw!” she cries. “We have two more wishes!”",
+    "audio/monkeys-paw/13.mp3": "“Bring our boy back!” “I only recognized him by his clothes,” says Mr. White. “Wish!” she cries. “I wish my son alive again.”",
+    "audio/monkeys-paw/14.mp3": "The paw falls to the floor. They wait and wait. Nothing happens. The candle goes out.",
+    "audio/monkeys-paw/15.mp3": "Knock. It is very soft. Knock. “What’s that?” asks Mrs. White. “A rat,” says Mr. White. “Just a rat.”",
+    "audio/monkeys-paw/16.mp3": "KNOCK! “It’s Herbert! He had to walk from the graveyard!” She runs to the door. “Don’t let it in!” cries Mr. White.",
+    "audio/monkeys-paw/17.mp3": "She gets a chair to reach the bolt. He looks for the paw in the dark. The bolt moves. He finds the paw. He makes the last wish.",
+    "audio/monkeys-paw/18.mp3": "The knocking stops. She opens the door. A cold wind blows in. The road is quiet and empty."
+  }
+}
