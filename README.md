@@ -4,7 +4,7 @@ a quiet shelf 小書架。
 
 會抽書的班級書架：一進來就看到六本小書，摸一本，它會自己跑出來翻開。
 
-做到哪、接下來做什麼：看 [PLAN.md](PLAN.md)。
+做到哪、接下來做什麼：看 [PLAN.md](PLAN.md)。合作方式、畫風和聲音的規則：看 [CLAUDE.md](CLAUDE.md)。
 
 ## 規則
 
@@ -82,6 +82,36 @@ a quiet shelf 小書架。
 
 不用改程式。`npm run check` 不會判斷翻譯好不好，也不會自己找出哪些是難字，這兩件事要人看。
 
+## 在自己電腦上接手（Windows）
+
+第一次照順序做。開 PowerShell，一行一行貼：
+
+1. 裝 Git 和 Node，裝完**關掉 PowerShell 再重開**：
+
+   ```powershell
+   winget install Git.Git
+   winget install OpenJS.NodeJS.LTS
+   ```
+
+2. 裝 Claude Code，裝完一樣重開：
+
+   ```powershell
+   irm https://claude.ai/install.ps1 | iex
+   ```
+
+3. 把整個專案抓下來，進到資料夾：
+
+   ```powershell
+   git clone https://github.com/yjlhuang/Quiet-shelf.git
+   cd Quiet-shelf
+   ```
+
+4. 輸入 `claude`，照畫面登入。它會自己讀 `CLAUDE.md`，直接跟它說：「看一下 PLAN.md，告訴我做到哪了」。
+
+以後每次開工前，先在這個資料夾打 `git pull`，拿到最新的版本。
+
+只是要改文字，做到這裡就夠了。要重畫插圖、跑檢查或錄音，跟 Claude 說「幫我裝好畫圖和錄音要用的東西」，它會照下面兩節做。
+
 ## 在電腦上看
 
 網站不用建置，直接用任何靜態伺服器打開，例如 `npx serve`。直接點兩下 `index.html` 會讀不到書，要用伺服器。
@@ -89,6 +119,26 @@ a quiet shelf 小書架。
 放到 Vercel 也不用設定。`vercel.json` 和 `index.html` 都寫了 noindex，搜尋引擎不會收錄。
 
 重畫插圖或檢查版面才需要 `npm install`，再加 `npx playwright install chromium`。
+
+PowerShell 有時會吃掉 `npm run art -- red-pages 8` 的 `--`，變成全部重畫。改打 `node art/make.js red-pages 8` 就好，`pages` 則是 `node art/paper-make.js 8`。
+
+## 錄音要用的東西
+
+Python 3.10 到 3.14、ffmpeg，還有兩個套件：
+
+```powershell
+winget install Python.Python.3.13
+winget install Gyan.FFmpeg
+```
+
+重開 PowerShell 後：
+
+```powershell
+pip install kokoro-onnx numpy
+python voice/make.py red-chief
+```
+
+第一次會下載約 330 MB 的語音模型到 `voice/model/`。它不在 repo 裡，不用備份。
 
 ## 出處
 
