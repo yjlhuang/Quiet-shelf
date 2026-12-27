@@ -14,6 +14,455 @@
     "halo": "#1d1a17",
     "font": "Metamorphous"
   },
-  "pages": [],
-  "glossary": {}
+  "pages": [
+    {
+      "type": "cover",
+      "heading": { "zh": "猴爪", "en": "The Monkey’s Paw" },
+      "image": {
+        "src": "img/monkeys-paw/0.webp",
+        "alt": "一隻猴爪立在紅色的圓月前面"
+      },
+      "segments": [
+        { "zh": "這隻乾掉的老猴爪，可以給你三個願望。", "en": "This dry old [[paw|paw]] can give you three wishes." },
+        { "zh": "拜託，不要用。", "en": "Please don’t use it." }
+      ],
+      "audio": "audio/monkeys-paw/0.mp3"
+    },
+    {
+      "heading": { "zh": "暴風雨的晚上", "en": "A stormy night" },
+      "image": {
+        "src": "img/monkeys-paw/1.webp",
+        "alt": "桌邊，爸爸、媽媽、兒子圍過來看莫里斯手上的爪子，桌上有下到一半的西洋棋，窗外大雨"
+      },
+      "segments": [
+        { "zh": "暴風雨的晚上，懷特家來了一位老朋友。", "en": "On a stormy night, an old friend visits the Whites." },
+        { "zh": "莫里斯以前在印度當兵。", "en": "Morris was a soldier in India." },
+        { "zh": "他拿出一隻乾乾的小爪子給他們看。", "en": "He shows them a dry little paw." }
+      ],
+      "audio": "audio/monkeys-paw/1.mp3"
+    },
+    {
+      "image": {
+        "src": "img/monkeys-paw/2.webp",
+        "alt": "猴爪豎著三根手指，影子在牆上變得很大"
+      },
+      "segments": [
+        {
+          "zh": "「有位修行的人對它下了咒。」莫里斯說。",
+          "en": "“A [[holy|holy]] man put a [[spell|spell]] on it,” says Morris.",
+          "who": ["morris"]
+        },
+        {
+          "zh": "「三個人，每人可以許三個願。可是，人鬥不過命運。」",
+          "en": "“Three people can each have three wishes. But you can’t fight [[fate|fate]].”",
+          "who": ["morris"]
+        }
+      ],
+      "audio": "audio/monkeys-paw/2.mp3"
+    },
+    {
+      "heading": { "zh": "你許過嗎？", "en": "Did you use it?" },
+      "image": {
+        "src": "img/monkeys-paw/3.webp",
+        "alt": "赫伯特笑著問，莫里斯半張臉在黑影裡，手上的杯子在抖"
+      },
+      "segments": [
+        {
+          "zh": "「那你許過三個願了嗎？」兒子赫伯特問。",
+          "en": "“Did you make your three wishes?” asks Herbert, the son.",
+          "who": ["herbert"]
+        },
+        {
+          "zh": "「許過了。」莫里斯說。",
+          "en": "“I did,” says Morris.",
+          "who": ["morris"]
+        },
+        { "zh": "他的臉一下子變白。", "en": "His face goes white." }
+      ],
+      "audio": "audio/monkeys-paw/3.mp3"
+    },
+    {
+      "image": {
+        "src": "img/monkeys-paw/4.webp",
+        "alt": "手部特寫：一隻手從火裡抓出猴爪，另一隻手緊抓著他的手腕"
+      },
+      "segments": [
+        { "zh": "莫里斯把爪子丟進火裡。懷特先生一把搶出來。", "en": "Morris throws the paw into the fire. Mr. White [[grabs|grab]] it." },
+        {
+          "zh": "「讓它燒掉！」莫里斯說。",
+          "en": "“Let it burn!” says Morris.",
+          "who": ["morris"]
+        },
+        {
+          "zh": "「你要留著，出事別怪我。」",
+          "en": "“If you keep it, don’t [[blame|blame]] me.”",
+          "who": ["morris"]
+        }
+      ],
+      "audio": "audio/monkeys-paw/4.mp3"
+    },
+    {
+      "heading": { "zh": "第一個願望", "en": "The first wish" },
+      "image": {
+        "src": "img/monkeys-paw/5.webp",
+        "alt": "一家三口站在一起，赫伯特把手搭在爸爸肩上，猴爪在桌子最前面"
+      },
+      "segments": [
+        {
+          "zh": "「可是我什麼都有了啊。」懷特先生說。",
+          "en": "“But I have all I want,” says Mr. White.",
+          "who": ["father"]
+        },
+        { "zh": "赫伯特笑了。", "en": "Herbert laughs." },
+        {
+          "zh": "「那就要兩百英鎊吧，這樣房子的錢就付清了！」",
+          "en": "“Ask for two hundred [[pounds|pound]]. Then we can pay for the house!”",
+          "who": ["herbert"]
+        }
+      ],
+      "audio": "audio/monkeys-paw/5.mp3"
+    },
+    {
+      "image": {
+        "src": "img/monkeys-paw/6.webp",
+        "alt": "懷特先生瞪大眼睛甩開扭動的猴爪，兒子在旁邊笑"
+      },
+      "segments": [
+        {
+          "zh": "「我想要兩百英鎊。」",
+          "en": "“I wish for two hundred pounds.”",
+          "who": ["father"]
+        },
+        { "zh": "爪子在他手裡扭了一下，像一條蛇！", "en": "The paw [[twists|twist]] in his hand like a snake!" },
+        {
+          "zh": "「錢呢？」赫伯特說。「我賭我這輩子都看不到。」",
+          "en": "“I see no money,” says Herbert. “I bet I never will.”",
+          "who": ["herbert", "herbert"]
+        }
+      ],
+      "audio": "audio/monkeys-paw/6.mp3"
+    },
+    {
+      "heading": { "zh": "隔天早上", "en": "The next morning" },
+      "image": {
+        "src": "img/monkeys-paw/7.webp",
+        "alt": "大太陽下，赫伯特在小路上回頭揮手，影子拉得很長"
+      },
+      "segments": [
+        { "zh": "隔天早上，太陽出來了。", "en": "In the morning, the sun is out." },
+        { "zh": "赫伯特笑著出門上班。", "en": "Herbert laughs and goes to work." },
+        {
+          "zh": "「我回來以前，錢不准花掉喔！」",
+          "en": "“Don’t spend the money before I come back!”",
+          "who": ["herbert"]
+        }
+      ],
+      "audio": "audio/monkeys-paw/7.mp3"
+    },
+    {
+      "heading": { "zh": "門口的陌生人", "en": "The man at the gate" },
+      "image": {
+        "src": "img/monkeys-paw/8.webp",
+        "alt": "從屋裡往窗外看，戴高帽子的黑衣男人站在矮門前，低著頭"
+      },
+      "segments": [
+        { "zh": "一個戴高帽子的男人停在門口。", "en": "A man in a tall hat stops at the gate." },
+        { "zh": "他走開，又走回來。就這樣來回三次。", "en": "He walks away. He comes back. He does this three times." },
+        { "zh": "然後，他進來了。", "en": "Then he comes in." }
+      ],
+      "audio": "audio/monkeys-paw/8.mp3"
+    },
+    {
+      "image": {
+        "src": "img/monkeys-paw/9.webp",
+        "alt": "男人低頭看著手上的帽子，不敢看人，懷特太太抓著桌邊"
+      },
+      "segments": [
+        {
+          "zh": "「我是赫伯特公司派來的。」他說。",
+          "en": "“I come from Herbert’s company,” he says.",
+          "who": ["agent"]
+        },
+        {
+          "zh": "「他受傷了嗎？」懷特太太大叫。",
+          "en": "“Is he hurt?” cries Mrs. White.",
+          "who": ["mother"]
+        },
+        {
+          "zh": "「傷得很重。可是，他已經不痛了。」",
+          "en": "“Badly. But he is not in any pain.”",
+          "who": ["agent"]
+        }
+      ],
+      "audio": "audio/monkeys-paw/9.mp3"
+    },
+    {
+      "image": {
+        "src": "img/monkeys-paw/10.webp",
+        "alt": "老夫妻緊握著手，旁邊是赫伯特的空椅子"
+      },
+      "segments": [
+        { "zh": "她懂了。赫伯特死了，是工廠的機器害的。", "en": "She understands. Herbert is dead. It was a machine at work." },
+        {
+          "zh": "「公司會賠你們一筆錢。」男人說。",
+          "en": "“The company will pay you,” says the man.",
+          "who": ["agent"]
+        },
+        {
+          "zh": "「多少？」懷特先生問。",
+          "en": "“How much?” asks Mr. White.",
+          "who": ["father"]
+        }
+      ],
+      "audio": "audio/monkeys-paw/10.mp3"
+    },
+    {
+      "image": {
+        "src": "img/monkeys-paw/11.webp",
+        "alt": "一片黑，只有一疊錢，後面是紅色的猴爪影子"
+      },
+      "segments": [
+        {
+          "zh": "「兩百英鎊。」",
+          "en": "“Two hundred pounds.”",
+          "who": ["agent"]
+        }
+      ],
+      "audio": "audio/monkeys-paw/11.mp3"
+    },
+    {
+      "heading": { "zh": "十天後", "en": "Ten days later" },
+      "image": {
+        "src": "img/monkeys-paw/12.webp",
+        "alt": "月光照進房間，懷特太太突然從床上坐起來，眼睛睜得很大"
+      },
+      "segments": [
+        { "zh": "十天後，家裡又暗又安靜。", "en": "Ten days later, the house is dark and quiet." },
+        { "zh": "懷特太太從床上坐起來。", "en": "Mrs. White sits up in bed." },
+        {
+          "zh": "「猴爪！」她大叫。「我們還有兩個願望！」",
+          "en": "“The paw!” she cries. “We have two more wishes!”",
+          "who": ["mother", "mother"]
+        }
+      ],
+      "audio": "audio/monkeys-paw/12.mp3"
+    },
+    {
+      "heading": { "zh": "第二個願望", "en": "The second wish" },
+      "image": {
+        "src": "img/monkeys-paw/13.webp",
+        "alt": "懷特先生發抖舉著爪子，懷特太太的影子蓋滿整面牆"
+      },
+      "segments": [
+        {
+          "zh": "「把兒子帶回來！」",
+          "en": "“Bring our boy back!”",
+          "who": ["mother"]
+        },
+        {
+          "zh": "「我那天是看衣服，才認出他的。」懷特先生說。",
+          "en": "“I only [[recognized|recognize]] him by his clothes,” says Mr. White.",
+          "who": ["father"]
+        },
+        {
+          "zh": "「快許！」她大喊。",
+          "en": "“Wish!” she cries.",
+          "who": ["mother"]
+        },
+        {
+          "zh": "「我希望我兒子活過來。」",
+          "en": "“I wish my son alive again.”",
+          "who": ["father"]
+        }
+      ],
+      "audio": "audio/monkeys-paw/13.mp3"
+    },
+    {
+      "image": {
+        "src": "img/monkeys-paw/14.webp",
+        "alt": "懷特太太站在窗邊往外看，蠟燭只剩一縷煙，爪子掉在地上"
+      },
+      "segments": [
+        { "zh": "爪子掉到地上。他們等了又等。", "en": "The paw falls to the floor. They wait and wait." },
+        { "zh": "什麼事都沒發生。", "en": "Nothing happens." },
+        { "zh": "蠟燭熄了。", "en": "The candle [[goes out|go-out]]." }
+      ],
+      "audio": "audio/monkeys-paw/14.mp3"
+    },
+    {
+      "heading": { "zh": "叩。", "en": "Knock." },
+      "image": {
+        "src": "img/monkeys-paw/15.webp",
+        "alt": "從樓梯上往下看，最底下是一扇關著的大門，火柴掉了一地"
+      },
+      "segments": [
+        { "zh": "叩。很輕的一聲。叩。", "en": "Knock. It is very soft. Knock." },
+        {
+          "zh": "「那是什麼？」懷特太太問。",
+          "en": "“What’s that?” asks Mrs. White.",
+          "who": ["mother"]
+        },
+        {
+          "zh": "「老鼠。」懷特先生說。「只是老鼠。」",
+          "en": "“A rat,” says Mr. White. “Just a rat.”",
+          "who": ["father", "father"]
+        }
+      ],
+      "audio": "audio/monkeys-paw/15.mp3"
+    },
+    {
+      "image": {
+        "src": "img/monkeys-paw/16.webp",
+        "alt": "懷特太太衝下樓梯奔向大門，懷特先生拉著她的手，紅色大字 KNOCK 橫過畫面"
+      },
+      "segments": [
+        {
+          "zh": "叩！「是赫伯特！他得從墓園一路走回來啊！」",
+          "en": "KNOCK! “It’s Herbert! He had to walk from the [[graveyard|graveyard]]!”",
+          "who": ["mother"]
+        },
+        { "zh": "她衝向大門。", "en": "She runs to the door." },
+        {
+          "zh": "「別讓它進來！」懷特先生大喊。",
+          "en": "“Don’t let *it* in!” cries Mr. White.",
+          "who": ["father"]
+        }
+      ],
+      "audio": "audio/monkeys-paw/16.mp3",
+      "knock": ["img/monkeys-paw/16-back.webp", "img/monkeys-paw/16-door.webp", "img/monkeys-paw/16-word.webp"]
+    },
+    {
+      "heading": { "zh": "最後一個願望", "en": "The last wish" },
+      "image": {
+        "src": "img/monkeys-paw/17.webp",
+        "alt": "兩格手部特寫：上面一隻手拉開門閂，下面一隻手在地板上摸到猴爪"
+      },
+      "segments": [
+        { "zh": "她搬來椅子，要拉開門閂。", "en": "She gets a chair to reach the [[bolt|bolt]]." },
+        { "zh": "他在黑暗中找猴爪。", "en": "He looks for the paw in the dark." },
+        { "zh": "門閂動了。他找到了。", "en": "The bolt moves. He finds the paw." },
+        { "zh": "他許下最後一個願望。", "en": "He makes the last wish." }
+      ],
+      "audio": "audio/monkeys-paw/17.mp3"
+    },
+    {
+      "image": {
+        "src": "img/monkeys-paw/18.webp",
+        "alt": "從打開的門往外看，一盞路燈，一條空空的路"
+      },
+      "segments": [
+        { "zh": "敲門聲停了。她打開門。", "en": "The knocking stops. She opens the door." },
+        { "zh": "一陣冷風吹進來。", "en": "A cold wind blows in." },
+        { "zh": "路上安安靜靜，一個人也沒有。", "en": "The road is quiet and empty." }
+      ],
+      "audio": "audio/monkeys-paw/18.mp3"
+    },
+    {
+      "type": "end",
+      "heading": { "zh": "故事說完了", "en": "The end" },
+      "image": {
+        "src": "img/monkeys-paw/19.webp",
+        "alt": "猴爪躺在地上，三根手指都彎下去了"
+      },
+      "credit": "改寫自 W. W. Jacobs（1863–1943）〈The Monkey’s Paw〉，1902 年發表，收於 *The Lady of the Barge*（1902）。圖文為本版新作。原著最後一句：",
+      "quote": "“The street lamp flickering opposite shone on a quiet and deserted road.”",
+      "quoteZh": "對面的路燈一閃一閃，照著一條安靜無人的路。"
+    }
+  ],
+  "glossary": {
+    "paw": {
+      "word": "paw",
+      "pos": "n.",
+      "zh": "動物的腳掌、爪子",
+      "example": "The cat washed its paw."
+    },
+    "holy": {
+      "word": "holy",
+      "pos": "adj.",
+      "zh": "神聖的；holy man 是修行的人",
+      "example": "This river is holy to many people."
+    },
+    "spell": {
+      "word": "spell",
+      "pos": "n.",
+      "zh": "這裡是「咒語」，不是「拼字」",
+      "example": "The witch put a spell on the prince."
+    },
+    "fate": {
+      "word": "fate",
+      "pos": "n.",
+      "zh": "命運",
+      "example": "They believe it was fate that they met."
+    },
+    "grab": {
+      "word": "grab",
+      "pos": "v.",
+      "zh": "一把抓住",
+      "example": "He grabbed his bag and ran."
+    },
+    "blame": {
+      "word": "blame",
+      "pos": "v.",
+      "zh": "怪罪",
+      "example": "Don’t blame me. I wasn’t even there."
+    },
+    "pound": {
+      "word": "pound",
+      "pos": "n.",
+      "zh": "英鎊，英國的錢",
+      "example": "The ticket costs ten pounds."
+    },
+    "twist": {
+      "word": "twist",
+      "pos": "v.",
+      "zh": "扭動",
+      "example": "The fish twisted in my hands."
+    },
+    "recognize": {
+      "word": "recognize",
+      "pos": "v.",
+      "zh": "認出來",
+      "example": "I didn’t recognize you with short hair."
+    },
+    "go-out": {
+      "word": "go out",
+      "pos": "phr.",
+      "zh": "這裡是火或燈「熄滅」，不是「出門」",
+      "example": "The lights went out during the storm."
+    },
+    "graveyard": {
+      "word": "graveyard",
+      "pos": "n.",
+      "zh": "墓園",
+      "example": "The old graveyard is behind the church."
+    },
+    "bolt": {
+      "word": "bolt",
+      "pos": "n.",
+      "zh": "門閂：從裡面把門鎖住的鐵條",
+      "example": "She pulled back the bolt and opened the door."
+    }
+  },
+  "cast": {
+    "narrator": {
+      "voice": "af_heart"
+    },
+    "father": {
+      "voice": "bm_george"
+    },
+    "mother": {
+      "voice": "bf_emma"
+    },
+    "herbert": {
+      "voice": "bm_fable",
+      "pitch": 1.04
+    },
+    "morris": {
+      "voice": "bm_lewis",
+      "pitch": 0.95
+    },
+    "agent": {
+      "voice": "bm_daniel"
+    }
+  }
 }

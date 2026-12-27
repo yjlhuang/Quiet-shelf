@@ -28,6 +28,7 @@ a quiet shelf 小書架。
 | 英文錄音 | `audio/<書的 id>/`，用 `voice/make.py` 產生。`voices.html` 可以試聽四種聲音 |
 | 《敞開的窗》的內頁插圖 | `art/paper.js` 是紙的做法，`art/paper-people.js` 是人和狗，`art/paper-scenes.js` 是每一頁。`npm run pages` 全部重畫，`npm run pages -- 8` 只畫第 8 頁 |
 | 《紅酋長的贖金》的內頁插圖 | `art/red-chief-scenes.js`，前半是人物和手，後半是每一頁。`npm run art -- red-pages` 全部重畫，`npm run art -- red-pages 8` 只畫第 8 頁。大字會被裁到時會印出來 |
+| 《猴爪》的內頁插圖 | `art/wood.js` 是木刻的做法（刻痕、手指、猴爪），`art/monkeys-paw-scenes.js` 是人物和每一頁。`node art/make.js paw-pages` 全部重畫，加頁碼只畫那幾頁 |
 | 換新以前的插圖 | `img/open-window-v1/`，`compare.html?p=2` 可以新舊比一比 |
 | 書架的樣子和動作 | `shelf.css`、`shelf.js` |
 | 閱讀、翻頁、朗讀 | `reader.css`、`reader.js` |
@@ -64,6 +65,8 @@ a quiet shelf 小書架。
 - `id` 跟檔名一樣。`storyId` 是故事的編號：同一個故事的簡單版、原文版用同一個，以後才串得起來。
 - `level` 是難度 1 到 5，還沒定就寫 `null`。難度和 `tags` 目前都不會顯示在畫面上。
 - `pages` 一格就是一頁。第一頁寫 `"type": "cover"`，最後一頁寫 `"type": "end"`，並用 `credit` 寫出處，`quote` 放原著的一句話，`quoteZh` 放那句的中文。
+- `knock` 是會敲門的頁，放三張圖：背景、門、大字（`art/make.js` 會一起畫）。翻到那一頁會震三下就停，錄音前面也會自動加三下敲門聲。拿掉這一行就變回靜態。
+- 想讓學生多看一眼的字，前後加星號寫成 `*it*`，畫面上會變斜體，朗讀不受影響。
 - `segments` 一句中文配一句英文。一頁的英文盡量不超過 130 個字母。
 - `audio` 是那一頁的英文錄音，由 `voice/make.py` 自己填。沒有的話，會用手機自己的聲音念。
 - `heading` 可以不寫。

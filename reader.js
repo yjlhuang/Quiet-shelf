@@ -8,7 +8,7 @@ let pages=[],sound=[],glossary={},fx,more,at=0,turn=null,raf=0,id=null;
 /* 一頁一塊：封面的句子一句一行，內頁的句子接成一段 */
 const both=(t,f)=>`<span class="zh">${f(t.zh)}</span><span class="en">${f(t.en)}</span>`;
 const lines=(p,l)=>p.segments.map(s=>words(s[l])).join(p.type==='cover'?'<br>':l==='en'?' ':'');
-const sheet=(p,soft)=>`<article class="page${p.type==='cover'?' cover':''}"><div class="art"${soft?` style="--soft:url('${safe(p.image.src.replace(/\.webp$/,'-soft.webp'))}')"`:''}><img src="${safe(p.image.src)}" alt="${safe(p.image.alt)}" draggable="false"></div><div class="text">`
+const sheet=(p,soft)=>`<article class="page${p.type==='cover'?' cover':''}"><div class="art"${soft?` style="--soft:url('${safe(p.image.src.replace(/\.webp$/,'-soft.webp'))}')"`:''}><img src="${safe(p.image.src)}" alt="${safe(p.image.alt)}" draggable="false">${p.knock?`<div class="knock" aria-hidden="true">${p.knock.map(s=>`<img src="${safe(s)}" alt="" draggable="false">`).join('')}</div>`:''}</div><div class="text">`
   +(p.heading?`<h2>${both(p.heading,safe)}</h2>`:'')
   +(p.segments?`<p class="zh"><span>${lines(p,'zh')}</span>${p.type==='cover'?'':'<b class="peek" role="button" tabindex="0">點一下看中文</b>'}</p><p class="en">${lines(p,'en')}</p>`:'')
   +(p.type==='cover'?'<p class="hint">點右邊往後翻，點左邊往前翻</p>':'')
@@ -65,9 +65,15 @@ book.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(word)shut();else if(!$('panel').hidden)panel(false);else return;e.stopImmediatePropagation();},true);
 
 function label(){prev.disabled=at===0;next.disabled=at===pages.length-1;count.textContent=at?at+' / '+(pages.length-1):'封面';}
-function show(i){pages.forEach((p,n)=>{p.classList.toggle('on',n===i);p.style.clipPath=p.style.zIndex='';if(n!==i){p.scrollTop=0;p.classList.remove('seen');}});at=i;fx.innerHTML='';label();rest();
+function show(i){pages.forEach((p,n)=>{p.classList.toggle('on',n===i);p.style.clipPath=p.style.zIndex='';if(n!==i){p.scrollTop=0;p.classList.remove('seen');p.querySelector('.go')?.classList.remove('go');}});at=i;fx.innerHTML='';label();rest();
   // 前後兩頁的圖先解碼好，翻的時候才不會頓一下
-  for(const n of[i+1,i-1])pages[n]?.querySelector('img').decode?.().catch(()=>{});}
+  for(const n of[i+1,i-1])pages[n]?.querySelectorAll('img').forEach(m=>m.decode?.().catch(()=>{}));}
+
+/* 會敲門的頁（JSON 有 knock）：翻頁停好後，門和大字震三下就停住，只播一次。有在朗讀就等敲門聲一起動。
+   只動 transform，不要加模糊，手機才不會卡。關掉翻頁動畫或手機開了減少動態效果，就只看靜態圖 */
+function knock(i){const a=flip&&!still&&pages[i].querySelector('.knock')?.parentNode;if(!a)return;
+  a.classList.remove('go');void a.offsetWidth;a.classList.add('go');
+  a.querySelector('.knock').onanimationend=e=>{if(e.animationName==='knock-end')a.classList.remove('go');};}
 
 /* 紙張摺頁：角落 C 被拉到 P，摺線是 CP 的垂直平分線 */
 function half(poly,f){const out=[];poly.forEach((a,i)=>{const b=poly[(i+1)%poly.length],da=f(a),db=f(b);
@@ -105,7 +111,7 @@ function settle(commit){
   const step=now=>{
     const k=dur?Math.max(0,Math.min(1,(now-t0)/dur)):1,e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
     turn.P=[from[0]+(goal[0]-from[0])*e,from[1]+(goal[1]-from[1])*e+Math.sin(Math.PI*e)*lift];
-    if(k<1){draw();raf=requestAnimationFrame(step);}else{const end=turn.end;turn=null;show(end);if(commit&&listening)later(end);}
+    if(k<1){draw();raf=requestAnimationFrame(step);}else{const end=turn.end;turn=null;show(end);if(commit&&listening)later(end);else if(commit)knock(end);}
   };
   raf=requestAnimationFrame(step);
 }
@@ -166,7 +172,7 @@ function read(i){
   const fail=msg=>{if(me===run){listening=false;quiet();status.textContent=msg;}};
   if(sound[i]){
     player.src=sound[i];player.onended=done;mark(els[0]);
-    player.play().catch(()=>fail('聲音沒有載入成功，請再按一次。'));
+    player.play().then(()=>{if(me===run)knock(i);}).catch(()=>fail('聲音沒有載入成功，請再按一次。'));
   }else if(tts){
     const off=tts.onLine(({line})=>{if(me===run)mark(els[line]);});
     tts.speak(els.map(p=>({text:p.textContent.trim(),language:'en'})),{rate:.8})
