@@ -26,6 +26,7 @@ a quiet shelf 小書架。
 | 封面和內頁插圖的原稿 | `art/`，畫好的圖在 `img/` |
 | 書架下面的女孩和貓 | `img/nook.webp`。人物靠右下，左邊留空，換圖就換人物 |
 | 英文錄音 | `audio/<書的 id>/`，用 `voice/make.py` 產生。`voices.html` 可以試聽四種聲音 |
+| 紙劇場版插圖（試做） | `art/paper.js` 是紙的做法，`art/paper-scenes.js` 是畫面，`node art/paper-make.js 8` 畫到 `img/paper/`。`compare.html` 可以跟現在的版本比 |
 | 書架的樣子和動作 | `shelf.css`、`shelf.js` |
 | 閱讀、翻頁、朗讀 | `reader.css`、`reader.js` |
 
