@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "id": "red-chief",
+  "storyId": "red-chief",
+  "title": {
+    "zh": "紅酋長的贖金",
+    "en": "The Ransom of Red Chief"
+  },
+  "author": "O. Henry",
+  "level": null,
+  "tags": [
+    "搞笑"
+  ],
+  "hook": {
+    "zh": "我們綁架了一個小孩。現在只想把他退回去。",
+    "en": "We kidnapped a boy. Now we want to give him back."
+  },
+  "cover": "img/red-chief.webp",
+  "style": {
+    "edge": "#ffc81f",
+    "title": "#1b1420",
+    "halo": "#fff",
+    "font": "Bangers"
+  },
+  "pages": [
+    {
+      "type": "cover",
+      "heading": {
+        "zh": "紅酋長的贖金",
+        "en": "The Ransom of Red Chief"
+      },
+      "image": {
+        "src": "img/red-chief.webp",
+        "alt": "紅頭髮的小男孩咧嘴笑，手上拿著彈弓"
+      },
+      "segments": [
+        {
+          "en": "We [[kidnap|kidnap]] a boy for money.",
+          "zh": "我們為了錢，綁架了一個小男孩。"
+        },
+        {
+          "en": "It is the worst idea of our lives.",
+          "zh": "這是我們這輩子最爛的主意。"
+        }
+      ]
+    },
+    {
+      "heading": {
+        "zh": "早安，比爾",
+        "en": "Good morning, Bill"
+      },
+      "image": {
+        "src": "img/red-chief/5.webp",
+        "alt": "比爾躺著尖叫，紅酋長坐在他身上，一手抓他的頭髮，一手拿刀"
+      },
+      "segments": [
+        {
+          "zh": "天一亮，我聽到一聲慘叫。",
+          "en": "At sunrise, I hear a terrible [[scream|scream]]."
+        },
+        {
+          "zh": "紅酋長坐在比爾的胸口上。",
+          "en": "Red Chief is sitting on Bill’s [[chest|chest]]."
+        },
+        {
+          "zh": "他手上有一把刀。他要比爾的頭髮。",
+          "en": "He has a knife. He wants Bill’s hair."
+        }
+      ]
+    },
+    {
+      "image": {
+        "src": "img/red-chief/8.webp",
+        "alt": "比爾四肢著地當馬，紅酋長騎在他背上揮帽子"
+      },
+      "segments": [
+        {
+          "zh": "我出門寄信。比爾要留下來當馬。",
+          "en": "I go out to mail it. Bill has to stay and be the horse."
+        },
+        {
+          "zh": "紅酋長騎著他跑了九十英里。",
+          "en": "Red Chief rides him for ninety miles."
+        },
+        {
+          "zh": "然後餵他吃沙子。",
+          "en": "Then he feeds him sand."
+        }
+      ]
+    }
+  ],
+  "glossary": {
+    "kidnap": {
+      "word": "kidnap",
+      "pos": "v.",
+      "zh": "綁架",
+      "example": "They kidnapped the rich man’s dog."
+    },
+    "scream": {
+      "word": "scream",
+      "pos": "n.",
+      "zh": "尖叫聲",
+      "example": "I heard a scream from the bathroom."
+    },
+    "chest": {
+      "word": "chest",
+      "pos": "n.",
+      "zh": "這裡是「胸口」，不是「箱子」",
+      "example": "The cat likes to sleep on my chest."
+    }
+  }
+}

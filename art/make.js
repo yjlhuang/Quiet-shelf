@@ -77,6 +77,9 @@ for(const [n,f,w,h,s,t] of jobs){if(only.length&&!only.includes(n))continue;cons
 /* 《敞開的窗》內頁的舊版。現在書裡用的是 paper-make.js 畫的 */
 if(!only.length||only.includes('pages')){const L=require('./open-window-scenes.js')({R,N,grain});
 await Promise.all(L.map(async(g,i)=>{const p=await b.newPage({viewport:{width:400,height:300},deviceScaleFactor:3});await p.setContent(`<style>body{margin:0}svg{display:block}</style><svg width="400" height="300" viewBox="0 0 400 300" color-interpolation-filters="sRGB"><defs>${F}</defs>${g}</svg>`);await save(await p.screenshot(),'open-window-v1/'+i);await p.close()}))}
+/* 《紅酋長的贖金》內頁：npm run art -- red-pages，或 red-pages 5 8 只畫那幾頁 */
+if(!only.length||only.includes('red-pages')){const L=require('./red-chief-scenes.js')({R,N,grain}),want=only.filter(x=>x in L);
+await Promise.all((want.length?want:Object.keys(L)).map(async i=>{const p=await b.newPage({viewport:{width:400,height:300},deviceScaleFactor:3});await p.setContent(`<link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet"><style>body{margin:0}svg{display:block}</style><svg width="400" height="300" viewBox="0 0 400 300" color-interpolation-filters="sRGB"><defs>${F}</defs>${L[i]}</svg>`,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.load('28px Bangers'));await save(await p.screenshot(),'red-chief/'+i);await p.close()}))}
 /* 水彩：每層先用 p5.brush 上色，再剪出毛邊、疊起來、畫墨線 */
 if(!only.length||only.includes('tobermory')){const p=await b.newPage({viewport:{width:840,height:1200}});p.on('pageerror',e=>console.log(e.message));
 await p.setContent('<svg id="m" width="0" height="0"></svg>');await p.addScriptTag({path:NM+'/p5/lib/p5.min.js'});await p.addScriptTag({path:NM+'/p5.brush/dist/p5.brush.js'});
