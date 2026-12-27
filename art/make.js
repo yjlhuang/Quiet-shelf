@@ -84,10 +84,16 @@ await Promise.all((want.length?want:Object.keys(L)).map(async i=>{const p=await 
   const cut=await p.$$eval('text[stroke-width="9"]',t=>t.map(e=>[e.textContent,e.getBoundingClientRect()]).filter(([,q])=>q.left<74||q.right>326||q.top<8||q.bottom>292).map(([n,q])=>`${n} x${q.left|0}–${q.right|0} y${q.top|0}–${q.bottom|0}`));if(cut.length)console.log(`第 ${i} 頁大字會被切到：${cut.join('、')}`);
   await save(await p.screenshot(),'red-chief/'+i);await p.close()}))}
 /* 《猴爪》內頁：node art/make.js paw-pages，或 paw-pages 6 16 只畫那幾頁 */
-if(!only.length||only.includes('paw-pages')){const {scenes:L,FILTER}=require('./monkeys-paw-scenes.js')({R,N}),want=only.filter(x=>x in L);
+if(!only.length||only.includes('paw-pages')){const {scenes:L,FILTER,layers}=require('./monkeys-paw-scenes.js')({R,N}),want=only.filter(x=>x in L);
 for(const i of want.length?want:Object.keys(L)){const p=await b.newPage({viewport:{width:400,height:300},deviceScaleFactor:3});await p.setContent(`<style>body{margin:0}svg{display:block}</style><svg width="400" height="300" viewBox="0 0 400 300" color-interpolation-filters="sRGB"><defs>${F}${FILTER}</defs>${L[i]}${grain(400,300,.5)}</svg>`);
   const cut=await p.$$eval('.big',t=>t.map(e=>e.getBoundingClientRect()).filter(q=>q.left<74||q.right>326||q.top<8||q.bottom>292).map(q=>`x${q.left|0}–${q.right|0} y${q.top|0}–${q.bottom|0}`));if(cut.length)console.log(`第 ${i} 頁大字會被切到：${cut.join('、')}`);
-  await save(await p.screenshot(),'monkeys-paw/'+i);await p.close()}}
+  const full=await p.screenshot();await save(full,'monkeys-paw/'+i);
+  /* 會動的頁：背景另存一張，會動的東西從完整的圖上照形狀剪下來，停住時才會跟靜態圖一模一樣 */
+  for(const [n,g] of Object.entries(layers[i]||{})){const back=n==='back',solid=FILTER.replace('id="block"','id="solid"').replace('<feComposite in="d" in2="k" operator="in"/>','<feMerge><feMergeNode in="d"/></feMerge>');
+    await p.setContent(`<style>body{margin:0;background:transparent}svg{display:block}</style><svg width="400" height="300" viewBox="0 0 400 300" color-interpolation-filters="sRGB"><defs>${F}${FILTER}${solid}</defs>${back?g+grain(400,300,.5):`<g filter="url(#solid)"><rect width="400" height="300" fill="none"/>${g}</g>`}</svg>`);
+    const shot=await p.screenshot({omitBackground:!back});
+    await save(back?shot:await sharp(full).ensureAlpha().composite([{input:shot,blend:'dest-in'}]).png().toBuffer(),`monkeys-paw/${i}-${n}`)}
+  await p.close()}}
 /* 水彩：每層先用 p5.brush 上色，再剪出毛邊、疊起來、畫墨線 */
 if(!only.length||only.includes('tobermory')){const p=await b.newPage({viewport:{width:840,height:1200}});p.on('pageerror',e=>console.log(e.message));
 await p.setContent('<svg id="m" width="0" height="0"></svg>');await p.addScriptTag({path:NM+'/p5/lib/p5.min.js'});await p.addScriptTag({path:NM+'/p5.brush/dist/p5.brush.js'});

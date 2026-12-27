@@ -38,6 +38,7 @@ function check(file){
     if(last!==(p.type==='end'))fail(where,'最後一頁要是 end，而且只能有一頁 end');
     image(where,p.image?.src);if(!has(p.image?.alt))fail(where,'圖片沒有文字說明 alt');
     if(b.portrait&&p.image?.src)image(where,p.image.src.replace(/\.webp$/,'-soft.webp'));
+    for(const s of p.knock||[])image(where+' 敲門動畫',s);
     if(p.heading)pair(where,'小標題',p.heading);
     if(p.quoteZh!==undefined&&!HAN.test(p.quoteZh))fail(where,'quoteZh 要是中文');
     if(p.type==='end'){if(!has(p.credit))fail(where,'少了出處 credit');if(!p.segments)return}
