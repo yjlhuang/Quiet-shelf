@@ -1,0 +1,77 @@
+:root{color-scheme:light;--wood:#a9693a;--dark:#4a2a17;--ink:#4a2a17;--zh:"LXGW WenKai TC","PingFang TC","Microsoft JhengHei",serif;--hand:"Playpen Sans","LXGW WenKai TC",cursive;--H:min(calc((var(--vh,100dvh) - 362px)*.56),56vw,400px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0;margin:0;background:#eccb97;color:var(--ink);font:16px/1.6 var(--zh);-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #ffd257;outline-offset:3px}
+[hidden]{display:none!important}
+
+/* 房間 */
+#room{position:relative;height:100%;touch-action:none;display:flex;flex-direction:column;align-items:center;overflow:hidden;isolation:isolate}
+.wall{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;z-index:-1}
+#room header{flex:0 0 auto;padding:clamp(18px,4.2dvh,52px) 16px clamp(14px,2.6dvh,28px);text-align:center}
+h1{margin:0;font:700 clamp(27px,4.6dvh,44px)/1.12 var(--hand);letter-spacing:-.01em;text-shadow:0 0 6px #fffdf0,0 0 14px #fffdf0,0 0 14px #fffdf0}
+#room header p{margin:8px 0 0;font-size:clamp(17px,2.3dvh,21px);font-weight:700;text-shadow:0 0 6px #fffdf0,0 0 10px #fffdf0}
+@media(max-height:740px){#room header{padding:12px 16px 14px}#room header p{margin-top:4px}}
+@media(max-height:700px){:root{--H:min(calc((var(--vh,100dvh) - 316px)*.56),56vw,400px)}#room header{padding:8px 12px 13px}h1{font-size:23px}#room header p{margin-top:2px}}
+/* 很矮的畫面：收起下層的水獺和小鴨，書還是整排看得到 */
+@media(max-height:596px){:root{--H:min(calc((var(--vh,100dvh) - 224px)*.56),56vw)}#room header{padding:8px 12px 13px}h1{font-size:23px}#room header p{margin-top:2px}.case .low{display:none}.case .mid{flex:1}.case .top{flex:1.2}}
+@media(max-height:460px){:root{--H:min(calc((var(--vh,100dvh) - 172px)*.56),56vw)}h1{font-size:20px}h1 br,#room header p{display:none}#ledge0,#ledge1{gap:22px}}
+
+/* 書櫃 */
+.case{position:relative;flex:1;display:flex;flex-direction:column;width:100%;max-width:max(calc(var(--H)*2.3),430px);background:linear-gradient(90deg,#8f5630,#b97a46 14px,#7a4627 15px,#7a4627 calc(100% - 15px),#b97a46 calc(100% - 14px),#8f5630);padding:16px 15px 0;box-shadow:0 0 0 1px #6a3d20,0 20px 50px #5a321655}
+.case::before{content:"";position:absolute;left:-8px;right:-8px;top:-8px;height:24px;border-radius:5px;background:url(img/grain-h.webp) 0 40px/300px,linear-gradient(#ecb77c,#c88950 60%,#96602f);box-shadow:0 5px 10px #3a1e0d66;z-index:1}
+.bay{position:relative;display:flex;align-items:flex-end;justify-content:center;background:url(img/grain.webp) 0 0/256px,linear-gradient(#4a2917,#7c4a29 32%,#8f5932 70%,#744526);box-shadow:inset 16px 0 22px -12px #2a150a,inset -16px 0 22px -12px #2a150a}
+.top{padding-top:28px}
+.low{flex:1;min-height:76px;padding:14px 8px 0}
+.pals{position:absolute;inset:auto 0 0;margin:auto;width:100%;height:calc(100% - 26px);max-height:230px;object-fit:contain;object-position:50% 100%}
+.lights{position:absolute;top:0;left:0;width:100%;height:auto}
+.board{position:relative;z-index:1;height:27px;margin:0 -15px;background:url(img/grain-h.webp) 0 0/300px,linear-gradient(#f0bf86 0 5px,#cd8d54 6px,#b67442 80%,#87532e);box-shadow:0 8px 14px #2a150a88}
+.sun{position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(112deg,transparent 8%,#ffe9a826 9% 27%,transparent 28% 33%,#ffe9a81c 34% 50%,transparent 51%)}
+.prop{display:none;height:calc(var(--H)*.5);flex:0 1 auto}
+@media(min-width:700px){.prop{display:block}.top{gap:3%}}
+
+.ledge{display:flex;align-items:flex-end;justify-content:center;gap:calc(var(--H)*.055);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.bay.mid{padding-top:14px}.bay.mid .ledge{gap:calc(var(--H)*.028)}
+.slot{position:relative;padding:0;border:0;background:none;display:block;margin-bottom:-7px;-webkit-touch-callout:none}
+.slot::before{content:"";position:absolute;inset:4% -3% 0 2%;background:#1c0c04;filter:blur(7px);opacity:.6;transition:opacity .2s}
+.slot.out::before{opacity:0}
+.slot.out .bk{visibility:hidden}
+.slot .bk{transition:transform .2s cubic-bezier(.3,1.5,.5,1);transform:perspective(900px) rotateX(5deg);transform-origin:50% 100%}
+.slot.touch .bk,.slot:focus-visible .bk{transform:perspective(900px) translateY(-7%) translateZ(34px) rotateX(-7deg)}
+@media(hover:hover){.slot:hover .bk{transform:perspective(900px) translateY(-7%) translateZ(34px) rotateX(-7deg)}}
+@media(prefers-reduced-motion:no-preference){.slot.ready:not(.touch):not(:hover):not(.out) .bk{animation:peek 4.2s 1.2s infinite}}
+@keyframes peek{0%,74%,100%{transform:perspective(900px) translateY(0) translateZ(0) rotateX(5deg)}81%{transform:perspective(900px) translateY(-6%) translateZ(24px) rotateX(-4deg)}87%{transform:perspective(900px) translateY(-3%) translateZ(16px) rotateX(0)}93%{transform:perspective(900px) translateY(-5%) translateZ(22px) rotateX(-3deg)}}
+.tag{position:absolute;z-index:2;left:50%;top:calc(100% - 3px);transform:translateX(-50%);background:#fff6df;color:#6d4a2c;font:700 14px/20px var(--zh);padding:0 9px;border-radius:3px;white-space:nowrap;box-shadow:0 1px 3px #2a150a99}
+.ready .tag{background:#ffd04a;color:#4a2a17}
+
+/* 一本薄薄的騎馬釘小書：尺寸跟著 --h 走，架上和手上是同一本 */
+.bk{--u:calc(var(--h)/100);--d:calc(var(--h)*.7);--th:calc(var(--h)*.016);position:relative;width:var(--d);height:var(--h);transform-style:preserve-3d}
+.bk>*{position:absolute}
+.rear{inset:0;transform:translateZ(calc(var(--th)*-1));background:var(--bg);border-radius:0 3px 3px 0}
+.edge{top:.8%;height:98.4%;right:1px;width:var(--th);transform-origin:100% 50%;transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#fff8e6 0 1px,#cdb98d 1px 2px)}
+.leafs{inset:.8% 1% .8% 0;transform:translateZ(-1px);background:linear-gradient(90deg,#c9b68b,#f6ecd0 7%,#fff8e6 30%);color:#3a2414;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(var(--u)*6);border-radius:0 3px 3px 0}
+.bk.ready .leafs{background:linear-gradient(90deg,#a3a598,#d0d2c6 7%,#dcded2 30%)}
+.leafs q{quotes:none;font:400 max(19px,calc(var(--u)*6))/1.3 "IM Fell English",Georgia,serif;text-wrap:balance}
+.leafs span{margin-top:1em;font-size:max(16px,calc(var(--u)*4));line-height:1.6;text-wrap:balance}
+.leafs em{margin-top:1.6em;font:700 max(15px,calc(var(--u)*3.6))/1 var(--zh);color:#b0432f;border:2px solid;border-radius:6px;padding:.5em .8em;transform:rotate(-4deg)}
+.flap{inset:0;transform-origin:0 50%;transform-style:preserve-3d}
+.front,.inside{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:1px 3px 3px 1px;overflow:hidden}
+.inside{transform:rotateY(180deg);background:linear-gradient(270deg,#0003,#0000 9%),#fbf3df;border-radius:3px 1px 1px 3px}
+.front img{object-fit:cover;width:100%;height:100%;display:block}
+.front::before,.front::after{content:"";position:absolute;z-index:1}
+.front::after{inset:0;background:linear-gradient(90deg,#0004,#fff2 1.2%,#fff0 3%,#0001 5%,#0000 6.5%,#fff1 40%,#0000 70%)}
+.front::before{left:0;top:22%;width:max(2px,calc(var(--u)*.5));height:56%;background:linear-gradient(#d9d9d6 0 11%,#0000 0 89%,#d9d9d6 0)}
+.front div{position:absolute;inset:0 6% auto;height:29%;display:flex;flex-direction:column;justify-content:center;text-align:center;color:var(--ct);text-shadow:0 0 3px var(--halo),0 0 3px var(--halo),0 0 8px var(--halo),0 0 14px var(--halo)}
+.front strong{font:700 calc(var(--u)*var(--fs))/1.12 var(--zh);white-space:nowrap}
+.front i{font:400 calc(var(--u)*4.7)/1.15 var(--f),Georgia,serif;margin-top:.3em}
+.slot .front i{display:none}
+
+/* 拿在手上 */
+#stage{position:fixed;inset:0;z-index:5;overflow:hidden}
+#scrim{position:absolute;inset:0;background:#2b170cd9;opacity:0}
+#hand{position:absolute;inset:0;perspective:1700px;transform-style:flat}
+#hand .bk{position:absolute;left:50%;top:47%;margin:calc(var(--h)/-2) 0 0 calc(var(--d)/-2)}
+#back{position:absolute;left:50%;bottom:max(28px,4dvh);transform:translateX(-50%);opacity:0;background:#ffd04a;color:#4a2a17;border:0;border-radius:999px;padding:12px 28px;font-weight:700;font-size:18px;box-shadow:0 4px 0 #b9822a;transition:opacity .25s}
+#back.on{opacity:1}
+#stage,#reader{outline:0}

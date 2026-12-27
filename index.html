@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>班級書架</title>
+<meta name="claude:search" content="An illustrated class library bookshelf. Five thin booklets stand face-out on wooden ledges; touch one and it lifts off, comes to hand and opens. One story, The Open Window, can be read as a bilingual Chinese and English page-turning picture book with paper-cut pictures and read-aloud; the other four show a cover and a teaser line. Each cover has its own art style. Warm sunlit reading room with a yellow duck and a purple otter.">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=IM+Fell+English:ital@0;1&family=LXGW+WenKai+TC:wght@400;700&family=Metamorphous&family=Playpen+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link href="shelf.css" rel="stylesheet">
+<link href="reader.css" rel="stylesheet">
+</head>
+<body data-lang="both">
+
+<main id="room">
+  <img class="wall" src="img/room.webp" alt="">
+
+  <header>
+    <h1>A Library, <br>Not Another Assignment.</h1>
+    <p>隨便摸一本，它會自己跑出來。</p>
+  </header>
+
+  <div class="case">
+    <div class="bay top">
+      <svg class="prop" viewBox="0 0 120 200" aria-hidden="true"><g stroke="#4e7037" stroke-opacity=".4"><path d="M60 130 C20 120 4 90 8 62 C40 70 58 96 60 130Z" fill="#7fa553"/><path d="M60 130 C100 120 116 92 112 60 C80 70 62 96 60 130Z" fill="#93b863"/><path d="M60 130 C30 90 34 50 56 22 C84 52 84 94 60 130Z" fill="#6a9147"/></g><path d="M26 128 H94 L86 200 H34Z" fill="#e9ddc4"/><path d="M22 122 H98 V138 H22Z" fill="#f8eeda"/><path d="M72 138 H93 L86 200 H68Z" fill="#cdbd9e"/></svg>
+      <div class="ledge" id="ledge0" role="group" aria-label="上層"></div>
+      <svg class="prop" viewBox="0 0 120 200" aria-hidden="true"><path d="M8 176 H112 V200 H8Z" fill="#b65a40"/><path d="M16 154 H104 V176 H16Z" fill="#e3b04f"/><circle cx="60" cy="104" r="50" fill="#8a552d"/><circle cx="60" cy="104" r="41" fill="#fdf3dc"/><path d="M60 104 V76 M60 104 L82 114" stroke="#4a2c18" stroke-width="6" stroke-linecap="round"/><path d="M60 67 v7 M60 134 v7 M23 104 h7 M90 104 h7" stroke="#b58a56" stroke-width="4"/></svg>
+    </div>
+    <div class="board"></div>
+    <div class="bay mid"><div class="ledge" id="ledge1" role="group" aria-label="下層"></div></div>
+    <div class="board"></div>
+    <div class="bay low">
+      <svg class="lights" viewBox="0 0 390 44" aria-hidden="true"><defs><radialGradient id="lit"><stop offset="0" stop-color="#fff6c8"/><stop offset=".25" stop-color="#ffd977" stop-opacity=".75"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs><path d="M0 2 Q49 30 98 6 Q146 32 195 8 Q244 32 292 6 Q341 30 390 2" fill="none" stroke="#2c1609" stroke-width="1.6"/><g id="bulbs"></g></svg>
+      <img class="pals" src="img/pals.webp" alt="紫色水獺趴在書上睡覺，旁邊坐著黃色小鴨">
+    </div>
+    <div class="board"></div>
+    <div class="sun"></div>
+  </div>
+</main>
+
+<div id="stage" tabindex="-1" hidden><div id="scrim"></div><div id="hand"></div><button id="back">放回書架</button></div>
+
+<section id="reader" tabindex="-1" hidden aria-label="閱讀">
+  <header>
+    <button id="shut">← 放回書架</button>
+    <div class="lang" role="group" aria-label="語言">
+      <button id="l-both" data-l="both" aria-pressed="true">對照</button><button id="l-zh" data-l="zh" aria-pressed="false">中文</button><button id="l-en" data-l="en" aria-pressed="false">English</button>
+    </div>
+  </header>
+  <div id="desk"><div class="book" id="book"></div><p id="status" role="status"></p></div>
+  <nav>
+    <button id="prev">← 上一頁</button>
+    <div class="mid"><button id="say" aria-pressed="false">念英文</button><span id="count" aria-live="polite">封面</span></div>
+    <button id="next">下一頁 →</button>
+  </nav>
+</section>
+
+<script src="books.js"></script>
+<script src="books/open-window.js"></script>
+<script src="reader.js"></script>
+<script src="shelf.js"></script>
+</body>
+</html>

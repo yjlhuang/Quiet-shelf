@@ -1,0 +1,134 @@
+/* 閱讀器：Reader.load(id) 換書、Reader.stop() 收聲音。翻頁和朗讀的寫法來自小書 demo。 */
+const $=id=>document.getElementById(id);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const Reader=(()=>{
+const book=$('book'),prev=$('prev'),next=$('next'),count=$('count'),status=$('status');
+let pages=[],fx,at=0,turn=null,raf=0,id=null;
+
+function load(bookId,start=0){
+  id=bookId;const b=PAGES[id];
+  
+  book.innerHTML=b.pages.map(p=>`<article class="page${p.cover?' cover':''}"><div class="art"><img src="${p.img}" alt="${p.alt}" draggable="false"></div><div class="text">${p.zh?`<h2><span class="zh">${p.zh}</span><span class="en">${p.en}</span></h2>`:''}${p.text?`<p class="zh">${p.text[0]}</p><p class="en">${p.text[1]}</p>`:''}${p.cover?'<p class="hint">點右邊往後翻，點左邊往前翻</p>':''}${p.credit?`<div class="credit">${p.credit}</div>`:''}</div></article>`).join('')+'<svg id="fx" aria-hidden="true"></svg>';
+  pages=[...book.querySelectorAll('.page')];fx=$('fx');turn=null;down=null;
+  status.textContent='';
+  show(Math.min(start,pages.length-1));
+}
+/* 一頁一面，絕不捲動：先用舒服的字級，圖片吃掉剩下的高度；真的放不下才把整本的字一起縮小一點 */
+function fit(){
+  if(!pages.length||$('reader').hidden)return;
+  const H=book.clientHeight,side=getComputedStyle(pages[0]).flexDirection==='row',texts=pages.map(p=>p.querySelector('.text'));
+  const most=()=>Math.max(...texts.map(t=>t.scrollHeight));
+  let fs=document.body.dataset.lang==='both'?1.06:1.22;
+  if(innerWidth>720&&innerHeight>720)fs*=1.2;
+  for(;fs>.66;fs-=.04){book.style.setProperty('--fs',fs.toFixed(2));if(most()<=(side?H:H*.66))break;}
+}
+
+function label(){prev.disabled=at===0;next.disabled=at===pages.length-1;count.textContent=at?at+' / '+(pages.length-1):'封面';}
+function show(i){pages.forEach((p,n)=>{p.classList.toggle('on',n===i);p.style.clipPath=p.style.zIndex='';});at=i;fx.innerHTML='';label();}
+
+/* 紙張摺頁：角落 C 被拉到 P，摺線是 CP 的垂直平分線 */
+function half(poly,f){const out=[];poly.forEach((a,i)=>{const b=poly[(i+1)%poly.length],da=f(a),db=f(b);
+  if(da<=0)out.push(a);if(da*db<0){const k=da/(da-db);out.push([a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]);}});return out;}
+const pts=a=>a.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
+function limit(p,s,r){const dx=p[0]-s[0],dy=p[1]-s[1],d=Math.hypot(dx,dy);return d>r?[s[0]+dx*r/d,s[1]+dy*r/d]:p;}
+function draw(){
+  const {top,W,H,cy}=turn;let P=limit(limit(turn.P,[0,cy],W),[0,H-cy],Math.hypot(W,H));
+  const C=[W,cy],len=Math.hypot(C[0]-P[0],C[1]-P[1]);
+  if(len<1){top.style.clipPath='';fx.innerHTML='';return;}
+  const n=[(C[0]-P[0])/len,(C[1]-P[1])/len],M=[(C[0]+P[0])/2,(C[1]+P[1])/2];
+  const d=q=>(q[0]-M[0])*n[0]+(q[1]-M[1])*n[1],rect=[[0,0],[W,0],[W,H],[0,H]];
+  const keep=half(rect,d),gone=half(rect,q=>-d(q)),flap=gone.map(q=>{const k=2*d(q);return[q[0]-k*n[0],q[1]-k*n[1]];});
+  top.style.clipPath=keep.length?'polygon('+keep.map(q=>q[0]+'px '+q[1]+'px').join(',')+')':'polygon(0 0,0 0,0 0)';
+  const prog=(W-P[0])/(2*W),fade=prog>.72?Math.max(0,1-(prog-.72)/.28):1;
+  const sw=Math.min(90,len/4),g=(id,x,y,stops)=>`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${M[0]}" y1="${M[1]}" x2="${x}" y2="${y}">${stops}</linearGradient>`;
+  const stop=(o,c,a=1)=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`;
+  fx.innerHTML='<defs>'+g('under',M[0]+n[0]*sw,M[1]+n[1]*sw,stop(0,'#000',.42)+stop(1,'#000',0))
+    +g('curl',M[0]-n[0]*len/2,M[1]-n[1]*len/2,stop(0,'#a9ab9f')+stop(.07,'#d3d5c9')+stop(.2,'#f4f5ec')+stop(.5,'#dfe1d5')+stop(1,'#c9cbbe'))+'</defs>'
+    +`<g opacity="${fade}"><polygon points="${pts(gone)}" fill="url(#under)"/><polygon points="${pts(flap)}" fill="url(#curl)" stroke="#fff" stroke-opacity=".5" style="filter:drop-shadow(0 2px 14px rgba(0,0,0,.45))"/></g>`;
+}
+function begin(dir,cornerY){
+  const to=at+dir;if(to<0||to>=pages.length)return false;
+  const top=pages[dir>0?at:to],under=pages[dir>0?to:at];
+  under.classList.add('on');top.classList.add('on');under.style.zIndex=2;top.style.zIndex=3;
+  const W=book.clientWidth,H=book.clientHeight,cy=cornerY<H/2?0:H;
+  turn={dir,to,top,under,W,H,cy,P:[dir>0?W:-W,cy]};draw();return true;
+}
+function settle(commit){
+  const {dir,W,cy,to,H}=turn,from=turn.P.slice();
+  const goal=[(dir>0)===commit?-W:W,cy],dist=Math.abs(goal[0]-from[0])/(2*W);
+  const dur=still?0:250+550*dist,t0=performance.now(),lift=(cy?-1:1)*Math.min(H*.2,W*.22)*dist;
+  if(commit){if(listening)read(to);else hush();}
+  const step=now=>{
+    const k=dur?Math.max(0,Math.min(1,(now-t0)/dur)):1,e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+    turn.P=[from[0]+(goal[0]-from[0])*e,from[1]+(goal[1]-from[1])*e+Math.sin(Math.PI*e)*lift];
+    if(k<1){draw();raf=requestAnimationFrame(step);}else{turn=null;show(commit?to:to-dir);}
+  };
+  raf=requestAnimationFrame(step);
+}
+function go(dir,cornerY=1e9){if(!turn&&begin(dir,cornerY))settle(true);}
+prev.onclick=()=>go(-1);next.onclick=()=>go(1);
+addEventListener('keydown',e=>{if($('reader').hidden)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+
+/* 點左右半頁，或拖著翻 */
+let down=null;
+const local=e=>{const r=book.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
+book.addEventListener('pointerdown',e=>{if(turn||e.button)return;down={p:local(e),id:e.pointerId,drag:false};book.setPointerCapture(e.pointerId);});
+book.addEventListener('pointermove',e=>{
+  if(!down||e.pointerId!==down.id)return;
+  const q=local(e),dx=q[0]-down.p[0],dy=q[1]-down.p[1];
+  if(!down.drag){
+    if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;
+    if(!begin(dx<0?1:-1,down.p[1])){down=null;return;}down.drag=true;
+  }
+  turn.P=[(turn.dir>0?turn.W:-turn.W)+dx*2,turn.cy+dy];down.dx=dx;draw();
+});
+book.addEventListener('pointerup',e=>{
+  if(!down||e.pointerId!==down.id)return;
+  const q=local(e),d=down;down=null;
+  if(d.drag)settle((turn.dir>0?-d.dx:d.dx)>60);
+  else if(Math.hypot(q[0]-d.p[0],q[1]-d.p[1])<10)go(q[0]<book.clientWidth/2?-1:1,q[1]);
+});
+book.addEventListener('pointercancel',()=>{if(down&&down.drag)settle(false);down=null;});
+let width=innerWidth;
+addEventListener('resize',()=>{const same=innerWidth===width;width=innerWidth;if(turn&&(!same||turn.H!==book.clientHeight)){cancelAnimationFrame(raf);turn=null;down=null;show(at);}fit();});
+
+/* 朗讀英文：按一次之後，翻到哪頁念到哪頁，按停止才結束 */
+let tts=null,listening=false,speaking=false,run=0;
+const synth=window.speechSynthesis;
+function mark(el){book.querySelectorAll('.reading').forEach(x=>x.classList.remove('reading'));if(el)el.classList.add('reading');}
+function ui(){const b=$('say');b.setAttribute('aria-pressed',speaking);b.textContent=speaking?'停止':'念英文';}
+function quiet(){speaking=false;mark();ui();}
+function hush(){run++;if(!speaking)return;if(tts)tts.stop().catch(()=>{});if(synth)synth.cancel();quiet();}
+function read(i){
+  const els=[...pages[i].querySelectorAll('p.en')],me=++run;status.textContent='';if(!els.length){quiet();return;}speaking=true;mark();ui();
+  const done=()=>{if(me===run)quiet();};
+  const fail=msg=>{if(me===run){listening=false;quiet();status.textContent=msg;}};
+  if(tts){
+    const off=tts.onLine(({line})=>{if(me===run)mark(els[line]);});
+    tts.speak(els.map(p=>({text:p.textContent.trim(),language:'en'})),{rate:.9})
+      .then(done)
+      .catch(err=>{if(err&&err.code==='stopped'){if(me===run){listening=false;quiet();}}else fail(err&&err.code==='not_granted'?'朗讀在權限設定裡被關掉了。':'朗讀沒有成功，請再按一次。');})
+      .finally(off);
+  }else if(synth){
+    synth.cancel();
+    const vs=synth.getVoices(),norm=v=>v.lang.replace('_','-');
+    const voice=vs.find(v=>norm(v)==='en-GB')||vs.find(v=>norm(v).startsWith('en'));
+    els.forEach((p,n)=>{const u=new SpeechSynthesisUtterance(p.textContent.trim());u.lang='en-GB';if(voice)u.voice=voice;u.rate=.9;
+      u.onstart=()=>{if(me===run)mark(p);};u.onend=()=>{if(n===els.length-1)done();};
+      u.onerror=()=>fail('這台裝置念不出來，換個瀏覽器試試。');synth.speak(u);});
+  }else fail('這個瀏覽器不支援朗讀。');
+}
+$('say').onclick=()=>{
+  if(speaking){listening=false;hush();return;}
+  listening=true;if(document.body.dataset.lang==='zh')lang('both');
+  read(turn?turn.to:at);
+};
+window.claude?.use?.('tts').then(t=>{tts=t;}).catch(()=>{});
+
+function lang(l){document.body.dataset.lang=l;fit();document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));try{localStorage.setItem('lang',l)}catch(e){}}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{if(b.dataset.l==='zh'){listening=false;hush();}lang(b.dataset.l);});
+try{const l=localStorage.getItem('lang');if(['both','zh','en'].includes(l))lang(l)}catch(e){}
+
+document.fonts?.addEventListener?.('loadingdone',fit);
+return{load,fit,stop(){listening=false;hush();cancelAnimationFrame(raf);turn=null;down=null;},state:()=>({id,at})};
+})();
