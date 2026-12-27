@@ -76,7 +76,7 @@
 | 奶奶 | Emma `bf_emma`，音高 0.94 |
 | 表哥 | Michael `am_michael` |
 
-- 《猴爪》也是廣播劇（角色一樣寫在 `cast`）：旁白 Heart、爸爸 George、媽媽 Emma、兒子 Fable（音高 1.04）、莫里斯 Lewis（音高 0.95）、公司的人 Daniel。後三個等老師聽過。
+- 《猴爪》也是廣播劇（角色一樣寫在 `cast`）：旁白 Heart、爸爸 George、媽媽 Emma、兒子 Fable（音高 1.04）、莫里斯 Lewis（音高 0.95）、公司的人 Daniel。
 - 太短的句子單獨念，開頭會多一個含糊的音（says Morris 變成 it says Morris）。`voice/make.py` 會先墊一個字再剪掉，不要拿掉。
 - 金額、縮寫、特殊符號要聽過。`$250` 原本會念成「dollar two hundred fifty」，`voice/make.py` 的 `spoken()` 已經處理，遇到新的就加在那裡。
 - 語音模型約 330 MB，不在 repo 裡，第一次跑會自己下載到 `voice/model/`。
