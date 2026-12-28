@@ -1,0 +1,214 @@
+{
+  "id": "clause-five",
+  "title": { "zh": "合約第五條", "en": "Clause Five" },
+  "book": "books/clause-five.json",
+  "start": "img/clause-five/0.webp",
+  "scenes": [
+    {
+      "id": "regular",
+      "image": "img/clause-five/0.webp",
+      "alt": "合約第五條封面",
+      "lines": [
+        { "id": "regular-1", "en": "You are Claire. You work at a small café, and you love teasing one customer.", "zh": "你是克萊兒，在一間小咖啡店上班。有個客人，你最愛逗他。" },
+        { "id": "regular-2", "view": [1.3, -8, -8], "en": "Julian Vance was a Tuesday [[regular|regular]]. Same black coffee. Same icy face.", "zh": "朱利安·范斯，每週二必來的常客。一樣的黑咖啡，一樣的冰塊臉。" }
+      ]
+    },
+    {
+      "id": "latte",
+      "image": "img/clause-five/1.webp",
+      "alt": "雨天的咖啡廳門口，克萊兒把整杯冰拿鐵潑在朱利安的西裝上",
+      "lines": [
+        { "id": "latte-1", "fx": "shake", "en": "Then, one rainy morning, Claire tripped. Her iced latte landed all over his very expensive suit.", "zh": "直到一個下雨的早上，克萊兒絆了一跤，一整杯冰拿鐵潑上他超貴的西裝。" }
+      ]
+    },
+    {
+      "id": "smirk",
+      "image": "img/clause-five/2.webp",
+      "alt": "朱利安拿白手帕擦著咖啡漬，露出冷笑，克萊兒在一旁驚慌失措",
+      "lines": [
+        { "id": "smirk-1", "en": "He did not yell. He calmly wiped his suit and gave her an [[arrogant|arrogant]] [[smirk|smirk]].", "zh": "他沒發火，只是慢慢擦著西裝，丟給她一抹欠揍的冷笑。" },
+        { "id": "smirk-2", "who": "julian", "view": [1.08, 0, 0], "en": "Relax. I don’t want your money. You couldn’t afford the dry cleaning anyway.", "zh": "別緊張，我不要你的錢。反正乾洗費你也賠不起。" }
+      ]
+    },
+    {
+      "id": "agreement",
+      "image": "img/clause-five/3.webp",
+      "alt": "朱利安推著眼鏡，鏡片閃過白光，把合約推過櫃檯",
+      "lines": [
+        { "id": "agreement-1", "fx": "glint", "glint": [48, 21.7], "view": [1.04, 0, 0], "en": "With a blinding glint on his glasses, he slid a crisp white [[contract|contract]] across the counter.", "zh": "鏡片閃過一道刺眼的白光，他把一份雪白的合約推過櫃檯。" },
+        { "id": "agreement-2", "who": "julian", "en": "Friday’s party. Pretend to be my fiancée. One evening, zero feelings, and we’re even.", "zh": "這週五晚宴，假扮我的未婚妻。一晚、零感情，帳一筆勾銷。" }
+      ]
+    },
+    {
+      "id": "clause",
+      "image": "img/clause-five/4.webp",
+      "alt": "朱利安得意指著合約第五條，克萊兒握著筆一臉眼神死",
+      "lines": [
+        { "id": "clause-1", "en": "Claire’s eyes stopped at the last line.", "zh": "克萊兒的目光停在最後一行。" },
+        { "id": "clause-2", "who": "julian", "view": [1.25, -4, -30], "en": "[[Clause|clause]] Five: Party B shall not laugh at Party A.", "zh": "第五條：乙方不得嘲笑甲方。" },
+        {
+          "choice": "sign",
+          "place": "簽合約",
+          "options": [
+            {
+              "id": "smile", "drop": 15,
+              "en": "What if I just smile really, really hard?", "zh": "那我只是非常用力地微笑呢？",
+              "reply": { "fx": "shake", "en": "That counts as a [[violation|violation]].", "zh": "那也算違約。" },
+              "clause": { "en": "Party B must laugh at Party A at least once a day.", "zh": "乙方每天至少要嘲笑甲方一次。" }
+            },
+            {
+              "id": "overtime", "drop": 10,
+              "en": "Fine, but [[overtime|overtime]] pays double.", "zh": "行，但加班費要算雙倍。",
+              "reply": { "fx": "shake", "en": "[[Negotiating|negotiate]] with a CEO? Bold.", "zh": "跟總裁談條件？膽子不小。" },
+              "clause": { "en": "Overtime is paid in iced lattes. Double.", "zh": "加班費用冰拿鐵付，而且雙倍。" }
+            },
+            {
+              "id": "glare", "drop": 20,
+              "en": "Only if you stop doing that dramatic [[glare|glare]].", "zh": "除非你先別再擺那張中二臭臉。",
+              "reply": { "fx": "glint", "glint": [40, 25.5], "en": "Sign at the bottom, Claire.", "zh": "在最下面簽名，克萊兒。" },
+              "clause": { "en": "Party A gets one dramatic glare per day. No more.", "zh": "甲方每天最多擺一次臭臉。" }
+            }
+          ]
+        },
+        { "id": "clause-3", "en": "He was completely ridiculous. Still, remembering the price of that suit, she signed.", "zh": "這有錢人腦子絕對有洞。但想到那件西裝的價錢，她還是簽了。" }
+      ]
+    },
+    {
+      "id": "boutique",
+      "image": "img/clause-five/5.webp",
+      "alt": "精品店裡，朱利安替穿星空藍禮服的克萊兒扣上項鍊，克萊兒面無表情",
+      "lines": [
+        { "id": "boutique-1", "en": "On Friday, he rented the whole boutique and leaned in close to fasten her necklace.", "zh": "週五，他包下整間精品店，俯身替她扣上項鍊。" },
+        { "id": "boutique-2", "who": "julian", "en": "Don’t move. You’re [[trembling|tremble]].", "zh": "別動，你在發抖。" },
+        { "id": "boutique-3", "who": "claire", "en": "You set the AC to sixteen degrees, Julian.", "zh": "因為你冷氣開十六度，朱利安。" }
+      ]
+    },
+    {
+      "id": "fire",
+      "image": "img/clause-five/6.webp",
+      "alt": "朱利安單手撐在鏡框旁把克萊兒困住，背景滿是金色閃光",
+      "lines": [
+        { "id": "fire-1", "en": "His eyes darkened. He put one hand against the mirror, trapping her in a shower of dramatic lighting.", "zh": "他眼神一暗，單手撐在鏡框旁把她困住，連燈光都很有戲。" },
+        { "id": "fire-2", "who": "julian", "view": [1.06, 0, 0], "en": "Careful, Claire. You are playing with fire.", "zh": "小心點，克萊兒。你在玩火。" },
+        {
+          "choice": "fire",
+          "place": "試衣間",
+          "options": [
+            {
+              "id": "mirror", "drop": 25,
+              "en": "Did you practice that line in the mirror?", "zh": "你這句對著鏡子練過吧？",
+              "reply": { "fx": "shake", "en": "…Keep your voice down.", "zh": "……小聲點。" },
+              "clause": { "en": "Party A may practice in the mirror. Party B may not watch.", "zh": "甲方可以對著鏡子練台詞，乙方不准偷看。" }
+            },
+            {
+              "id": "heat", "drop": 20,
+              "en": "Great, because it’s sixteen degrees in here. I need the heat.", "zh": "太好了，這裡才十六度，我剛好需要取暖。",
+              "reply": { "fx": "glint", "glint": [60, 32], "en": "Fine. Eighteen degrees. Don’t [[push your luck|luck]].", "zh": "行，十八度。別得寸進尺。" },
+              "clause": { "en": "The AC stays at twenty-five degrees. Forever.", "zh": "冷氣永遠開二十五度。" }
+            },
+            {
+              "id": "marshmallow", "drop": 35,
+              "en": "Good. I brought [[marshmallows|marshmallow]].", "zh": "讚喔，我帶了棉花糖來烤。",
+              "reply": { "fx": "freeze", "en": "…You are impossible.", "zh": "……真拿你沒辦法。" },
+              "clause": { "en": "Party B may bring marshmallows.", "zh": "乙方可以帶棉花糖。" }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "banquet",
+      "image": "img/clause-five/7.webp",
+      "alt": "舞廳水晶燈下，表哥與女伴拿著香檳杯嘲笑克萊兒",
+      "lines": [
+        { "id": "banquet-1", "en": "That night, at the grand [[banquet|banquet]], Julian’s cousin looked Claire up and down.", "zh": "當晚的宴會上，朱利安的表哥把克萊兒從頭打量到腳。" },
+        { "id": "banquet-2", "who": "cousin", "en": "Since when does Julian find his fiancées in a corner café?", "zh": "朱利安什麼時候開始從咖啡店找未婚妻了？" },
+        {
+          "choice": "cousin",
+          "place": "晚宴",
+          "options": [
+            {
+              "id": "warm", "drop": 10,
+              "en": "Since he learned that coffee is warmer than his family.", "zh": "從他發現咖啡比家人還有溫度開始。",
+              "reply": { "who": "cousin", "fx": "shake", "en": "…Is she always like this?", "zh": "……她平常都這樣嗎？" },
+              "clause": { "en": "Party A’s cousin may not speak before his first coffee.", "zh": "甲方的表哥，喝完第一杯咖啡前不准講話。" }
+            },
+            {
+              "id": "spill", "drop": 15,
+              "en": "Careful. I spill coffee on men in expensive suits.", "zh": "小心喔，我專門把咖啡潑在穿名牌西裝的人身上。",
+              "reply": { "who": "cousin", "fx": "hop", "en": "…I’ll go stand over there.", "zh": "……我去那邊站好了。" },
+              "clause": { "en": "Party B may carry an iced latte at all times. For safety.", "zh": "乙方可以隨身攜帶冰拿鐵，防身用。" }
+            },
+            {
+              "id": "manners", "drop": 10,
+              "en": "We also deliver. Would you like some [[manners|manners]] with that?", "zh": "我們也有外送喔。要不要順便加點禮貌？",
+              "reply": { "fx": "glint", "glint": [54, 26], "image": "img/clause-five/8.webp", "en": "He can’t afford them.", "zh": "他買不起。" },
+              "clause": { "en": "Good manners are free. Cousins pay full price.", "zh": "禮貌免費，表哥要付原價。" }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cue",
+      "image": "img/clause-five/8.webp",
+      "alt": "朱利安站在克萊兒身後穩穩護住她的腰，克萊兒微微臉紅",
+      "lines": [
+        { "id": "cue-1", "en": "Julian stood behind her, his warm hand steady on her waist. He was trying very hard not to laugh.", "zh": "朱利安站在她身後，掌心穩穩護住她的腰，拚命忍著不笑。" },
+        { "id": "cue-2", "view": [1.08, 0, 0], "en": "Then three icy sentences sent his cousin away. For one second, Claire’s heart skipped a beat.", "zh": "接著他冷冷三句話，就把表哥打發走。那一秒，克萊兒的心跳漏了一拍。" }
+      ]
+    },
+    {
+      "id": "tea",
+      "image": "img/clause-five/9.webp",
+      "alt": "月光陽台上，朱利安的祖母笑著遞給克萊兒一杯熱茶",
+      "lines": [
+        { "id": "tea-1", "en": "Later, Claire slipped out to the balcony. Julian’s grandma handed her a warm cup of tea.", "zh": "後來克萊兒溜到陽台透氣，朱利安的祖母遞來一杯熱茶。" },
+        { "id": "tea-2", "who": "grandma", "en": "Don’t feel bad about the suit, dear. It was on sale. I only told him [[charcoal|charcoal]] looked nice on him.", "zh": "別為那件西裝內疚，那是特價品。我只說過他穿炭灰色好看，他就買了。" }
+      ]
+    },
+    {
+      "id": "date",
+      "image": "img/clause-five/10.webp",
+      "alt": "克萊兒展開合約，盯著角落的日期一臉震驚，祖母在後面偷笑",
+      "lines": [
+        { "id": "date-1", "who": "grandma", "en": "He goes to your café because he loves trading jokes with you. Now check the date on that paper.", "zh": "他每個禮拜去你店裡，其實只是喜歡聽你吐槽他。看看那份合約的日期吧。" },
+        { "id": "date-2", "view": [1.06, 0, 0], "en": "Claire unfolded it and gasped. He had [[drafted|draft]] the contract three weeks ago—and spent twenty-one days too shy to ask her out.", "zh": "克萊兒打開一看，倒抽一口氣。合約三個禮拜前就寫好了，他只是害羞了二十一天，不敢約她！" }
+      ]
+    },
+    {
+      "id": "meltdown",
+      "image": "img/clause-five/11.webp",
+      "alt": "朱利安推開陽台門撞見克萊兒舉著合約，整張臉漲紅",
+      "lines": [
+        { "id": "meltdown-1", "fx": "hop", "break": true, "en": "Julian stepped outside and froze. His cool [[composure|composure]] shattered, and his face turned bright red.", "zh": "朱利安推開門，當場僵住。他的高冷碎了一地，整張臉漲得通紅。" },
+        { "id": "meltdown-2", "who": "julian", "en": "Clause Five! You are strictly [[forbidden|forbidden]] to laugh at me!", "zh": "第五條！條款明文禁止你嘲笑我！" }
+      ]
+    },
+    {
+      "id": "renewal",
+      "image": "img/clause-five/12.webp",
+      "alt": "星空與花瓣飛舞的陽台上，克萊兒笑著把合約貼回朱利安胸口，朱利安紅著臉微笑",
+      "lines": [
+        { "id": "renewal-1", "en": "Claire grinned and pressed the folded contract back against his chest.", "zh": "克萊兒笑著把合約貼回他胸口。" },
+        { "id": "renewal-2", "who": "claire", "en": "Then I’d like to [[renew|renew]] it. No fake dates this time—and I get to laugh whenever I want.", "zh": "那我要續約。這次不用假扮，而且我隨時都能笑你。" },
+        { "id": "renewal-3", "en": "He pulled a second contract from his jacket, already signed. Same date: three weeks ago.", "zh": "他從西裝內袋抽出第二份合約，早就簽好名了。日期一樣是三個禮拜前。" },
+        { "id": "renewal-4", "en": "Then he took out a pen and changed a few lines.", "zh": "接著他拿出筆，當場改了幾條。" },
+        { "id": "renewal-5", "who": "julian", "en": "Clause Five: deleted.", "zh": "第五條：刪除。" },
+        { "clause": "fire", "number": { "en": "Clause Six", "zh": "第六條" }, "who": "julian" },
+        { "clause": "sign", "number": { "en": "Clause Seven", "zh": "第七條" }, "who": "julian" },
+        { "clause": "cousin", "number": { "en": "Clause Eight", "zh": "第八條" }, "who": "julian" }
+      ]
+    }
+  ],
+  "glossary": {
+    "manners": { "word": "manners", "pos": "n.", "zh": "禮貌", "example": "It is good manners to say thank you." },
+    "charcoal": { "word": "charcoal", "pos": "n.", "zh": "炭灰色；木炭", "example": "He wore a charcoal coat." },
+    "violation": { "word": "violation", "pos": "n.", "zh": "違反（規定、合約）", "example": "Parking here is a violation of the rules." },
+    "overtime": { "word": "overtime", "pos": "n.", "zh": "加班；加班費", "example": "She worked overtime to finish the project." },
+    "negotiate": { "word": "negotiate", "pos": "v.", "zh": "談條件、協商", "example": "I tried to negotiate a later bedtime." },
+    "glare": { "word": "glare", "pos": "n.", "zh": "瞪人的眼神", "example": "The teacher gave him a cold glare." },
+    "luck": { "word": "push your luck", "pos": "phr.", "zh": "得寸進尺", "example": "You got one free cookie. Don’t push your luck." },
+    "marshmallow": { "word": "marshmallow", "pos": "n.", "zh": "棉花糖（可以拿來烤的那種）", "example": "We toasted marshmallows over the fire." }
+  }
+}

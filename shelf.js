@@ -98,6 +98,9 @@ const restore=d=>{
   scrim.style.background='#151a29f2';scrim.style.opacity=1;stage.hidden=false;hand.replaceChildren(el);slots[n].classList.add('out');room.inert=true;
   reader.hidden=false;Reader.load(b,d.at);Reader.fit();
 };
+/* 網址加 ?book=書的id 直接翻開那本，AVG 版的「看小說版」會用到。翻開後把網址改回來，重新整理才會回到書架 */
+const want=new URLSearchParams(location.search).get('book');
+if(want){history.replaceState(null,'',location.pathname);restore({id:want,at:0});}
 window.claude?.hot?.snapshot?.(()=>reader.hidden?{}:Reader.state());
 window.claude?.hot?.ready?window.claude.hot.ready(restore):restore(window.claude?.hot?.data);
 }).catch(e=>{

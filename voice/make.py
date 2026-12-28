@@ -37,6 +37,8 @@ def plain(text):
 
 
 def spoken(text):
+    # 不改的話，Party A 後面有字時，A 會念成冠詞的「ㄜ」
+    text = re.sub(r"\bParty A\b", "Party eigh", text)
     # Mr. 的句點會被當成句子結束，念到一半停住
     text = re.sub(r"\bMrs\.", "Missus", re.sub(r"\bMr\.", "Mister", text))
     # 不改的話，$250 會念成 dollar two hundred fifty
@@ -181,4 +183,5 @@ def main(book, voice="af_heart", speed=0.8):
     file.write_text(text + "\n", "utf-8")
 
 
-main(*sys.argv[1:])
+if __name__ == "__main__":
+    main(*sys.argv[1:])

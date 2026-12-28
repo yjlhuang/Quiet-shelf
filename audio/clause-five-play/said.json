@@ -1,0 +1,357 @@
+{
+  "regular-1": [
+    {
+      "voice": "af_heart"
+    },
+    "You are Claire. You work at a small café, and you love teasing one customer."
+  ],
+  "regular-2": [
+    {
+      "voice": "af_heart"
+    },
+    "Julian Vance was a Tuesday regular. Same black coffee. Same icy face."
+  ],
+  "latte-1": [
+    {
+      "voice": "af_heart"
+    },
+    "Then, one rainy morning, Claire tripped. Her iced latte landed all over his very expensive suit."
+  ],
+  "smirk-1": [
+    {
+      "voice": "af_heart"
+    },
+    "He did not yell. He calmly wiped his suit and gave her an arrogant smirk."
+  ],
+  "smirk-2": [
+    {
+      "voice": "bm_george"
+    },
+    "Relax. I don’t want your money. You couldn’t afford the dry cleaning anyway."
+  ],
+  "agreement-1": [
+    {
+      "voice": "af_heart"
+    },
+    "With a blinding glint on his glasses, he slid a crisp white contract across the counter."
+  ],
+  "agreement-2": [
+    {
+      "voice": "bm_george"
+    },
+    "Friday’s party. Pretend to be my fiancée. One evening, zero feelings, and we’re even."
+  ],
+  "clause-1": [
+    {
+      "voice": "af_heart"
+    },
+    "Claire’s eyes stopped at the last line."
+  ],
+  "clause-2": [
+    {
+      "voice": "bm_george"
+    },
+    "Clause Five: Party B shall not laugh at Party A."
+  ],
+  "smile": [
+    {
+      "voice": "af_bella",
+      "pitch": 1.08
+    },
+    "What if I just smile really, really hard?"
+  ],
+  "smile-reply": [
+    {
+      "voice": "bm_george"
+    },
+    "That counts as a violation."
+  ],
+  "smile-clause": [
+    {
+      "voice": "bm_george"
+    },
+    "Clause Seven: Party B must laugh at Party A at least once a day."
+  ],
+  "overtime": [
+    {
+      "voice": "af_bella",
+      "pitch": 1.08
+    },
+    "Fine, but overtime pays double."
+  ],
+  "overtime-reply": [
+    {
+      "voice": "bm_george"
+    },
+    "Negotiating with a CEO? Bold."
+  ],
+  "overtime-clause": [
+    {
+      "voice": "bm_george"
+    },
+    "Clause Seven: Overtime is paid in iced lattes. Double."
+  ],
+  "glare": [
+    {
+      "voice": "af_bella",
+      "pitch": 1.08
+    },
+    "Only if you stop doing that dramatic glare."
+  ],
+  "glare-reply": [
+    {
+      "voice": "bm_george"
+    },
+    "Sign at the bottom, Claire."
+  ],
+  "glare-clause": [
+    {
+      "voice": "bm_george"
+    },
+    "Clause Seven: Party A gets one dramatic glare per day. No more."
+  ],
+  "clause-3": [
+    {
+      "voice": "af_heart"
+    },
+    "He was completely ridiculous. Still, remembering the price of that suit, she signed."
+  ],
+  "boutique-1": [
+    {
+      "voice": "af_heart"
+    },
+    "On Friday, he rented the whole boutique and leaned in close to fasten her necklace."
+  ],
+  "boutique-2": [
+    {
+      "voice": "bm_george"
+    },
+    "Don’t move. You’re trembling."
+  ],
+  "boutique-3": [
+    {
+      "voice": "af_bella",
+      "pitch": 1.08
+    },
+    "You set the AC to sixteen degrees, Julian."
+  ],
+  "fire-1": [
+    {
+      "voice": "af_heart"
+    },
+    "His eyes darkened. He put one hand against the mirror, trapping her in a shower of dramatic lighting."
+  ],
+  "fire-2": [
+    {
+      "voice": "bm_george"
+    },
+    "Careful, Claire. You are playing with fire."
+  ],
+  "mirror": [
+    {
+      "voice": "af_bella",
+      "pitch": 1.08
+    },
+    "Did you practice that line in the mirror?"
+  ],
+  "mirror-reply": [
+    {
+      "voice": "bm_george"
+    },
+    "Keep your voice down."
+  ],
+  "mirror-clause": [
+    {
+      "voice": "bm_george"
+    },
+    "Clause Six: Party A may practice in the mirror. Party B may not watch."
+  ],
+  "heat": [
+    {
+      "voice": "af_bella",
+      "pitch": 1.08
+    },
+    "Great, because it’s sixteen degrees in here. I need the heat."
+  ],
+  "heat-reply": [
+    {
+      "voice": "bm_george"
+    },
+    "Fine. Eighteen degrees. Don’t push your luck."
+  ],
+  "heat-clause": [
+    {
+      "voice": "bm_george"
+    },
+    "Clause Six: The AC stays at twenty-five degrees. Forever."
+  ],
+  "marshmallow": [
+    {
+      "voice": "af_bella",
+      "pitch": 1.08
+    },
+    "Good. I brought marshmallows."
+  ],
+  "marshmallow-reply": [
+    {
+      "voice": "bm_george"
+    },
+    "You are impossible."
+  ],
+  "marshmallow-clause": [
+    {
+      "voice": "bm_george"
+    },
+    "Clause Six: Party B may bring marshmallows."
+  ],
+  "banquet-1": [
+    {
+      "voice": "af_heart"
+    },
+    "That night, at the grand banquet, Julian’s cousin looked Claire up and down."
+  ],
+  "banquet-2": [
+    {
+      "voice": "am_michael"
+    },
+    "Since when does Julian find his fiancées in a corner café?"
+  ],
+  "warm": [
+    {
+      "voice": "af_bella",
+      "pitch": 1.08
+    },
+    "Since he learned that coffee is warmer than his family."
+  ],
+  "warm-reply": [
+    {
+      "voice": "am_michael"
+    },
+    "Is she always like this?"
+  ],
+  "warm-clause": [
+    {
+      "voice": "bm_george"
+    },
+    "Clause Eight: Party A’s cousin may not speak before his first coffee."
+  ],
+  "spill": [
+    {
+      "voice": "af_bella",
+      "pitch": 1.08
+    },
+    "Careful. I spill coffee on men in expensive suits."
+  ],
+  "spill-reply": [
+    {
+      "voice": "am_michael"
+    },
+    "I’ll go stand over there."
+  ],
+  "spill-clause": [
+    {
+      "voice": "bm_george"
+    },
+    "Clause Eight: Party B may carry an iced latte at all times. For safety."
+  ],
+  "manners": [
+    {
+      "voice": "af_bella",
+      "pitch": 1.08
+    },
+    "We also deliver. Would you like some manners with that?"
+  ],
+  "manners-reply": [
+    {
+      "voice": "bm_george"
+    },
+    "He can’t afford them."
+  ],
+  "manners-clause": [
+    {
+      "voice": "bm_george"
+    },
+    "Clause Eight: Good manners are free. Cousins pay full price."
+  ],
+  "cue-1": [
+    {
+      "voice": "af_heart"
+    },
+    "Julian stood behind her, his warm hand steady on her waist. He was trying very hard not to laugh."
+  ],
+  "cue-2": [
+    {
+      "voice": "af_heart"
+    },
+    "Then three icy sentences sent his cousin away. For one second, Claire’s heart skipped a beat."
+  ],
+  "tea-1": [
+    {
+      "voice": "af_heart"
+    },
+    "Later, Claire slipped out to the balcony. Julian’s grandma handed her a warm cup of tea."
+  ],
+  "tea-2": [
+    {
+      "voice": "bf_emma",
+      "pitch": 0.94
+    },
+    "Don’t feel bad about the suit, dear. It was on sale. I only told him charcoal looked nice on him."
+  ],
+  "date-1": [
+    {
+      "voice": "bf_emma",
+      "pitch": 0.94
+    },
+    "He goes to your café because he loves trading jokes with you. Now check the date on that paper."
+  ],
+  "date-2": [
+    {
+      "voice": "af_heart"
+    },
+    "Claire unfolded it and gasped. He had drafted the contract three weeks ago—and spent twenty-one days too shy to ask her out."
+  ],
+  "meltdown-1": [
+    {
+      "voice": "af_heart"
+    },
+    "Julian stepped outside and froze. His cool composure shattered, and his face turned bright red."
+  ],
+  "meltdown-2": [
+    {
+      "voice": "bm_george"
+    },
+    "Clause Five! You are strictly forbidden to laugh at me!"
+  ],
+  "renewal-1": [
+    {
+      "voice": "af_heart"
+    },
+    "Claire grinned and pressed the folded contract back against his chest."
+  ],
+  "renewal-2": [
+    {
+      "voice": "af_bella",
+      "pitch": 1.08
+    },
+    "Then I’d like to renew it. No fake dates this time—and I get to laugh whenever I want."
+  ],
+  "renewal-3": [
+    {
+      "voice": "af_heart"
+    },
+    "He pulled a second contract from his jacket, already signed. Same date: three weeks ago."
+  ],
+  "renewal-4": [
+    {
+      "voice": "af_heart"
+    },
+    "Then he took out a pen and changed a few lines."
+  ],
+  "renewal-5": [
+    {
+      "voice": "bm_george"
+    },
+    "Clause Five: deleted."
+  ]
+}

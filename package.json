@@ -5,7 +5,7 @@
   "scripts": {
     "art": "node art/make.js",
     "pages": "node art/paper-make.js",
-    "check": "node check/books.js && node check/fit.js"
+    "check": "node check/books.js && node check/fit.js && node check/play.js"
   },
   "devDependencies": {
     "p5": "2.4.0",

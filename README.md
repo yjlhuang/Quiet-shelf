@@ -31,6 +31,7 @@ a quiet shelf 小書架。
 | 《猴爪》的內頁插圖 | `art/wood.js` 是木刻的做法（刻痕、手指、猴爪），`art/monkeys-paw-scenes.js` 是人物和每一頁。`node art/make.js paw-pages` 全部重畫，加頁碼只畫那幾頁 |
 | 《告密的心》的內頁插圖 | `art/ink.js` 是鋼筆交叉線的做法（自動照明暗補線），`art/tell-tale-scenes.js` 是人物和每一頁。`node art/make.js tell-pages` 全部重畫，加頁碼只畫那幾頁 |
 | 換新以前的插圖 | `img/open-window-v1/`，`compare.html?p=2` 可以新舊比一比 |
+| 《合約第五條》AVG 版 | 網址 `/play.html`，從書的封面或 Aa 進去。台詞、選項、新條款在 `play/clause-five.json`，畫面和動作在 `play.css`、`play.js`，錄音用 `python voice/play.py clause-five`（只重錄有改的句子），檢查用 `node check/play.js` |
 | 書架的樣子和動作 | `shelf.css`、`shelf.js` |
 | 閱讀、翻頁、朗讀 | `reader.css`、`reader.js` |
 
@@ -72,6 +73,7 @@ a quiet shelf 小書架。
 - `audio` 是那一頁的英文錄音，由 `voice/make.py` 自己填。沒有的話，會用手機自己的聲音念。
 - `heading` 可以不寫。
 - 插圖是直式的書，寫 `"portrait": true`，整張圖都會顯示，不裁切。手機上兩邊空的地方墊模糊小圖，先跑 `node art/soft.js 書的id` 做好（圖換了要重跑）。封面圖上已經畫了書名，就在 `style` 寫 `"titled": true`，書架不會再疊一次字。
+- 這本書有 AVG 版，就寫 `"play": "play.html"`，封面會多出「小說版／AVG 版」兩個選擇。沒寫的書照舊。網址加 `?book=書的id` 會直接翻開那本。
 - 想做成廣播劇，加 `cast` 寫每個角色用哪個聲音（`pitch` 大於 1 聲音變高），再到有引號的句子寫 `who`，照順序列出每個引號是誰在講。引號外面都由 `narrator` 念。範例看 `books/clause-five.json`。
 - 最後一頁也可以有 `segments`，結尾金句會跟著一起念，是誰念寫在 `quoteWho`。
 - 難字寫成 `[[畫面上的字|難字表的 id]]`，解釋放在 `glossary`。`word`、`pos`、`zh`、`example` 四格都要填。讀者點字就會跳小卡。
