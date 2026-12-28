@@ -50,7 +50,7 @@ QUOTE = re.compile(r"(“[^”]*”)")
 
 def lines(page, star=False):
     """star=True 會留著斜體的星號，念的時候才知道哪個字要加重。這一頁要念的句子：[(英文, 這句引號裡依序是誰在講)]。最後一頁有劇情的話，結尾金句也一起念。"""
-    out = [(plain(s["en"]) if not star else re.sub(r"\[\[([^|\]]+)\|[^\]]+\]\]", r"\1", s["en"]), s.get("who", [])) for s in page["segments"]]
+    out = [(plain(s["en"]) if not star else re.sub(r"\[\[([^|\]]+)\|[^\]]+\]\]", r"\1", s["en"]), s.get("who", [])) for s in page.get("segments", [])]
     if page.get("type") == "end" and page.get("quote"):
         out.append((page["quote"], page.get("quoteWho", [])))
     return out
@@ -67,6 +67,9 @@ def parts(page):
             role = who.pop(0) if bit[0] == "“" and who else "narrator"
             out.append((role, bit.strip(" “”"), 0.6 if first else 0.35))
             first = False
+    # 整頁都是同一個人在講，就一次念完，比較順
+    if len({role for role, _, _ in out}) == 1 and out[0][0] == "narrator":
+        out = [("narrator", " ".join(words for _, words, _ in out), 0)]
     return out
 
 
@@ -106,6 +109,24 @@ def knocks(rate):
     return out.astype(np.float32)
 
 
+def heartbeat(sound, rate, bpm, beats):
+    """低低的心跳聲墊在朗讀下面，跟 reader.css 裡 pulse 動畫的時間對齊：0.1 秒開始，跳兩下才開始念。"""
+    beat = 60 / bpm
+    start = int(rate * (0.1 + beat * 2))
+    out = np.zeros(max(int(rate * (0.4 + beat * beats)), start + len(sound)))
+    # 60 Hz 手機喇叭放不出來，所以加上 120、180 Hz
+    for n in range(beats):
+        for shift, loud in ((0.1, 1), (0.1 + beat * 0.3, 0.7)):
+            t = np.arange(int(rate * 0.22)) / rate
+            hit = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * d) for f, a, d in ((62, 1, 18), (118, 0.7, 24), (178, 0.35, 34)))
+            hit *= np.minimum(1, t / 0.008)
+            at = int(rate * (n * beat + shift))
+            # 前兩下比較清楚，開始念以後退到後面
+            out[at:at + len(t)] += (hit * loud * (0.16 if n < 2 else 0.085))[:len(out) - at]
+    out[start:start + len(sound)] += sound
+    return out.astype(np.float32)
+
+
 def bend(sound, rate, pitch):
     """聲音變高（大於 1）或變低，速度不變。"""
     if pitch == 1:
@@ -132,7 +153,7 @@ def main(book, voice="af_heart", speed=0.8):
     np.savez(voices, **styles)
     kokoro = Kokoro(str(model), str(voices))
 
-    def read(words, v, lead=False):
+    def read(words, v, lead=False, speed=speed):
         lang = "en-gb" if v[0] == "b" else "en-us"
         text = spoken(plain(words))
         if "*" not in words:
@@ -151,7 +172,7 @@ def main(book, voice="af_heart", speed=0.8):
     def play(page):
         sounds = []
         for role, words, pause in parts(page):
-            sound, rate = read(words, cast[role]["voice"], lead=True)
+            sound, rate = read(words, cast[role]["voice"], lead=True, speed=speed * page.get("pace", 1))
             sound = bend(trim(sound, rate), rate, cast[role].get("pitch", 1))
             sounds += [np.zeros(int(rate * (pause if sounds else 0.1))), sound]
         return np.concatenate(sounds + [np.zeros(rate // 5)]), rate
@@ -160,13 +181,15 @@ def main(book, voice="af_heart", speed=0.8):
     out.mkdir(parents=True, exist_ok=True)
     said = {}
     for n, page in enumerate(data["pages"]):
-        if not page.get("segments"):
+        if not page.get("segments") and not page.get("quoteWho"):
             continue
         words = " ".join(w for w, _ in lines(page))
         # 只有一個聲音時整頁一次念完：一句一句分開念，短句的頭尾會冒出雜音。廣播劇只好分開，再用 trim 剪乾淨
         sound, rate = play(page) if cast else read(words, voice)
         if page.get("knock"):
             sound = np.concatenate([knocks(rate), sound])
+        if page.get("pulse"):
+            sound = heartbeat(sound, rate, page["pulse"]["bpm"], page["pulse"]["beats"])
         subprocess.run(
             ["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(rate), "-ac", "1", "-i", "-",
              "-af", "loudnorm=I=-18:TP=-2", "-ar", "24000", "-b:a", "64k", str(out / f"{n}.mp3")],

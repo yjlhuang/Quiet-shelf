@@ -11,7 +11,7 @@ const lines=(p,l)=>p.segments.map(s=>words(s[l])).join(p.type==='cover'?'<br>':l
 /* 有互動版的書（JSON 寫 "play": 網址）：封面多兩個選擇，Aa 裡也能換過去 */
 let play=null;
 const ways=(a,b)=>`<div class="ways"><span role="button" tabindex="0" data-way="read">${a}</span><span role="button" tabindex="0" data-way="play">${b}</span></div>`;
-const sheet=(p,soft)=>`<article class="page${p.type==='cover'?' cover':''}"><div class="art"${soft?` style="--soft:url('${safe(p.image.src.replace(/\.webp$/,'-soft.webp'))}')"`:''}><img src="${safe(p.image.src)}" alt="${safe(p.image.alt)}" draggable="false">${p.knock?`<div class="knock" aria-hidden="true">${p.knock.map(s=>`<img src="${safe(s)}" alt="" draggable="false">`).join('')}</div>`:''}</div><div class="text">`
+const sheet=(p,soft)=>`<article class="page${p.type==='cover'?' cover':''}"><div class="art"${soft?` style="--soft:url('${safe(p.image.src.replace(/\.webp$/,'-soft.webp'))}')"`:''}><img src="${safe(p.image.src)}" alt="${safe(p.image.alt)}" draggable="false">${p.knock?`<div class="knock" aria-hidden="true">${p.knock.map(s=>`<img src="${safe(s)}" alt="" draggable="false">`).join('')}</div>`:''}${p.pulse?`<img class="pulse" style="--beat:${60/p.pulse.bpm}s;--beats:${p.pulse.beats}" src="${safe(p.pulse.image)}" alt="" aria-hidden="true" draggable="false">`:''}</div><div class="text">`
   +(p.heading?`<h2>${both(p.heading,safe)}</h2>`:'')
   +(p.segments?`<p class="zh"><span>${lines(p,'zh')}</span>${p.type==='cover'?'':'<b class="peek" role="button" tabindex="0">點一下看中文</b>'}</p><p class="en">${lines(p,'en')}</p>`:'')
   +(p.type==='cover'?play?ways('<b>小說版</b>翻頁讀故事','<b>AVG 版</b>你來選怎麼回嘴'):'<p class="hint">點右邊往後翻，點左邊往前翻</p>':'')
@@ -70,13 +70,16 @@ book.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(word)shut();else if(!$('panel').hidden)panel(false);else return;e.stopImmediatePropagation();},true);
 
 function label(){prev.disabled=at===0;next.disabled=at===pages.length-1;count.textContent=at?at+' / '+(pages.length-1):'封面';}
-function show(i){pages.forEach((p,n)=>{p.classList.toggle('on',n===i);p.style.clipPath=p.style.zIndex='';if(n!==i){p.scrollTop=0;p.classList.remove('seen');p.querySelector('.go')?.classList.remove('go');}});at=i;fx.innerHTML='';label();rest();
+function show(i){pages.forEach((p,n)=>{p.classList.toggle('on',n===i);p.style.clipPath=p.style.zIndex='';if(n!==i){p.scrollTop=0;p.classList.remove('seen');p.querySelector('.go')?.classList.remove('go');p.querySelector('.beat')?.classList.remove('beat');}});at=i;fx.innerHTML='';label();rest();
   // 前後兩頁的圖先解碼好，翻的時候才不會頓一下
   for(const n of[i+1,i-1])pages[n]?.querySelectorAll('img').forEach(m=>m.decode?.().catch(()=>{}));}
 
 /* 會敲門的頁（JSON 有 knock）：翻頁停好後，門和大字震三下就停住，只播一次。有在朗讀就等敲門聲一起動。
    只動 transform，不要加模糊，手機才不會卡。關掉翻頁動畫或手機開了減少動態效果，就只看靜態圖 */
-function knock(i){const a=flip&&!still&&pages[i].querySelector('.knock')?.parentNode;if(!a)return;
+function knock(i){
+  /* 心跳頁（JSON 有 pulse）：四邊的暗角跟著心跳縮放幾下就停，規則跟敲門一樣 */
+  const h=flip&&!still&&pages[i].querySelector('.pulse');if(h){h.classList.remove('beat');void h.offsetWidth;h.classList.add('beat');h.onanimationend=()=>h.classList.remove('beat');return;}
+  const a=flip&&!still&&pages[i].querySelector('.knock')?.parentNode;if(!a)return;
   a.classList.remove('go');void a.offsetWidth;a.classList.add('go');
   a.querySelector('.knock').onanimationend=e=>{if(e.animationName==='knock-end')a.classList.remove('go');};}
 
@@ -172,7 +175,7 @@ function cut(){run++;if(!speaking)return;player.pause();if(tts)tts.stop().catch(
 function hush(){const was=speaking;cut();if(was)quiet();}
 function later(i){const me=run;setTimeout(()=>{if(me===run&&listening&&!turn)read(i);},PAUSE);}
 function read(i){
-  const els=[...pages[i].querySelectorAll('p.en')],me=++run;status.textContent='';if(!els.length){quiet();return;}speaking=true;mark();ui();
+  const els=[...pages[i].querySelectorAll('p.en')],me=++run;status.textContent='';if(!els.length&&!sound[i]){quiet();return;}speaking=true;mark();ui();
   const done=()=>{if(me===run)quiet();};
   const fail=msg=>{if(me===run){listening=false;quiet();status.textContent=msg;}};
   if(sound[i]){

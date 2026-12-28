@@ -95,9 +95,10 @@ for(const i of want.length?want:Object.keys(L)){const p=await b.newPage({viewpor
     await save(back?shot:await sharp(full).ensureAlpha().composite([{input:shot,blend:'dest-in'}]).png().toBuffer(),`monkeys-paw/${i}-${n}`)}
   await p.close()}}
 /* 《告密的心》內頁：node art/make.js tell-pages，或 tell-pages 8 17 只畫那幾頁。每頁自己定亂數，單獨重畫也一樣 */
-if(!only.length||only.includes('tell-pages')){const {scenes:L,draw,reset}=require('./tell-tale-scenes.js')({R}),want=only.filter(x=>x in L);
+if(!only.length||only.includes('tell-pages')){const {scenes:L,draw,vignette,reset}=require('./tell-tale-scenes.js')({R}),want=only.filter(x=>x in L);
 const p=await b.newPage({viewport:{width:400,height:300},deviceScaleFactor:3});
-for(const i of want.length?want:Object.keys(L)){sd=100+Number(i);reset();const g=L[i];await save(await draw(p,sharp,g.s(),g),'tell-tale-heart/'+i,60)}await p.close()}
+for(const i of want.length?want:Object.keys(L)){sd=100+Number(i);reset();const g=L[i];await save(await draw(p,sharp,g.s(),{...g,over:g.over?.()}),'tell-tale-heart/'+i,50)}
+if(!want.length){sd=99;await save(await vignette(p,sharp),'tell-tale-heart/pulse',60)}await p.close()}
 /* 水彩：每層先用 p5.brush 上色，再剪出毛邊、疊起來、畫墨線 */
 if(!only.length||only.includes('tobermory')){const p=await b.newPage({viewport:{width:840,height:1200}});p.on('pageerror',e=>console.log(e.message));
 await p.setContent('<svg id="m" width="0" height="0"></svg>');await p.addScriptTag({path:NM+'/p5/lib/p5.min.js'});await p.addScriptTag({path:NM+'/p5.brush/dist/p5.brush.js'});

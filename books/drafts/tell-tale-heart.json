@@ -2,19 +2,11 @@
   "schemaVersion": 1,
   "id": "tell-tale-heart",
   "storyId": "tell-tale-heart",
-  "title": {
-    "zh": "告密的心",
-    "en": "The Tell-Tale Heart"
-  },
+  "title": { "zh": "告密的心", "en": "The Tell-Tale Heart" },
   "author": "Edgar Allan Poe",
   "level": null,
-  "tags": [
-    "鬼故事"
-  ],
-  "hook": {
-    "zh": "噓。地板底下。你也聽見了嗎？",
-    "en": "Shh. Under the floor. Can you hear it too?"
-  },
+  "tags": ["鬼故事"],
+  "hook": { "zh": "噓。地板底下。你也聽見了嗎？", "en": "Shh. Under the floor. Can you hear it too?" },
   "cover": "img/tell-tale-heart.webp",
   "style": {
     "edge": "#d6281f",
@@ -25,24 +17,98 @@
   "pages": [
     {
       "type": "cover",
-      "heading": {
-        "zh": "告密的心",
-        "en": "The Tell-Tale Heart"
-      },
+      "heading": { "zh": "告密的心", "en": "The Tell-Tale Heart" },
       "image": {
-        "src": "img/tell-tale-heart.webp",
-        "alt": "封面：男人一手扶著耳朵，臉一半黑一半白"
+        "src": "img/tell-tale-heart/0.webp",
+        "alt": "一片黑，一個男人把食指放在嘴唇上，只有半張臉照到光"
+      },
+      "segments": [
+        { "zh": "我沒有瘋。聽好了，我可以很冷靜地，把整件事說給你聽。", "en": "I am not [[mad|mad]]. Listen. I can tell you the whole story, very calmly." }
+      ],
+      "audio": "audio/tell-tale-heart/0.mp3"
+    },
+    {
+      "heading": { "zh": "沒錯！", "en": "True!" },
+      "image": {
+        "src": "img/tell-tale-heart/1.webp",
+        "alt": "男人湊得很近，一手放在耳朵後面聽，四周的線條一圈一圈往他耳朵裡鑽"
+      },
+      "segments": [
+        { "zh": "沒錯！我是很緊張，非常緊張。可是，你憑什麼說我瘋了？我什麼都聽得見，連地獄裡的聲音都聽得見。", "en": "True! I am nervous. Very nervous. But why do you say I am mad? I hear everything. I even hear things in hell." }
+      ],
+      "audio": "audio/tell-tale-heart/1.mp3"
+    },
+    {
+      "heading": { "zh": "老人", "en": "The old man" },
+      "image": {
+        "src": "img/tell-tale-heart/2.webp",
+        "alt": "溫暖的客廳，老人在倒茶，男人對他微笑，牆上的影子卻沒有笑"
+      },
+      "segments": [
+        { "zh": "我跟一個老人住在一起。我很愛他，他也一直對我很好。可是，他那隻眼睛……", "en": "I live with an old man. I love him. He is always good to me. But his eye…" }
+      ],
+      "audio": "audio/tell-tale-heart/2.mp3"
+    },
+    {
+      "image": {
+        "src": "img/tell-tale-heart/3.webp",
+        "alt": "一隻淡藍色的眼睛占滿畫面，瞳孔裡映著小小的男人"
+      },
+      "segments": [
+        { "zh": "淡藍色的，像禿鷹的眼睛。它一看我，我就全身發冷。我一定要除掉它，永遠除掉。", "en": "It is pale blue, like a [[vulture’s|vulture]] eye. When it looks at me, my [[blood runs cold|blood-runs-cold]]. I must [[get rid of|get-rid-of]] it. Forever." }
+      ],
+      "audio": "audio/tell-tale-heart/3.mp3"
+    },
+    {
+      "heading": { "zh": "每天半夜", "en": "Every night" },
+      "image": {
+        "src": "img/tell-tale-heart/4.webp",
+        "alt": "從房間裡看，門開了一條縫，男人的頭卡在門縫裡，一臉得意，走廊的時鐘指著一點"
+      },
+      "segments": [
+        { "zh": "每天半夜十二點，我去開他的房門。光是把頭伸進去，就花了我一個小時！瘋子做得到嗎？", "en": "Every night at midnight, I open his door. It takes me an hour to put my head in! Could a madman do that?" }
+      ],
+      "audio": "audio/tell-tale-heart/4.mp3"
+    },
+    {
+      "image": {
+        "src": "img/tell-tale-heart/5.webp",
+        "alt": "一道細光穿過全黑的房間，照在老人閉著的眼睛上"
+      },
+      "segments": [
+        { "zh": "我把提燈打開一條縫。一道細細的光，照在那隻眼睛上。閉著的。連續七個晚上，都是閉著的。", "en": "I open my [[lantern|lantern]] a little. One thin [[ray|ray]] of light falls on the eye. It is closed. For seven nights, it is always closed." }
+      ],
+      "audio": "audio/tell-tale-heart/5.mp3"
+    },
+    {
+      "heading": { "zh": "早安", "en": "Good morning" },
+      "image": {
+        "src": "img/tell-tale-heart/6.webp",
+        "alt": "全書最亮的一頁，兩人吃早餐，老人笑得很開心，男人手上的奶油刀停在半空中，眼睛盯著他"
       },
       "segments": [
         {
-          "zh": "我沒有瘋。",
-          "en": "I am not [[mad|mad]]."
-        },
-        {
-          "zh": "聽好了，我可以很冷靜地，把整件事說給你聽。",
-          "en": "Listen. I can tell you the whole story, very calmly."
+          "zh": "每天早上，我都笑著問他：「昨晚睡得好嗎？」我不恨他，我只恨那隻眼睛。",
+          "en": "Every morning, I smile and ask, “Did you sleep well?” I don’t hate him. I only hate the eye.",
+          "who": ["narrator"]
         }
-      ]
+      ],
+      "audio": "audio/tell-tale-heart/6.mp3"
+    },
+    {
+      "heading": { "zh": "第八天晚上", "en": "The eighth night" },
+      "image": {
+        "src": "img/tell-tale-heart/7.webp",
+        "alt": "上格是拇指在提燈的鐵扣上滑開的特寫，下格是老人在床上坐起來的黑影"
+      },
+      "segments": [
+        {
+          "zh": "第八天晚上，我的拇指滑了一下。喀！老人從床上坐起來。「是誰？」",
+          "en": "On the eighth night, my thumb [[slips|slip]]. Click! The old man sits up in bed. “Who’s there?”",
+          "who": ["old"]
+        }
+      ],
+      "audio": "audio/tell-tale-heart/7.mp3"
     },
     {
       "image": {
@@ -51,18 +117,109 @@
       },
       "segments": [
         {
-          "zh": "整整一個小時，我動也不動。",
-          "en": "For an hour, I don’t move."
-        },
-        {
-          "zh": "「只是風。」他安慰自己。「只是老鼠。」",
-          "en": "“It’s only the wind,” he tells himself. “Only a mouse.”"
-        },
-        {
-          "zh": "可是，死神已經在房間裡了。",
-          "en": "But Death is in the room."
+          "zh": "整整一個小時，我動也不動。「只是風。」他安慰自己。「只是老鼠。」可是，死神已經在房間裡了。",
+          "en": "For an hour, I don’t move. “It’s only the wind,” he tells himself. “Only a mouse.” But Death is in the room.",
+          "who": ["narrator", "narrator"]
         }
-      ]
+      ],
+      "audio": "audio/tell-tale-heart/8.mp3"
+    },
+    {
+      "heading": { "zh": "睜開了", "en": "Open" },
+      "image": {
+        "src": "img/tell-tale-heart/9.webp",
+        "alt": "跟第 5 頁一樣的構圖，這次眼睛是睜開的，淡藍色亮得刺眼"
+      },
+      "segments": [
+        { "zh": "我把提燈打開一條縫。光照在那隻眼睛上。睜開的。睜得好大，好大！", "en": "I open the lantern a little. The ray falls on the eye. It is open. Wide, wide open!" }
+      ],
+      "audio": "audio/tell-tale-heart/9.mp3"
+    },
+    {
+      "heading": { "zh": "那個聲音", "en": "The sound" },
+      "image": {
+        "src": "img/tell-tale-heart/10.webp",
+        "alt": "一支懷錶包在棉花裡，外面一圈一圈的線，仔細看像一顆心"
+      },
+      "segments": [
+        { "zh": "然後，我聽見了。低低的，急急的，像一支包在棉花裡的錶。是老人的心跳。", "en": "Then I hear it. A low, quick sound, like a watch in [[cotton|cotton]]. It is the old man’s heart." }
+      ],
+      "audio": "audio/tell-tale-heart/10.mp3"
+    },
+    {
+      "image": {
+        "src": "img/tell-tale-heart/11.webp",
+        "alt": "男人提著燈衝進門，大衣飛起來，大大的 THUMP 橫過畫面"
+      },
+      "segments": [
+        { "zh": "咚。咚。咚！越來越大聲，越來越大聲。鄰居會聽見的！我衝進房間。", "en": "[[Thump|thump]]. Thump. Thump! It gets louder and louder. The neighbors will hear it! I jump into the room." }
+      ],
+      "audio": "audio/tell-tale-heart/11.mp3"
+    },
+    {
+      "image": {
+        "src": "img/tell-tale-heart/12.webp",
+        "alt": "提燈倒在地上，光照著一面空空的牆，不畫人"
+      },
+      "segments": [
+        { "zh": "他叫了一聲，就那麼一聲。然後，心跳停了。那隻眼睛，再也不會看我了。", "en": "He screams once. Only once. Then the heart stops. That eye will never look at me again." }
+      ],
+      "audio": "audio/tell-tale-heart/12.mp3"
+    },
+    {
+      "heading": { "zh": "地板底下", "en": "Under the floor" },
+      "image": {
+        "src": "img/tell-tale-heart/13.webp",
+        "alt": "男人跪在地上，兩手把最後一塊木板壓平，露出滿意的笑，看不到底下有什麼"
+      },
+      "segments": [
+        { "zh": "我撬起三塊地板，把他藏在底下，再把木板放回去。永遠不會有人知道。", "en": "I lift three [[boards|board]] and hide him under the floor. Then I put them back. No one will ever know." }
+      ],
+      "audio": "audio/tell-tale-heart/13.mp3"
+    },
+    {
+      "heading": { "zh": "凌晨四點", "en": "Four o’clock" },
+      "image": {
+        "src": "img/tell-tale-heart/14.webp",
+        "alt": "從屋裡往外看，門口站著三個警察，男人背對我們開門，背後的手指緊緊扭在一起"
+      },
+      "segments": [
+        {
+          "zh": "凌晨四點，來了三個警察。「有鄰居聽見尖叫聲。」他們說。我笑了。我有什麼好怕的？",
+          "en": "At four o’clock, three policemen come. “A neighbor heard a scream,” they say. I smile. What do I have to fear?",
+          "who": ["police"]
+        }
+      ],
+      "audio": "audio/tell-tale-heart/14.mp3"
+    },
+    {
+      "image": {
+        "src": "img/tell-tale-heart/15.webp",
+        "alt": "男人提著燈走在最前面，張開手像導遊，三個警察跟著上樓"
+      },
+      "segments": [
+        {
+          "zh": "「是我叫的。」我說。「我做了惡夢。老先生出遠門了。」我帶他們看了每一個房間。",
+          "en": "“That was me,” I say. “I had a bad dream. The old man is away.” I show them every room.",
+          "who": ["narrator", "narrator"]
+        }
+      ],
+      "audio": "audio/tell-tale-heart/15.mp3"
+    },
+    {
+      "heading": { "zh": "請坐", "en": "Please sit down" },
+      "image": {
+        "src": "img/tell-tale-heart/16.webp",
+        "alt": "四個人坐著聊天，男人翹著腳，椅子底下就是那三塊木板"
+      },
+      "segments": [
+        {
+          "zh": "我把椅子搬進老人的房間。「請坐，請坐！」我自己的椅子，就放在那三塊木板上。",
+          "en": "I bring chairs to the old man’s room. “Please, sit down!” I put my own chair right on the three boards.",
+          "who": ["narrator"]
+        }
+      ],
+      "audio": "audio/tell-tale-heart/16.mp3"
     },
     {
       "image": {
@@ -70,47 +227,150 @@
         "alt": "警察在後面聊得開心，男人的笑僵在臉上，眼睛往下看著地板"
       },
       "segments": [
+        { "zh": "他們有說有笑。然後，我聽見了。低低的，急急的，像一支包在棉花裡的錶。", "en": "They talk and laugh. Then I hear it. A low, quick sound, like a watch in cotton." }
+      ],
+      "audio": "audio/tell-tale-heart/17.mp3"
+    },
+    {
+      "heading": { "zh": "越來越大聲", "en": "Louder" },
+      "image": {
+        "src": "img/tell-tale-heart/18.webp",
+        "alt": "同一個男人在房間裡走來走去，畫出好幾個重疊的他，警察坐在中間動也不動"
+      },
+      "segments": [
+        { "zh": "我講得更大聲，它也更大聲。我走來走去，它又更大聲！他們怎麼還在笑？", "en": "I talk louder. It gets louder. I walk up and down. It gets louder! Why do they still smile?" }
+      ],
+      "pulse": {
+        "image": "img/tell-tale-heart/pulse.webp",
+        "bpm": 66,
+        "beats": 9
+      },
+      "pace": 1.05,
+      "audio": "audio/tell-tale-heart/18.mp3"
+    },
+    {
+      "image": {
+        "src": "img/tell-tale-heart/19.webp",
+        "alt": "男人抱著頭，三張警察的笑臉圍著他，四周的線全亂了，大大的 LOUDER 壓下來"
+      },
+      "segments": [
+        { "zh": "他們聽見了！他們知道了！他們在笑我！更大聲！更大聲！更大聲！", "en": "They hear it! They know! They are laughing at me! Louder! Louder! LOUDER!" }
+      ],
+      "pulse": {
+        "image": "img/tell-tale-heart/pulse.webp",
+        "bpm": 104,
+        "beats": 15
+      },
+      "pace": 1.12,
+      "audio": "audio/tell-tale-heart/19.mp3"
+    },
+    {
+      "image": {
+        "src": "img/tell-tale-heart/20.webp",
+        "alt": "男人跪著，一手指著地板，三個警察站起來，嚇得往後退。只有這一頁，警察不笑了"
+      },
+      "segments": [
         {
-          "zh": "他們有說有笑。",
-          "en": "They talk and laugh."
-        },
-        {
-          "zh": "然後，我聽見了。",
-          "en": "Then I hear it."
-        },
-        {
-          "zh": "低低的，急急的，像一支包在棉花裡的錶。",
-          "en": "A low, quick sound, like a watch in [[cotton|cotton]]."
+          "zh": "「別再裝了！」我尖叫。「是我做的！把地板撬開！這裡！就在這裡！」",
+          "en": "“Stop [[pretending|pretend]]!” I scream. “I did it! Lift the boards! Here! Here!”",
+          "who": ["narrator", "narrator"]
         }
-      ]
+      ],
+      "pace": 1.08,
+      "audio": "audio/tell-tale-heart/20.mp3"
     },
     {
       "type": "end",
-      "heading": {
-        "zh": "樣張到這裡",
-        "en": "To be continued"
-      },
+      "heading": { "zh": "故事說完了", "en": "The end" },
       "image": {
-        "src": "img/tell-tale-heart.webp",
-        "alt": "封面：男人一手扶著耳朵，臉一半黑一半白"
+        "src": "img/tell-tale-heart/21.webp",
+        "alt": "三塊木板，縫隙裡透出一點紅光"
       },
       "credit": "改寫自 Edgar Allan Poe（1809–1849）〈The Tell-Tale Heart〉，1843 年發表。圖文為本版新作。原著最後一句：",
       "quote": "“It is the beating of his hideous heart!”",
-      "quoteZh": "是他那顆可怕的心在跳！"
+      "quoteZh": "是他那顆可怕的心在跳！",
+      "quoteWho": ["narrator"],
+      "audio": "audio/tell-tale-heart/21.mp3"
     }
   ],
   "glossary": {
+    "mad": {
+      "word": "mad",
+      "pos": "adj.",
+      "zh": "這裡是「瘋了」，不是「生氣」",
+      "example": "You want to swim in this storm? Are you mad?"
+    },
+    "vulture": {
+      "word": "vulture",
+      "pos": "n.",
+      "zh": "禿鷹，吃動物屍體的大鳥",
+      "example": "Vultures flew above the dead cow."
+    },
+    "blood-runs-cold": {
+      "word": "one’s blood runs cold",
+      "pos": "phr.",
+      "zh": "嚇得全身發冷",
+      "example": "My blood ran cold when I heard the scream."
+    },
+    "get-rid-of": {
+      "word": "get rid of",
+      "pos": "phr.",
+      "zh": "除掉、丟掉",
+      "example": "I want to get rid of these old shoes."
+    },
+    "lantern": {
+      "word": "lantern",
+      "pos": "n.",
+      "zh": "提燈",
+      "example": "He carried a lantern into the cave."
+    },
+    "ray": {
+      "word": "ray",
+      "pos": "n.",
+      "zh": "一道光線",
+      "example": "A ray of light came through the window."
+    },
+    "slip": {
+      "word": "slip",
+      "pos": "v.",
+      "zh": "滑掉、滑一下",
+      "example": "The glass slipped out of my hand."
+    },
     "cotton": {
       "word": "cotton",
       "pos": "n.",
       "zh": "棉花",
       "example": "This pillow is filled with cotton."
     },
-    "mad": {
-      "word": "mad",
-      "pos": "adj.",
-      "zh": "這裡是「瘋了」，不是「生氣」",
-      "example": "You want to swim in this storm? Are you mad?"
+    "thump": {
+      "word": "thump",
+      "pos": "n.",
+      "zh": "咚的一聲，低沉的聲音",
+      "example": "The book hit the floor with a thump."
+    },
+    "board": {
+      "word": "board",
+      "pos": "n.",
+      "zh": "這裡是「木板」",
+      "example": "One of the boards in the floor is broken."
+    },
+    "pretend": {
+      "word": "pretend",
+      "pos": "v.",
+      "zh": "假裝",
+      "example": "He pretended to be asleep."
+    }
+  },
+  "cast": {
+    "narrator": {
+      "voice": "am_fenrir"
+    },
+    "old": {
+      "voice": "am_onyx",
+      "pitch": 0.95
+    },
+    "police": {
+      "voice": "am_michael"
     }
   }
 }

@@ -65,5 +65,11 @@ const draw=async(pg,sharp,scene,{chaos=.15,over=''}={})=>{
   const map=await sharp(await shot(svg('<rect width="400" height="300" fill="#000"/>'+scene.i,'shape-rendering="crispEdges"'))).removeAlpha().raw().toBuffer();
   const h=hatch(tone,map,chaos);
   return shot(svg(`<rect width="400" height="300" fill="${PAPER}"/><g filter="url(#pen)">${scene.l}</g><path transform="scale(${1/Z})" d="${h}" fill="${K}"/><g filter="url(#pen2)" opacity=".38" style="mix-blend-mode:multiply">${scene.l}</g>${over}`))};
+/* 心跳頁的暗角：只有四邊有線，中間透明 */
+const vignette=async(pg,sharp)=>{const r=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){const d=Math.hypot((x-W/2)/(W/2),(y-H/2)/(H/2));r.push(255*(1-Math.min(1,Math.max(0,(d-.62)/.42))))}
+  const map=Buffer.alloc(W*H*3);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*3,a=(Math.atan2(y-H/2,x-W/2)*180/Math.PI+90+360)%180;map[i]=a/180*255;map[i+1]=1;map[i+2]=200}
+  const g=`<radialGradient id="v"><stop offset=".62" stop-color="${K}" stop-opacity="0"/><stop offset="1" stop-color="${K}" stop-opacity=".62"/></radialGradient>`;
+  await pg.setContent(`<style>*{margin:0}html{background:transparent}svg{display:block}</style><svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><defs>${g}</defs><ellipse cx="200" cy="150" rx="284" ry="213" fill="url(#v)"/><path transform="scale(${1/Z})" d="${hatch(Buffer.from(r),map,.3)}" fill="${K}"/></svg>`);
+  return sharp(await pg.screenshot({clip:{x:0,y:0,width:400,height:300},omitBackground:true})).resize(800).png().toBuffer()};
 const reset=()=>{defs='';n=0;id=0};
-return{PAPER,K,BLUE,RED,put,sh,ln,solid,shade,G,oval,tube,tubeD,smooth,fine,draw,reset,Z}};
+return{PAPER,K,BLUE,RED,put,sh,ln,solid,shade,G,oval,tube,tubeD,smooth,fine,draw,vignette,reset,Z}};

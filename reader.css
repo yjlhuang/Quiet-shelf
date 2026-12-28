@@ -76,6 +76,11 @@ p+.credit br{display:none}
 .ways b{display:block;font-size:1.25em}
 @media(max-height:460px) and (min-aspect-ratio:11/10){.ways span{font-size:0;padding:5px}.ways b{font-size:16px}}
 
+/* 心跳暗角：平常看不到，只動 transform 和 opacity。一下一下慢慢變暗再變亮，不能閃。時間跟 voice/make.py 的 heartbeat 對齊 */
+.art .pulse{opacity:0;pointer-events:none}
+.art .pulse.beat{will-change:transform,opacity;animation:pulse var(--beat) ease-in-out .1s var(--beats) both}
+@keyframes pulse{0%,100%{opacity:0;transform:scale(1.3)}28%{opacity:.85;transform:scale(1)}45%{opacity:.6;transform:scale(1.07)}}
+
 /* 難字和小卡 */
 .word{position:relative;text-decoration:underline dotted #8e3b4699;text-decoration-thickness:2px;text-underline-offset:.2em}
 .word::after{content:"";position:absolute;inset:-7px -5px}

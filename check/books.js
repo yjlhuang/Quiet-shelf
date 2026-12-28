@@ -39,6 +39,7 @@ function check(file){
     image(where,p.image?.src);if(!has(p.image?.alt))fail(where,'圖片沒有文字說明 alt');
     if(b.portrait&&p.image?.src)image(where,p.image.src.replace(/\.webp$/,'-soft.webp'));
     for(const s of p.knock||[])image(where+' 敲門動畫',s);
+    if(p.pulse){image(where+' 心跳暗角',p.pulse.image);if(!(p.pulse.bpm>0&&p.pulse.bpm<=120&&p.pulse.beats>0))fail(where,'pulse 要有 bpm（最多 120，再快會太閃）和 beats')}
     if(p.heading)pair(where,'小標題',p.heading);
     if(p.quoteZh!==undefined&&!HAN.test(p.quoteZh))fail(where,'quoteZh 要是中文');
     if(p.type==='end'){if(!has(p.credit))fail(where,'少了出處 credit');if(!p.segments)return}

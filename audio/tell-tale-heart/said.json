@@ -1,0 +1,39 @@
+{
+  "cast": {
+    "narrator": {
+      "voice": "am_fenrir"
+    },
+    "old": {
+      "voice": "am_onyx",
+      "pitch": 0.95
+    },
+    "police": {
+      "voice": "am_michael"
+    }
+  },
+  "speed": 0.8,
+  "said": {
+    "audio/tell-tale-heart/0.mp3": "I am not mad. Listen. I can tell you the whole story, very calmly.",
+    "audio/tell-tale-heart/1.mp3": "True! I am nervous. Very nervous. But why do you say I am mad? I hear everything. I even hear things in hell.",
+    "audio/tell-tale-heart/2.mp3": "I live with an old man. I love him. He is always good to me. But his eye…",
+    "audio/tell-tale-heart/3.mp3": "It is pale blue, like a vulture’s eye. When it looks at me, my blood runs cold. I must get rid of it. Forever.",
+    "audio/tell-tale-heart/4.mp3": "Every night at midnight, I open his door. It takes me an hour to put my head in! Could a madman do that?",
+    "audio/tell-tale-heart/5.mp3": "I open my lantern a little. One thin ray of light falls on the eye. It is closed. For seven nights, it is always closed.",
+    "audio/tell-tale-heart/6.mp3": "Every morning, I smile and ask, “Did you sleep well?” I don’t hate him. I only hate the eye.",
+    "audio/tell-tale-heart/7.mp3": "On the eighth night, my thumb slips. Click! The old man sits up in bed. “Who’s there?”",
+    "audio/tell-tale-heart/8.mp3": "For an hour, I don’t move. “It’s only the wind,” he tells himself. “Only a mouse.” But Death is in the room.",
+    "audio/tell-tale-heart/9.mp3": "I open the lantern a little. The ray falls on the eye. It is open. Wide, wide open!",
+    "audio/tell-tale-heart/10.mp3": "Then I hear it. A low, quick sound, like a watch in cotton. It is the old man’s heart.",
+    "audio/tell-tale-heart/11.mp3": "Thump. Thump. Thump! It gets louder and louder. The neighbors will hear it! I jump into the room.",
+    "audio/tell-tale-heart/12.mp3": "He screams once. Only once. Then the heart stops. That eye will never look at me again.",
+    "audio/tell-tale-heart/13.mp3": "I lift three boards and hide him under the floor. Then I put them back. No one will ever know.",
+    "audio/tell-tale-heart/14.mp3": "At four o’clock, three policemen come. “A neighbor heard a scream,” they say. I smile. What do I have to fear?",
+    "audio/tell-tale-heart/15.mp3": "“That was me,” I say. “I had a bad dream. The old man is away.” I show them every room.",
+    "audio/tell-tale-heart/16.mp3": "I bring chairs to the old man’s room. “Please, sit down!” I put my own chair right on the three boards.",
+    "audio/tell-tale-heart/17.mp3": "They talk and laugh. Then I hear it. A low, quick sound, like a watch in cotton.",
+    "audio/tell-tale-heart/18.mp3": "I talk louder. It gets louder. I walk up and down. It gets louder! Why do they still smile?",
+    "audio/tell-tale-heart/19.mp3": "They hear it! They know! They are laughing at me! Louder! Louder! LOUDER!",
+    "audio/tell-tale-heart/20.mp3": "“Stop pretending!” I scream. “I did it! Lift the boards! Here! Here!”",
+    "audio/tell-tale-heart/21.mp3": "“It is the beating of his hideous heart!”"
+  }
+}
